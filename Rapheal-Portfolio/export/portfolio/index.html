@@ -2160,19 +2160,19 @@ const WORK = [
       "Workflow Design",
       "Automation"
     ],
-    "blurb": "Internal software and automation tools I build for an aerospace interiors manufacturer, including an audit tool and a supplier certification tracker.",
+    "blurb": "Birk Metrics, an internal tool I built so the quality team can prepare for audits straight from their shipping, receiving, and returns logs instead of rebuilding the numbers by hand.",
     "caseStudyUrl": "../../birk.html",
     "sections": {
-      "Problem": "A lot of the quality team’s work was manual. Monthly audits meant reviewing more than 9,000 rows of shipping, receiving, and RMA-NCR data, where supplier names were sometimes misspelled and quantities used different units. Supplier certifications also had to be tracked and renewed, which meant keeping an eye on expiration dates and following up with suppliers.",
+      "Problem": "Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and RMA-NCR data. Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.",
       "Constraints": [
-        "No in-house software developers to maintain a server or troubleshoot terminal commands.",
-        "Keep source files read-only and preserve existing Excel formulas, charts, and historical months.",
-        "Support California and Florida sites with an entirely local workflow.",
-        "Show exceptions in Excel so staff can review them."
+        "No in-house developers, so nothing to install, no server, and no terminal commands.",
+        "The shipping and returns logs stay read only. The tool never changes them.",
+        "California and Florida each have their own logs and rules, and one site's files can never be used for the other.",
+        "Anything the rules can't sort goes to a person with a plain reason. The tool doesn't guess."
       ],
-      "Approach": "I work directly with the people doing the work to find the slow, manual steps, then build tools they can run without me. For audits, I built a three-step workflow that normalizes supplier names, parses quantities, and calculates customer and supplier quality and on-time delivery metrics. Staff compare the figures before updating the year-to-date workbook, and anything that looks off goes to an Excel tab for review. For supplier certifications, I built a tracker that keeps every certification in one place, tracks renewal requirements, and sends suppliers reminder emails automatically.",
-      "Outcome": "The audit tool processes more than 9,000 rows and generates audit reports in seconds for 12 staff across two sites, inside the Excel workflow they already used. Corrections stay reviewable in the workbook, so a person still signs off on every audit. The certification tracker keeps supplier records up to date without anyone chasing renewals by hand.",
-      "Lessons Learned": "One of my biggest considerations was how the team would maintain this software without a dedicated developer. It needed to be easy to run, and if something went wrong, the staff needed to understand why."
+      "Approach": "I worked closely with the CFO and the Lead Mechanical Engineer. They told me the problems they ran into and asked what was possible, and I used Claude to build fixes one feature at a time, testing each one before moving on. Birk Metrics is a single file that opens in Edge with no install. It reads the two logs, matches supplier names, sorts out quantities, and calculates customer and supplier on time delivery and quality for each month. Rows the rules can't sort go to an Outliers page with a suggested fix, and every change can be undone before a month is closed. The Audit PDF page turns the closed months into a report for the auditors.",
+      "Outcome": "Birk Metrics is live at both the California and Florida sites. It reads the full log in seconds, and the team reviews every correction before a month is closed. I haven't measured the time it saves yet, so my next step is timing a full audit preparation before and after. I also ran small training sessions introducing Claude to 12 coworkers, focused on giving good context, using documents and photos, and checking the results.",
+      "Lessons Learned": "At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it during testing, worked through the fix with Claude, and tested it live in the app. It reminded me that building quickly isn't the same as building carefully, so I finish and test one thing before starting the next. I also kept asking what would happen after I left. The team won't have a developer, so the tool needed plain instructions, clear messages when something goes wrong, and a simple interface they can rely on."
     },
     "meta": [
       {
@@ -2181,15 +2181,15 @@ const WORK = [
       },
       {
         "k": "Focus",
-        "v": "Internal software · audits · supplier certifications"
+        "v": "Audit preparation · quality and on time delivery metrics"
       },
       {
         "k": "Environment",
-        "v": "Local Windows workflow · Excel"
+        "v": "Single HTML file · Edge · Excel logs"
       },
       {
         "k": "Media",
-        "v": "Project photos and screenshots to be added"
+        "v": "Demo video and screenshots (fictional customers and suppliers)"
       },
       {
         "k": "Period",
@@ -2201,28 +2201,58 @@ const WORK = [
       }
     ],
     "stack": [
-      "Python",
-      "PowerShell",
-      "Excel"
+      "JavaScript",
+      "HTML/CSS",
+      "Excel (.xlsx)"
     ],
     "insights": [
       {
-        "title": "01 / Audits a person still reviews",
-        "desc": "The audit tool organizes records and flags inconsistencies. Exceptions land in an Excel tab so staff make the final call."
+        "title": "01 / A person makes the final call",
+        "desc": "Rows the rules can't sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed."
       },
       {
-        "title": "02 / Certifications in one place",
-        "desc": "Supplier certifications and renewal requirements live in one tracker, and suppliers get reminder emails automatically."
+        "title": "02 / Two sites, kept apart",
+        "desc": "California and Florida have their own logs and rules. Files are checked before every save so one site's data never lands in the other's."
       },
       {
-        "title": "03 / Tools people can run",
-        "desc": "No command line. Each tool walks through a few plain steps, so the team can use it without a developer around."
+        "title": "03 / Built to run without me",
+        "desc": "One file, no install, no command line. A guided tour, a How it works page, and plain messages explain what to do next."
       }
     ],
-    "photoSlots": [
-      "Audit workflow / overview",
-      "Exception review / Outliers tab",
-      "Supplier certification tracker"
+    "thumb": "./assets/work/birk-metrics-card.jpg",
+    "heroVideo": "./assets/work/birk/metrics-demo.mp4",
+    "heroPoster": "./assets/work/birk/metrics-demo-poster.jpg",
+    "heroCaption": "Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Recorded with fictional customers, suppliers, and log data. Real company data stays on company computers.",
+    "galleryTitle": "Birk Metrics",
+    "gallery": [
+      {
+        "src": "./assets/work/birk/metrics-outliers.jpg",
+        "caption": "Outliers: rows the rules can't sort, like an unknown supplier name or a row with no month, each with a plain reason and a one click fix."
+      },
+      {
+        "src": "./assets/work/birk/metrics-close-month.jpg",
+        "caption": "Check the numbers, then close the month: all four measures for the month, with anything below target called out."
+      },
+      {
+        "src": "./assets/work/birk/metrics-before-closing.jpg",
+        "caption": "Before closing, every change made this session is listed with its own Undo."
+      },
+      {
+        "src": "./assets/work/birk/metrics-performance.jpg",
+        "caption": "Performance: customer and supplier on time delivery and quality for the year, against the targets."
+      },
+      {
+        "src": "./assets/work/birk/metrics-audit-pdf.jpg",
+        "caption": "The Audit PDF: pick the period, correct any number, choose what goes in, and print it for the auditors."
+      },
+      {
+        "src": "./assets/work/birk/metrics-change-history.jpg",
+        "caption": "Change history: every change by month, when it was made, and whether the closed numbers include it."
+      },
+      {
+        "src": "./assets/work/birk/metrics-performance-light.jpg",
+        "caption": "Light mode."
+      }
     ]
   },
   {
