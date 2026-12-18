@@ -298,7 +298,7 @@ const WORK = [
     "code": "CS-04",
     "title": "Celio",
     "year": "2026",
-    "status": "iOS / Closed beta",
+    "status": "iOS / Testing ended",
     "disciplines": [
       "iOS",
       "Accessibility",
@@ -309,10 +309,10 @@ const WORK = [
     "heroAlt": "Current Celio marketing website with iPhone app mockup",
     "heroCaption": "Captured from <a href=\"https://manyworldss.github.io/Celio/\">Celio’s marketing site</a>. Product screens shown are the site’s mockups.",
     "liveUrl": "https://manyworldss.github.io/Celio/",
-    "liveLabel": "Marketing website",
+    "liveLabel": "Project website",
     "repoUrl": "https://github.com/manyworldss/Celio",
     "caseStudyUrl": "celio.html",
-    "blurb": "An offline iPhone app that helps people with celiac disease explain their dietary needs in another language and get a response from the person preparing their food.",
+    "blurb": "An offline iPhone prototype that helps people with celiac disease explain their dietary needs in another language and get a response from the person preparing their food.",
     "sections": {
       "Problem": "Explaining celiac disease in another language can be difficult, especially when the person preparing your food is unfamiliar with cross-contact. A translation card can explain what you cannot eat, but it leaves you with another problem: how do you understand the response? I wanted Celio to help with that part of the conversation as well.",
       "Constraints": [
@@ -322,7 +322,7 @@ const WORK = [
         "Keep the public website focused on explaining the iOS product."
       ],
       "Approach": "I interviewed more than 10 people and surveyed over 100 people with celiac disease about their experiences dining while traveling. I built the iOS app in Swift and SwiftUI and used beta feedback to refine it. The main interaction is now a dietary card followed by a two-way exchange in the other person’s language.",
-      "Outcome": "I moved the project from Django to a native iPhone app, and it’s now in a closed beta with 50+ testers in 3+ countries. I’ve decided not to release it publicly. It deals with a medical condition, I’m not a medical professional, and without clinical review behind it I’m not comfortable putting it on the App Store. The public repository hosts the marketing website, and the original web app is available under the django-web-app-final tag.",
+      "Outcome": "Testing has ended. Celio was never publicly released because of liability concerns. The public repository preserves the project website, and the original Django web app is available under the django-web-app-final tag.",
       "Lessons Learned": "I spent a great deal of time exploring what Celio could become. I eventually decided to focus on the conversation between the person with celiac disease and the person preparing their food, rather than trying to build an entire travel app. Deciding not to ship it was harder, but it was the right call for something people would rely on at a restaurant table."
     },
     "meta": [
@@ -335,8 +335,8 @@ const WORK = [
         "v": "10+ interviews · 100+ people surveyed"
       },
       {
-        "k": "Beta",
-        "v": "50+ testers · 3+ countries"
+        "k": "Testing",
+        "v": "Ended"
       },
       {
         "k": "Product",
@@ -344,11 +344,11 @@ const WORK = [
       },
       {
         "k": "Status",
-        "v": "Closed beta · not planned for public release"
+        "v": "Testing ended · never publicly released"
       },
       {
         "k": "Public repository",
-        "v": "Static marketing website"
+        "v": "Portfolio project website"
       }
     ],
     "stack": [
