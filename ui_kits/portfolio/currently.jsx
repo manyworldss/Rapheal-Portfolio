@@ -1,7 +1,7 @@
 /* ============================================================
-   Currently playing: a rotating shelf of the art that stays
-   with me. One featured pick with a personal note plus a daily
-   index of the rest. Refreshes each day; shuffle to re-roll.
+   Currently playing: the art that stays with me. One featured
+   pick with a personal note, changed daily, plus a shelf you can
+   pull anything off. Shuffle re-rolls the pick.
    ============================================================ */
 const { useState: useCurState } = React;
 
@@ -12,7 +12,7 @@ const LINKS = {
   book:   (t) => ['Goodreads',    'https://www.goodreads.com/search?q=' + encodeURIComponent(t)],
   sound:  (t) => ['Apple Music',  'https://music.apple.com/us/search?term=' + encodeURIComponent(t)],
 };
-const MEDIUM_LABEL = { film: 'Film', series: 'Series', book: 'Book', sound: 'Record' };
+const MEDIUM_LABEL = { film: 'Film', series: 'Series', book: 'Book', sound: 'Music' };
 
 /* Featured-eligible picks carry a personal note. */
 const FEATURED = [
@@ -28,7 +28,7 @@ const FEATURED = [
     note: "The series is particularly interesting from a human factors perspective, given the role of communication, authority, and equipment in the disaster." },
   { t: 'The Brothers Karamazov', by: 'Fyodor Dostoevsky', yr: '1880', m: 'book',
     note: "The questions about morality, faith, and responsibility are what make this book interesting." },
-  { t: 'Meditations', by: 'Marcus Aurelius', yr: '180', m: 'book',
+  { t: 'Meditations', by: 'Marcus Aurelius', yr: '180 AD', m: 'book',
     note: "A collection of personal reflections on responsibility, judgment, and dealing with things outside our control." },
   { t: 'To Pimp a Butterfly', by: 'Kendrick Lamar', yr: '2015', m: 'sound',
     note: "There is a great deal to unpack in the album, both musically and in the ideas Kendrick explores." },
@@ -38,7 +38,7 @@ const FEATURED = [
     note: "The interviews and the process of developing a research method are some of the most interesting parts of the series." },
 ];
 
-/* The wider shelf (title + medium), rotated daily alongside the featured pick. */
+/* The rest of the shelf, title and medium only. */
 const SHELF = [
   { t: 'Parasite', m: 'film' }, { t: 'Blade Runner', m: 'film' }, { t: 'Pulp Fiction', m: 'film' },
   { t: 'The Thing', m: 'film' }, { t: 'A Clockwork Orange', m: 'film' }, { t: 'Get Out', m: 'film' },
@@ -152,57 +152,102 @@ function NowPlayingArt({ medium, pickKey }) {
   return <pre ref={ref} aria-hidden="true" className="ascii-scene np-art">{text}</pre>;
 }
 
-const pad2c = n => String(n).padStart(2, '0');
+/* ---- The shelf ----
+   Every title stands on it as an object: tapes, box sets, books, records.
+   Sizes come from the title, so they vary but never change between visits. */
+const hashOf = (t) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+function spineSize({ t, m }) {
+  const h = hashOf(t), long = t.length > 19;
+  if (m === 'film') return [long ? 48 : 36, 180];
+  if (m === 'series') return [44 + (h % 2) * 6, 160];
+  if (m === 'sound') return [long ? 44 : 30, 200];
+  return [(long ? 48 : 36) + (h % 3) * 4, 152 + (h % 5) * 10];
+}
+const SHELF_GROUPS = [['film', 'Films'], ['series', 'Series'], ['book', 'Books'], ['sound', 'Records']].map(([m, name]) => ({
+  m, name, items: [...FEATURED, ...SHELF].filter((x) => x.m === m).sort((a, b) => hashOf(a.t) - hashOf(b.t)),
+}));
+
+function Shelf({ playing }) {
+  // One title starts out pulled, so the plate shows what pulling one does.
+  const sample = FEATURED.find((x) => x.t !== playing);
+  const [picked, setPicked] = useCurState(undefined);
+  const held = picked === undefined || (picked && picked.t === playing) ? sample : picked;
+  const link = held && LINKS[held.m](held.t);
+  const look = (it) => {
+    const [width, height] = spineSize(it);
+    return { width, height, '--tone': (hashOf(it.t) % 3) * 13 + '%' };
+  };
+  return (
+    <div className="shelf">
+      <div className="shelf-head">
+        <h2>The rest of the shelf</h2>
+        <p>Pull one out. A dot <i className="shelf-key" aria-hidden="true" /> means I left a note.</p>
+      </div>
+      <div className="shelf-case">
+        {SHELF_GROUPS.map((g) => (
+          <ul key={g.m} aria-label={g.name}>
+            {g.items.map((it, i) => {
+              const on = held === it;
+              const out = it.t === playing;
+              return (
+                <li key={it.t} className={!on && i === g.items.length - 1 ? 'is-leaning' : undefined}>
+                  {i === 0 && <span className="shelf-tag" aria-hidden="true">{g.name}</span>}
+                  {out
+                    ? <span className="spine is-out" style={look(it)}><span>Playing now</span></span>
+                    : <button type="button" className={'spine spine-' + it.m + (it.note ? ' has-note' : '')} style={look(it)}
+                        aria-pressed={on} onClick={() => setPicked(on ? null : it)}><span>{it.t}</span>{it.note && <i aria-hidden="true" />}</button>}
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+      <div className={'shelf-plate' + (picked && held === picked ? ' is-holding' : '')} aria-live="polite">
+        {held ? (
+          <div className="np-swap" key={held.t}>
+            <div>
+              <h3>{held.t}</h3>
+              <p className="np-meta">{[held.by, MEDIUM_LABEL[held.m], held.yr].filter(Boolean).join(' · ')}</p>
+              {held.note && <p className="shelf-note">{held.note}</p>}
+            </div>
+            <a className="console-button" href={link[1]} target="_blank" rel="noopener">Open in {link[0]} ↗</a>
+          </div>
+        ) : <p className="shelf-empty">Pull one out to see what it is.</p>}
+      </div>
+    </div>
+  );
+}
 
 function Currently() {
   const [roll, setRoll] = useCurState(0);
   const seed = dayIndex() + roll;
   const pick = seed % FEATURED.length;
   const feat = FEATURED[pick];
-  const shelf = [];
-  for (let i = 0; i < 7; i++) shelf.push(SHELF[(seed * 3 + i * 5) % SHELF.length]);
   const [fLabel, fHref] = LINKS[feat.m](feat.t);
 
   return (
-    <section id="currently" className="now-playing">
+    <section className="now-playing">
       <div className="np-feature">
-        <a className="lcd-screen lcd-live np-screen" href={fHref} target="_blank" rel="noopener" aria-label={'Open ' + feat.t + ' in ' + fLabel}>
-          <div className="lcd-status"><span><Led /> Now playing · {MEDIUM_LABEL[feat.m]}</span><span>{feat.yr}</span></div>
+        <div className="lcd-screen lcd-live np-screen">
+          <div className="lcd-status"><span><Led />Now playing</span><span>{MEDIUM_LABEL[feat.m]}</span></div>
           <NowPlayingArt medium={feat.m} pickKey={seed} />
-          <div className="np-title"><Scramble text={feat.t} /></div>
-          <div className="np-by">{feat.by}</div>
-          <div className="lcd-bottom"><span>Pick {pad2c(pick + 1)} / {pad2c(FEATURED.length)}</span><span>{fLabel} ↗</span></div>
-        </a>
-        <div className="np-note np-swap" key={seed}>
-          <p className="console-label">Why it stays with me</p>
-          <h2>{feat.t}</h2>
-          <p className="np-meta">{feat.by} · {MEDIUM_LABEL[feat.m]} · {feat.yr}</p>
-          <p className="np-quote">{feat.note}</p>
-          <div className="np-actions">
-            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗</a>
-            <button className="console-button" onClick={() => setRoll(r => r + 1)}><span aria-hidden="true">↻</span> Shuffle</button>
+          <h2 className="np-title"><Scramble text={feat.t} /></h2>
+          <p className="np-by">{feat.by}, {feat.yr}</p>
+        </div>
+        <div className="np-note">
+          <div className="np-swap" key={seed}>
+            <h3>Why it stays with me</h3>
+            <p className="np-quote">{feat.note}</p>
           </div>
+          <div className="np-actions">
+            <button type="button" className="console-button is-primary" onClick={() => setRoll((r) => r + 1)}><span aria-hidden="true">↻</span> Shuffle</button>
+            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗</a>
+          </div>
+          <span role="status" className="sr-only">{roll ? feat.t + ' by ' + feat.by : ''}</span>
         </div>
       </div>
 
-      <div className="np-shelf">
-        <p className="console-label">Also on the shelf</p>
-        <ol>
-          {shelf.map((s, i) => {
-            const [lbl, href] = LINKS[s.m](s.t);
-            return (
-              <Reveal as="li" key={seed + ':' + s.t + i} delay={i * 60} y="10px">
-                <a href={href} target="_blank" rel="noopener">
-                  <span className="np-idx" aria-hidden="true">{pad2c(i + 1)}</span>
-                  <span className="np-name">{s.t}</span>
-                  <span className="np-medium">{MEDIUM_LABEL[s.m]}</span>
-                  <span className="np-src">{lbl} ↗</span>
-                </a>
-              </Reveal>
-            );
-          })}
-        </ol>
-      </div>
+      <Shelf playing={feat.t} />
     </section>
   );
 }

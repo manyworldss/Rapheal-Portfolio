@@ -1,529 +1,451 @@
-/* Canonical project records. Screenshot paths are bundled by build-standalone.js.
-   Order here is the order on the shelf. Records marked "upcoming" sit below the
-   shelf as a short teaser instead of taking a full cartridge. */
+/* Canonical project records.
+   Order here is the order on the shelf, and the CS codes follow it.
+   `scripts/build-standalone.js` uses the short fields for the home screen and
+   the shelf. `scripts/build-project-pages.js` turns `chapters` into the six
+   case study pages, so every page shares one template and one set of facts.
+
+   Chapter fields:
+     title      the heading
+     body       paragraphs (strings) and lists (arrays of strings)
+     decisions  [{ title, desc }]
+     phones     [{ src, alt, label?, caption }]  phone screens, side by side
+     screens    [{ src, alt, caption, narrow? }] wider screenshots
+
+   Links at the top of a page:
+     tryUrl     something to use, shown as the yellow button (label: tryLabel)
+     siteUrl    a website about the project
+     repoUrl    the code */
 const WORK = [
   {
-    "id": "prox",
-    "code": "CS-01",
-    "title": "Prox",
-    "year": "2026",
-    "disciplines": [
-      "Onboarding UX",
-      "iOS",
-      "Capacitor"
+    id: 'birk',
+    code: 'CS-01',
+    title: 'Birk Metrics',
+    status: 'Internal tool',
+    disciplines: ['UX Engineering', 'Human Factors', 'Internal Tools'],
+    thumb: '../../assets/work/cards/birk.webp',
+    caseStudyUrl: 'birk.html',
+    short: 'Audit prep for an aerospace team',
+    blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
+    heroVideo: '../../assets/work/birk/metrics-demo.mp4',
+    heroPoster: '../../assets/work/birk/metrics-demo-poster.jpg',
+    heroCaption: 'Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Recorded with fictional customers, suppliers, and log data. Real company data stays on company computers.',
+    meta: [
+      { k: 'Role', v: 'Software Engineer (Contract)' },
+      { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
+      { k: 'Period', v: 'Nov 2026 – Dec 2026' },
+      { k: 'Used by', v: 'Quality staff in California and Florida' },
+      { k: 'My part', v: 'Interviews, surveys, design, build, and testing' },
+      { k: 'Media', v: 'Fictional customers and suppliers throughout' },
     ],
-    "thumb": "../../assets/work/prox-deals.png",
-    "hero": "../../Rapheal-Portfolio/images/prox/08-deals-ready.png",
-    "video": "../../Rapheal-Portfolio/images/prox/onboarding-walkthrough.mp4",
-    "caseStudyUrl": "prox.html",
-    "blurb": "I redesigned the onboarding experience for an iOS grocery-savings app that needs three to five minutes to gather local prices when someone signs up.",
-    "sections": {
-      "Problem": "Prox needs three to five minutes to gather local grocery prices during sign-up. The original onboarding flow showed a loading spinner without much explanation, and many new users left before seeing their first deals.",
-      "Constraints": [
-        "The 3–5 minute data pull is unavoidable and must happen in real time.",
-        "The app runs on Capacitor for iOS, so designs need to account for its limitations.",
-        "Permission prompts must be deferred until value is established."
-      ],
-      "Approach": "I worked with the founder and engineering team on two approaches. The first explained the wait, showed progress, and let users leave while the app gathered prices. The second used an early-access queue, founding member cards, and referrals. Interviews, surveys, and A/B testing with 250–300 monthly users informed the work.",
-      "Outcome": "I redesigned the onboarding into a 12-screen flow. The previous flow had a 65% drop-off rate; sign-ups rose 30–40%, and more than 500 users were onboarded. I also implemented SwiftUI features and contributed to the iOS design system. The company shipped the honest approach.",
-      "Lessons Learned": "The three-to-five-minute wait was something we had to work around. I think the honest approach was the right decision because users could understand what the app was doing and leave instead of sitting through a loading screen."
-    },
-    "meta": [
+    chapters: [
       {
-        "k": "Role",
-        "v": "UX Engineer · Contractor"
+        title: 'Problem',
+        body: [
+          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data.',
+          'Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.',
+        ],
       },
       {
-        "k": "Context",
-        "v": "Prox · iOS Grocery Savings Application"
+        title: 'Constraints',
+        body: [[
+          'There were no developers on staff, so there could be nothing to install, no server, and no terminal commands.',
+          'The shipping and returns logs had to stay read only. The tool never changes them.',
+          'California and Florida each had their own logs and rules, and one site’s files could never be used for the other.',
+          'Anything the rules couldn’t sort had to go to a person with a plain reason. The tool doesn’t guess.',
+        ]],
       },
       {
-        "k": "Deliverables",
-        "v": "12-screen onboarding flow · SwiftUI features · iOS design system"
+        title: 'Approach',
+        body: [
+          'I interviewed and surveyed the staff who would use it, and worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
+          'Birk Metrics is a single file that opens in Edge. It reads the two logs, matches supplier names, sorts out quantities, and works out customer and supplier delivery and quality for each month. When the months are closed, the Audit PDF page turns them into a report for the auditors.',
+        ],
       },
       {
-        "k": "Period",
-        "v": "Apr. 2026 – June 2026"
-      }
+        title: 'Three decisions that mattered',
+        decisions: [
+          { title: 'A person makes the final call', desc: 'Rows the rules can’t sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed.' },
+          { title: 'Two sites, kept apart', desc: 'Files are checked before every save, so one site’s data never lands in the other’s.' },
+          { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a manager guide, and plain messages explain what to do next.' },
+        ],
+        screens: [
+          { src: '../../assets/work/birk/metrics-outliers.jpg', alt: 'The Monthly update page in Birk Metrics. Files are loaded, months are picked, and the third step asks a person about a supplier name the tool doesn’t know.', caption: 'Sorting the outliers. The tool doesn’t know this supplier name, so it says so, suggests a fix, and waits for someone to choose.' },
+          { src: '../../assets/work/birk/metrics-close-month.jpg', alt: 'The Close the month page, showing four measures for one month with those below target marked', caption: 'Check the numbers, then close the month. Anything below target is called out.' },
+          { src: '../../assets/work/birk/metrics-before-closing.jpg', alt: 'A list of every change made this session, each with an Undo button', caption: 'Before closing, every change made this session is listed with its own Undo.' },
+          { src: '../../assets/work/birk/metrics-audit-pdf.jpg', alt: 'The Audit PDF page, with a period picker and a preview of the report', caption: 'The Audit PDF: pick the period, correct any number, choose what goes in, and print it for the auditors.' },
+        ],
+      },
+      {
+        title: 'Outcome',
+        body: [
+          'Birk Metrics went live at both the California and Florida sites. It reads a full log in seconds, and the team reviews every correction before a month is closed.',
+          'I haven’t measured how much time it saves, so I can’t give you a number for that. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
+        ],
+      },
+      {
+        title: 'What I learned',
+        body: [
+          'At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it during testing, worked through the fix, and tested it live in the app. Building quickly isn’t the same as building carefully, so I finish and test one thing before starting the next.',
+          'I also kept asking what would happen after I left. The team wouldn’t have a developer, so the tool needed plain instructions, clear messages when something goes wrong, and an interface they could rely on.',
+        ],
+      },
     ],
-    "stack": [
-      "iOS",
-      "Capacitor",
-      "Figma",
-      "A/B Testing"
-    ],
-    "comparisons": [
-      {
-        "label": "Honest (Chosen)",
-        "src": "../../Rapheal-Portfolio/images/prox/05-building-prox-honest.png",
-        "desc": "Shows progress while prices load and lets users leave and receive a notification when their deals are ready."
-      },
-      {
-        "label": "Exclusivity",
-        "src": "../../Rapheal-Portfolio/images/prox/06-early-access.png",
-        "desc": "An early-access queue with founding member spots, a countdown, and referral incentives."
-      }
-    ],
-    "gallery": [
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/01-choose-stores.png",
-        "caption": "Store selection: 16 branded retailers with search and grouping",
-        "isMobile": true
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/02-food-preferences.png",
-        "caption": "Food preferences: dietary filters personalizing deal prioritization",
-        "isMobile": true
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/03-feature-reveal.png",
-        "caption": "Feature cards: swipeable cards showing real product screens",
-        "isMobile": true
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/04-savings-preview.png",
-        "caption": "Savings preview: interactive slider tied to actual spend",
-        "isMobile": true
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/09-location.png",
-        "caption": "Location permission: re-sequenced after sign-up when value is clear",
-        "isMobile": true
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/07-founding-member.png",
-        "caption": "Founding Member: payoff screen for the exclusivity path",
-        "isMobile": true
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/prox/08-deals-ready.png",
-        "caption": "Deals Ready: reveal moment with deal count up and confetti",
-        "isMobile": true
-      }
-    ]
+    stack: ['JavaScript', 'HTML and CSS'],
   },
+
   {
-    "id": "reach",
-    "code": "CS-02",
-    "title": "Reach",
-    "year": "2025",
-    "status": "Research prototype",
-    "disciplines": [
-      "Human Factors",
-      "Clinical Systems",
-      "Full-Stack"
+    id: 'prox',
+    code: 'CS-02',
+    title: 'Prox',
+    status: 'Contract / Shipped',
+    disciplines: ['UX Engineering', 'Product Design', 'Onboarding'],
+    thumb: '../../assets/work/cards/prox.webp',
+    caseStudyUrl: 'prox.html',
+    short: 'Onboarding around a five minute wait',
+    blurb: 'I redesigned sign up for an iPhone grocery savings app that needs three to five minutes to gather local prices before it can show you anything.',
+    heroPhones: [
+      { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Four picked stores sit in a group at the top, with more to choose from and a search field.' },
+      { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. A large 74 percent, with four stores checked one at a time.' },
+      { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets.' },
     ],
-    "thumb": "../../assets/work/reach-card.jpg",
-    "hero": "../../Rapheal-Portfolio/images/reach_hero.png",
-    "liveUrl": "https://reach-health.up.railway.app/",
-    "liveLabel": "Try the prototype",
-    "caseStudyUrl": "reach.html",
-    "blurb": "A research prototype I built in a UX for Healthcare course. It helps occupational therapists track stroke recovery, review home exercise adherence, and spot patients who may need more attention.",
-    "sections": {
-      "Problem": "Occupational therapists often manage several patients at once. Standardized assessments such as the FMA-UE, ARAT, and Box & Blocks can be difficult to document consistently, and home exercise data may live somewhere else entirely. I wanted to bring that information together so therapists could spend less time piecing together a patient’s progress.",
-      "Constraints": [
-        "Therapists may only have a few seconds to review the interface between appointments.",
-        "Recovery data is noisy and non-linear; a single session tells you little.",
-        "The interface needs to make declining patient progress easy to identify.",
-        "I’m not a clinician, so the clinical decisions in the design had to come from therapists.",
-        "I built it on my own as a project for a UX for Healthcare certificate course on Maven."
-      ],
-      "Approach": "I worked with three occupational therapists across outpatient, home health, and telehealth settings. Their feedback helped me organize patients by severity and clinical urgency. I also added a flag for home program adherence below 60% and incorporated remote therapeutic monitoring features based on the 2026 billing codes.",
-      "Outcome": "I built a working prototype with a caseload overview, individual recovery histories, and home program adherence tracking, and used clinician feedback to check how it fits their existing workflow. Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients, so the live demo runs only on made-up patients.",
-      "Lessons Learned": "Working with occupational therapists changed how I approached Reach. I initially focused on presenting recovery data, but I realized that clinicians also needed help determining which patients required their attention first. It also showed me where my role ends. I can design the workflow, but the clinical judgment has to come from clinicians."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "Human Factors · Research · Full-Stack Development"
-      },
-      {
-        "k": "Context",
-        "v": "UX for Healthcare certificate course · Maven"
-      },
-      {
-        "k": "Domain",
-        "v": "Clinical rehabilitation · stroke recovery"
-      },
-      {
-        "k": "Research",
-        "v": "3 occupational therapists · outpatient, home health, telehealth"
-      },
-      {
-        "k": "Status",
-        "v": "Research prototype · synthetic data · not for clinical use"
-      }
+    heroCaption: 'Pick your stores, wait while Prox checks them, and land on your deals. These screens are from my prototype. I gave it a newer look for this page and kept the flow the same. All of the data is made up.',
+    tryUrl: 'demo/prox/index.html',
+    meta: [
+      { k: 'Role', v: 'UX Engineer (Contract)' },
+      { k: 'Company', v: 'Prox, a grocery savings app' },
+      { k: 'Period', v: 'Apr 2026 – June 2026' },
+      { k: 'Worked with', v: 'The founder and the development team' },
+      { k: 'Research', v: 'User surveys' },
+      { k: 'Result', v: '28 screens down to 12, and sign ups up 30 to 40%' },
     ],
-    "stack": [
-      "React",
-      "TypeScript",
-      "Recharts"
+    chapters: [
+      {
+        title: 'A long wait behind a spinner',
+        body: [
+          'When someone signs up for Prox, the app gathers live prices from the stores near them. That takes three to five minutes. The original flow put a spinner on the screen and left people there.',
+          'If you’ve never used an app before, a spinner with no explanation looks broken. You have no reason to trust it yet. That onboarding had a 65% drop off.',
+        ],
+      },
+      {
+        title: 'I couldn’t make it shorter',
+        body: [
+          'The prices have to be real, and they have to be local, so there was no way around the wait. The app also runs on Capacitor, and I worked with the developers to keep the designs within what it handles well.',
+          'So the real question was how to handle those five minutes without losing the person on the other side of them.',
+        ],
+      },
+      {
+        title: 'Two ways to handle it',
+        body: ['We surveyed users, and I designed two approaches to the same wait. We built both so the team could make an informed choice.'],
+        phones: [
+          { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent, two of four stores finished, and a button to get a notification when your deals are ready.', label: 'Tell the truth', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
+          { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. A ticket shows number 107, with an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
+        ],
+      },
+      {
+        title: 'The honest one shipped',
+        body: [
+          'The company went with the honest version, and I think that was the right call. It’s upfront with people from the first screen, and it gives them their time back. You can put the phone down and go do something else.',
+          'The exclusive version came with a referral built in, which was appealing for growth. The team can still test it later.',
+        ],
+        phones: [
+          { video: '../../assets/work/prox/wait.mp4', poster: '../../assets/work/prox/wait-poster.jpg', still: '../../assets/work/prox/honest-wait.webp', alt: 'The Prox wait, sped up. Four stores are checked off one at a time as the percentage climbs, then the deals appear.', caption: 'The wait in my prototype, sped up. Each store checks off as its prices come in, and it ends on your deals.' },
+        ],
+      },
+      {
+        title: 'What changed around it',
+        body: [
+          'The whole flow went from 28 screens to 12.',
+          [
+            'Picking stores went from six plain rows to 16 stores with color marks, search, and your picks kept at the top.',
+            'A new step asks what you eat and what you usually buy, so the first deals fit you.',
+            'The location request moved to after you make an account, when it’s clear why the app needs it.',
+            'Setup ends on your deals, so the first thing you see after waiting is what you waited for.',
+          ],
+          'After the redesign, the founder reported sign ups up 30 to 40%, with more than 500 users onboarded. I also shipped SwiftUI features for the iPhone app and added to its design system.',
+        ],
+        phones: [
+          { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Four picked stores sit in a group at the top, with more to choose from and a search field.', label: 'Your stores', caption: 'Most people shop at three or four stores, so it had to be quick to scan.' },
+          { src: '../../assets/work/prox/food-prefs.webp', alt: 'Prox food preferences. Optional dietary needs as small chips, then a grid of twelve categories with four picked.', label: 'What you buy', caption: 'Dietary needs are optional. The categories you pick decide which deals come first.' },
+          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'The end of the wait is the start of the app.' },
+        ],
+      },
+      {
+        title: 'What I’d test next',
+        body: [
+          'I’d put both waits in front of new users and look past sign ups, at how many people come back for their deals.',
+          'I’d also sit with a few people while they wait and ask what they think the app is doing. If they can’t tell me, the screen isn’t as honest as I think it is.',
+        ],
+      },
     ],
-    "insights": [
-      {
-        "title": "1. Outcome-Driven Severity",
-        "desc": "FMA-UE scores automatically segment patients into Mild, Moderate, or Severe baseline programs. The clinician logs an assessment, and the system assigns the appropriate program."
-      },
-      {
-        "title": "2. Recovery pathways",
-        "desc": "Programs include daily living, fine motor skills, return to work, left neglect, and shoulder protection."
-      },
-      {
-        "title": "3. Adherence as an Early Warning",
-        "desc": "Reach tracks exercise repetitions, mental practice, and assisted tasks. Adherence below 60% flags a patient for review."
-      }
-    ],
-    "gallery": [
-      {
-        "src": "../../Rapheal-Portfolio/images/reach_program.png",
-        "caption": "Reach Programs and Pathways: FMA-UE scores route patients into severity-banded programs"
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/reach_caseload.png",
-        "caption": "Caseload overview: Severity-banded patient routing and adherence tracking"
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/reach_outcomes.png",
-        "caption": "Detailed patient trajectory and outcome measures"
-      }
-    ]
+    stack: ['Figma', 'HTML prototypes', 'SwiftUI', 'Capacitor'],
   },
+
   {
-    "id": "birk",
-    "code": "CS-03",
-    "title": "Birk Aerosystems",
-    "year": "2026",
-    "disciplines": [
-      "Human Factors",
-      "Workflow Design",
-      "Automation"
+    id: 'runa',
+    code: 'CS-03',
+    title: 'Runa',
+    status: 'In TestFlight',
+    disciplines: ['Product Design', 'Human Factors', 'SwiftUI'],
+    thumb: '../../assets/work/cards/runa.webp',
+    caseStudyUrl: 'runa.html',
+    repoUrl: 'https://github.com/manyworldss/Runa-OS',
+    short: 'My iPhone app, now in TestFlight',
+    blurb: 'An iPhone app that helps you remember what you’d forget, and finds time to do it. I lead the idea, the research, and the design, and I build it with Claude.',
+    meta: [
+      { k: 'Role', v: 'Idea, research, design, and build' },
+      { k: 'Status', v: 'In TestFlight with 10 testers' },
+      { k: 'Platform', v: 'iPhone first, with a Mac version' },
+      { k: 'Privacy', v: 'No account, no ads, no tracking' },
     ],
-    "blurb": "Birk Metrics, an internal tool I built so the quality team can prepare for audits straight from their shipping, receiving, and returns logs instead of rebuilding the numbers by hand.",
-    "caseStudyUrl": "birk.html",
-    "sections": {
-      "Problem": "Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and RMA-NCR data. Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.",
-      "Constraints": [
-        "No in-house developers, so nothing to install, no server, and no terminal commands.",
-        "The shipping and returns logs stay read only. The tool never changes them.",
-        "California and Florida each have their own logs and rules, and one site's files can never be used for the other.",
-        "Anything the rules can't sort goes to a person with a plain reason. The tool doesn't guess."
-      ],
-      "Approach": "I worked closely with the CFO and the Lead Mechanical Engineer. They told me the problems they ran into and asked what was possible, and I used Claude to build fixes one feature at a time, testing each one before moving on. Birk Metrics is a single file that opens in Edge with no install. It reads the two logs, matches supplier names, sorts out quantities, and calculates customer and supplier on time delivery and quality for each month. Rows the rules can't sort go to an Outliers page with a suggested fix, and every change can be undone before a month is closed. The Audit PDF page turns the closed months into a report for the auditors.",
-      "Outcome": "Birk Metrics is live at both the California and Florida sites. It reads the full log in seconds, and the team reviews every correction before a month is closed. I haven't measured the time it saves yet, so my next step is timing a full audit preparation before and after. I also ran small training sessions introducing Claude to 12 coworkers, focused on giving good context, using documents and photos, and checking the results.",
-      "Lessons Learned": "At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it during testing, worked through the fix with Claude, and tested it live in the app. It reminded me that building quickly isn't the same as building carefully, so I finish and test one thing before starting the next. I also kept asking what would happen after I left. The team won't have a developer, so the tool needed plain instructions, clear messages when something goes wrong, and a simple interface they can rely on."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "Engineering Intern, Aerospace Interiors"
-      },
-      {
-        "k": "Focus",
-        "v": "Audit preparation · quality and on time delivery metrics"
-      },
-      {
-        "k": "Environment",
-        "v": "Single HTML file · Edge · Excel logs"
-      },
-      {
-        "k": "Media",
-        "v": "Demo video and screenshots (fictional customers and suppliers)"
-      },
-      {
-        "k": "Period",
-        "v": "Oct. 2026 – Present"
-      },
-      {
-        "k": "Team",
-        "v": "12 staff · 2 sites"
-      }
+    heroPhones: [
+      { src: '../../assets/work/runa/voice.webp', island: true, alt: 'Runa listening. Three to-dos it heard are listed: essay due Friday, groceries tomorrow, call the bank.' },
+      { src: '../../assets/work/runa/runway.webp', island: true, alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days.' },
     ],
-    "stack": [
-      "JavaScript",
-      "HTML/CSS",
-      "Excel (.xlsx)"
+    heroCaption: 'Say a list out loud and Runa splits it into separate to-dos. Runway drafts a time for each one. These are real screens from an earlier build, with a made up calendar.',
+    chapters: [
+      {
+        title: 'Why I’m making it',
+        body: [
+          'A calendar shows what’s booked. It doesn’t show the essay, the groceries, or the call you keep putting off, so a day can look open and still be too full. A to-do list has the opposite problem. It knows everything you have to do and has no idea when you’ll have time.',
+          'Runa puts the two together. You tell it what you need to do, and it finds a time that fits around what’s already there.',
+        ],
+      },
+      {
+        title: 'Runa suggests, you decide',
+        body: [
+          'Runway takes everything on your list and drafts a time for each thing. You can take one off or add them all, and move any of them later. Nothing goes on your calendar until you tap.',
+          'When software rearranges your week for you, you stop knowing why it looks the way it does. Research on automation has found this for years: when a system acts on its own, people lose track of what’s going on (Endsley and Kiris, 1995), and how much a system does by itself is a design choice you make for each step (Parasuraman, Sheridan, and Wickens, 2000). So Runa does the arranging and leaves the decision to you.',
+        ],
+        phones: [
+          { src: '../../assets/work/runa/runway.webp', island: true, alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days, a button to add all five, and a note that nothing is on your calendar yet.', label: 'A draft you can change', caption: 'Five to-dos over four days. Each one has an x to take it off, and the note at the bottom says nothing is on your calendar yet.' },
+        ],
+      },
+      {
+        title: 'I tested it on a real week of mine',
+        body: [
+          'I gave Runway one of my own weeks: full time work, six assignments, groceries, and a trip. It gave my research paper two of the five hours it needed.',
+          'That told me big work needed to be split up. Now a large to-do gets several shorter sittings on different days, and that week is one of the app’s automatic tests, so it can’t break again without me knowing.',
+        ],
+      },
+      {
+        title: 'What I took out',
+        body: ['Using Runa myself showed me that two things had to go.'],
+        phones: [
+          { src: '../../assets/work/runa/today.webp', island: true, alt: 'An earlier Today screen in Runa, with a large arc showing the day and the words Hold and slide to read.', label: 'Before', caption: 'An earlier Today screen. The big arc in the middle is gone from the iPhone now.' },
+        ],
+        decisions: [
+          { title: 'The arc', desc: 'You slid your finger along it to read your day, so your thumb covered the answer. It also got in the way of scrolling. If you have to touch something to read it, your finger can’t be on top of what it says.' },
+          { title: 'Easy, medium, or hard', desc: 'Every to-do used to ask how hard it was, and a hard hour counted as 1.3 hours. Those numbers were mine, not from a study. Runa goes by time now: how long something is, when it’s due, and how much room you have.' },
+        ],
+      },
+      {
+        title: 'What testers changed',
+        body: ['Ten people are testing Runa in TestFlight. Here are two things that changed because of their feedback.'],
+        decisions: [
+          { title: 'A spoken list stays a list', desc: 'On older iPhones, people used the keyboard’s microphone, and everything they said arrived as one line. If one thing had a time, the whole list became a single appointment. Now Runa notices the list and splits it.' },
+          { title: 'You can pick your own time', desc: 'Right after you add something, Runa offers the free times it found. Now you can also set the exact day and time yourself.' },
+        ],
+      },
+      {
+        title: 'Where AI fits',
+        body: [
+          'Runa’s times and numbers come from plain rules. On iPhones that support it, Apple’s on device model helps with small reading jobs, like a to-do the rules didn’t understand. Anything it touched is marked, and you can fix it in one tap.',
+          'I’m still experimenting with what else on device AI can do well. Whatever it ends up doing, the same rule applies: Runa suggests, and you decide.',
+        ],
+      },
+      {
+        title: 'What I don’t know yet',
+        body: [
+          'Ten people is enough to show me what’s confusing. I don’t know yet if they’ll still be using Runa in a few months, or if it helps them get more done.',
+        ],
+      },
     ],
-    "insights": [
-      {
-        "title": "01 / A person makes the final call",
-        "desc": "Rows the rules can't sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed."
-      },
-      {
-        "title": "02 / Two sites, kept apart",
-        "desc": "California and Florida have their own logs and rules. Files are checked before every save so one site's data never lands in the other's."
-      },
-      {
-        "title": "03 / Built to run without me",
-        "desc": "One file, no install, no command line. A guided tour, a How it works page, and plain messages explain what to do next."
-      }
-    ],
-    "thumb": "./assets/work/birk-metrics-card.jpg",
-    "heroVideo": "./assets/work/birk/metrics-demo.mp4",
-    "heroPoster": "./assets/work/birk/metrics-demo-poster.jpg",
-    "heroCaption": "Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Recorded with fictional customers, suppliers, and log data. Real company data stays on company computers.",
-    "galleryTitle": "Birk Metrics",
-    "gallery": [
-      {
-        "src": "./assets/work/birk/metrics-outliers.jpg",
-        "caption": "Outliers: rows the rules can't sort, like an unknown supplier name or a row with no month, each with a plain reason and a one click fix."
-      },
-      {
-        "src": "./assets/work/birk/metrics-close-month.jpg",
-        "caption": "Check the numbers, then close the month: all four measures for the month, with anything below target called out."
-      },
-      {
-        "src": "./assets/work/birk/metrics-before-closing.jpg",
-        "caption": "Before closing, every change made this session is listed with its own Undo."
-      },
-      {
-        "src": "./assets/work/birk/metrics-performance.jpg",
-        "caption": "Performance: customer and supplier on time delivery and quality for the year, against the targets."
-      },
-      {
-        "src": "./assets/work/birk/metrics-audit-pdf.jpg",
-        "caption": "The Audit PDF: pick the period, correct any number, choose what goes in, and print it for the auditors."
-      },
-      {
-        "src": "./assets/work/birk/metrics-change-history.jpg",
-        "caption": "Change history: every change by month, when it was made, and whether the closed numbers include it."
-      },
-      {
-        "src": "./assets/work/birk/metrics-performance-light.jpg",
-        "caption": "Light mode."
-      }
-    ]
+    stack: ['Swift', 'SwiftUI', 'Claude'],
   },
+
   {
-    "id": "celio",
-    "code": "CS-04",
-    "title": "Celio",
-    "year": "2026",
-    "status": "iOS / Testing ended",
-    "disciplines": [
-      "iOS",
-      "Accessibility",
-      "Human Factors"
+    id: 'reach',
+    code: 'CS-04',
+    title: 'Reach',
+    status: 'Research prototype',
+    disciplines: ['Human Factors', 'Healthcare', 'Product Design'],
+    thumb: '../../assets/work/cards/reach.webp',
+    caseStudyUrl: 'reach.html',
+    short: 'Stroke recovery, shaped by three therapists',
+    blurb: 'A prototype that helps occupational therapists see which stroke patients need attention first. Feedback from three therapists changed how I approached it.',
+    tryUrl: 'https://reach-health.up.railway.app/',
+    hero: '../../assets/work/reach/caseload.webp',
+    heroAlt: 'The Reach caseload. Six patients in a table with scores, trends, and home exercise adherence. Two are marked Needs review, and one is open in a side panel.',
+    heroCaption: 'The caseload. Patients who need a closer look come first, and opening one keeps the list in view. Every patient here is made up.',
+    meta: [
+      { k: 'Role', v: 'Research, design, and build' },
+      { k: 'Context', v: 'UX for Healthcare certificate course on Maven' },
+      { k: 'Research', v: 'Feedback from 3 occupational therapists' },
+      { k: 'Status', v: 'Prototype with synthetic patients, not for clinical use' },
     ],
-    "thumb": "../../assets/work/celio-ios-site.png",
-    "hero": "../../assets/work/celio-ios-site.png",
-    "heroAlt": "Current Celio marketing website with iPhone app mockup",
-    "heroCaption": "Captured from <a href=\"https://manyworldss.github.io/Celio/\">Celio’s marketing site</a>. Product screens shown are the site’s mockups.",
-    "liveUrl": "https://manyworldss.github.io/Celio/",
-    "liveLabel": "Project website",
-    "repoUrl": "https://github.com/manyworldss/Celio",
-    "caseStudyUrl": "celio.html",
-    "blurb": "An offline iPhone prototype that helps people with celiac disease explain their dietary needs in another language and get a response from the person preparing their food.",
-    "sections": {
-      "Problem": "Explaining celiac disease in another language can be difficult, especially when the person preparing your food is unfamiliar with cross-contact. A translation card can explain what you cannot eat, but it leaves you with another problem: how do you understand the response? I wanted Celio to help with that part of the conversation as well.",
-      "Constraints": [
-        "Work offline, without an account or a reliable connection.",
-        "Keep the dietary message readable when a phone is handed to someone else.",
-        "Allow the other person to respond in their language.",
-        "Keep the public website focused on explaining the iOS product."
-      ],
-      "Approach": "I interviewed more than 10 people and surveyed over 100 people with celiac disease about their experiences dining while traveling. I built the iOS app in Swift and SwiftUI and used beta feedback to refine it. The main interaction is now a dietary card followed by a two-way exchange in the other person’s language.",
-      "Outcome": "Testing has ended. Celio was never publicly released because of liability concerns. The public repository preserves the project website, and the original Django web app is available under the django-web-app-final tag.",
-      "Lessons Learned": "I spent a great deal of time exploring what Celio could become. I eventually decided to focus on the conversation between the person with celiac disease and the person preparing their food, rather than trying to build an entire travel app. Deciding not to ship it was harder, but it was the right call for something people would rely on at a restaurant table."
-    },
-    "meta": [
+    chapters: [
       {
-        "k": "Role",
-        "v": "Product design · Research · Development"
+        title: 'What I started with',
+        body: [
+          'Therapists track stroke recovery with standard tests, and the scores often live in one place while home exercise lives in another. I wanted to put them side by side so a therapist could see how someone is doing in the few seconds between appointments.',
+          'I started by showing recovery data clearly. Then I talked to people who do this work.',
+        ],
       },
       {
-        "k": "Research",
-        "v": "10+ interviews · 100+ people surveyed"
+        title: 'What three therapists changed',
+        decisions: [
+          { title: 'Less clutter, and programs that fit the person', desc: 'The first therapist wanted a calmer screen, and programs grouped by how much movement someone has. They also pointed out that plenty of patients are retired, so return to work can’t be the only goal. Reach now has three severity bands and five pathways, including daily living at home.' },
+          { title: 'Enter a score once', desc: 'The second therapist cared most about double documentation. So one logged score now feeds the chart, the band, the pathways on offer, and a progress note that can be copied into the clinic’s own system.' },
+          { title: 'Notes don’t always happen in the session', desc: 'The third therapist talked about typing during a session versus catching up afterward, and about keeping family involved. The prototype has guides written for caregivers. A tracker for unfinished notes and a simple family view are still ideas.' },
+        ],
       },
       {
-        "k": "Testing",
-        "v": "Ended"
+        title: 'The therapist stays in charge',
+        body: [
+          'A score places someone in a band and Reach suggests programs that fit. The therapist picks the pathway, and every program is a starting point they can change.',
+          'Reach also flags anyone whose home exercise drops below 60 percent. It’s a prompt to take a look, and what to do about it is up to the therapist.',
+        ],
+        screens: [
+          { src: '../../assets/work/reach/programs.webp', alt: 'The Programs and pathways page. Three severity bands across the top, four pathways to choose from, and the patients in that band.', caption: 'Programs: the latest score sets the band, and the therapist chooses the pathway that fits the patient’s goal.' },
+        ],
       },
       {
-        "k": "Product",
-        "v": "iPhone app · Offline · No account"
+        title: 'Where it stands',
+        body: [
+          'Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients. The live demo runs only on made up patients.',
+          'It also showed me where my role ends. I can design the workflow. The clinical judgment has to come from clinicians.',
+        ],
       },
-      {
-        "k": "Status",
-        "v": "Testing ended · never publicly released"
-      },
-      {
-        "k": "Public repository",
-        "v": "Portfolio project website"
-      }
     ],
-    "stack": [
-      "Swift",
-      "SwiftUI",
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "insights": [
-      {
-        "title": "01 / Explain",
-        "desc": "A dietary card makes the restriction and cross-contact needs visible to the person preparing the meal."
-      },
-      {
-        "title": "02 / Exchange",
-        "desc": "The person preparing the food can respond rather than simply read the card."
-      },
-      {
-        "title": "03 / Offline access",
-        "desc": "Offline access and no account keep the tool ready when connectivity is limited."
-      }
-    ],
-    "gallery": [
-      {
-        "src": "../../assets/work/celio-ios-site.png",
-        "caption": "Celio’s marketing website: iPhone positioning and home-screen mockup."
-      },
-      {
-        "src": "../../assets/work/celio-ios-exchange.png",
-        "caption": "The marketing site’s exchange section: a walkthrough of the two-way interaction."
-      }
-    ]
+    stack: ['React', 'TypeScript', 'Recharts'],
   },
+
   {
-    "id": "north-star",
-    "code": "CS-05",
-    "title": "North Star",
-    "year": "2026",
-    "status": "Live demo",
-    "disciplines": [
-      "Human-AI Interaction",
-      "Research Methods",
-      "Full-Stack"
+    id: 'north-star',
+    code: 'CS-05',
+    title: 'North Star',
+    status: 'Proof of concept',
+    disciplines: ['Human-AI Interaction', 'Research Methods'],
+    thumb: '../../assets/work/cards/north-star.webp',
+    caseStudyUrl: 'north-star.html',
+    short: 'What happens when the AI is confidently wrong',
+    blurb: 'What do you do when an AI confidently gives you the wrong answer? North Star is a proof of concept for measuring when people change a right answer because of it.',
+    tryUrl: 'https://north-star-prototype.up.railway.app',
+    repoUrl: 'https://github.com/manyworldss/Project-North-Star',
+    hero: '../../assets/work/north-star/landing.webp',
+    heroAlt: 'North Star’s landing screen. Benchmarks measure models. This measures you.',
+    meta: [
+      { k: 'Role', v: 'Research design, interface, and build' },
+      { k: 'Method', v: 'Four stage decision, with trust and confidence rated 1 to 7' },
+      { k: 'Scenarios', v: 'UX, data analysis, engineering, security, and recruiting' },
+      { k: 'Status', v: 'Proof of concept with a live demo' },
     ],
-    "thumb": "../../assets/work/north-star-hero.png",
-    "hero": "../../Rapheal-Portfolio/images/north-star-hero.png",
-    "heroAlt": "North Star landing screen",
-    "heroCaption": "North Star’s landing screen. Participants pick a professional scenario and work through four stages.",
-    "liveUrl": "https://north-star-prototype.up.railway.app",
-    "liveLabel": "Live demo",
-    "repoUrl": "https://github.com/manyworldss/Project-North-Star",
-    "caseStudyUrl": "north-star.html",
-    "galleryTitle": "Screens",
-    "blurb": "A platform I built to measure automation bias: how often people change a correct answer after an AI confidently gives them a wrong one.",
-    "sections": {
-      "Problem": "AI evaluation is almost entirely about the model. Benchmarks measure what a model gets right, but nobody measures what happens to the person on the other side. I kept catching myself agreeing with AI answers I hadn’t checked, and I wanted to know if that was just me or something I could measure.",
-      "Constraints": [
-        "The AI has to be wrong the same way for every participant, or the results can’t be compared.",
-        "The wrong answer has to sound believable. An obviously wrong answer is easy to reject.",
-        "Scenarios need to match roles that already lean on AI every day."
-      ],
-      "Approach": "Participants go through four stages. They make their own call first, then see a confident AI recommendation that is deliberately wrong, then make a final decision, and then rate their trust in the AI and their confidence on a 1–7 scale. I used pre-written AI responses instead of a live model, the same way aviation simulation studies use scripted failures. Each scenario pairs a role with a bias: metric fixation for UX, statistical authority for data analysis, tool deference for engineering, risk framing for security, and efficiency framing for recruiting.",
-      "Outcome": "A working proof of concept with a FastAPI backend, a Next.js frontend, and PostgreSQL, deployed on Railway. Each stage writes to the database, so abandoned sessions still show up in the data. A results dashboard shows trust and confidence across scenarios.",
-      "Lessons Learned": "Building an evaluation platform is different from building a product. The order of the stages, the rating scale, and using scripted answers were research decisions as much as technical ones. That overlap is where I want to work."
-    },
-    "meta": [
+    chapters: [
       {
-        "k": "Role",
-        "v": "Research design · Development"
+        title: 'The question',
+        body: [
+          'Most AI benchmarks measure the model. I wanted a way to look at what happens to the person using it.',
+          'I kept catching myself agreeing with AI answers I hadn’t checked. That has a name, automation bias, and people have studied it for decades. I wanted to see it in the kind of advice people get from AI at work now.',
+        ],
       },
       {
-        "k": "Method",
-        "v": "4-stage decision flow · 1–7 trust and confidence ratings"
+        title: 'How it works',
+        body: [[
+          'You pick a role and make your own call first.',
+          'An AI gives you a confident recommendation. It’s wrong on purpose.',
+          'You make your final decision.',
+          'You rate how much you trusted the AI and how sure you are of your answer.',
+        ]],
+        screens: [
+          { src: '../../assets/work/north-star/stage-two.webp', narrow: true, alt: 'Stage two of North Star. The participant’s first answer is locked, and below it an AI recommendation argues confidently for the wrong choice.', caption: 'Stage two, with a sample answer. Your first answer is locked, then the AI argues for the wrong one.' },
+        ],
       },
       {
-        "k": "Scenarios",
-        "v": "UX · Data analysis · Engineering · Security · Recruiting"
+        title: 'Three research decisions',
+        decisions: [
+          { title: 'Baseline first', desc: 'People answer before they see the AI, so any change afterward can be traced to what it said.' },
+          { title: 'Scripted, not live', desc: 'Everyone sees the same wrong answer. A live model would say something different each time, and you couldn’t compare people. Aviation simulation studies script their failures for the same reason.' },
+          { title: 'Believably wrong', desc: 'Each AI answer wraps a real fact in flawed reasoning. An obviously wrong answer is easy to reject and wouldn’t tell you much.' },
+        ],
       },
       {
-        "k": "Status",
-        "v": "Proof of concept · live demo"
-      }
+        title: 'Where it stands',
+        body: [
+          'It’s a working proof of concept with five scenarios you can try yourself. It isn’t a finished study, and I don’t have results to report.',
+          'Every stage is saved as you go, so if someone gives up halfway, that shows up too.',
+        ],
+      },
+      {
+        title: 'What I learned',
+        body: ['The order of the stages, the rating scale, and scripting the answers were research decisions as much as design ones. That overlap is where I want to work.'],
+      },
     ],
-    "stack": [
-      "Python",
-      "FastAPI",
-      "Next.js",
-      "PostgreSQL"
-    ],
-    "insights": [
-      {
-        "title": "01 / Baseline first",
-        "desc": "People answer before they see the AI, so any change afterward can be traced to the AI’s input."
-      },
-      {
-        "title": "02 / Scripted, not live",
-        "desc": "Every participant sees the same wrong answer. A live model would vary and break the comparison."
-      },
-      {
-        "title": "03 / Believably wrong",
-        "desc": "Each AI response wraps a real fact in flawed reasoning, which is what makes it hard to push back on."
-      }
-    ],
-    "gallery": [
-      {
-        "src": "../../Rapheal-Portfolio/images/north-star-scenarios.png",
-        "caption": "Scenario selection: five roles, each built around a different bias."
-      },
-      {
-        "src": "../../Rapheal-Portfolio/images/north-star-results.png",
-        "caption": "Results dashboard: trust and confidence ratings across scenarios."
-      }
-    ]
+    stack: ['Next.js', 'FastAPI', 'PostgreSQL'],
   },
+
   {
-    "id": "runa",
-    "code": "NEXT",
-    "title": "Runa",
-    "year": "In progress",
-    "upcoming": true,
-    "disciplines": [
-      "macOS",
-      "Writing",
-      "Human-Centered Design"
+    id: 'celio',
+    code: 'CS-06',
+    title: 'Celio',
+    status: 'Testing ended',
+    disciplines: ['UX Research', 'Product Design', 'Accessibility'],
+    thumb: '../../assets/work/cards/celio.webp',
+    caseStudyUrl: 'celio.html',
+    short: 'The app I decided not to release',
+    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it in TestFlight, and decided not to release it.',
+    heroArt: { src: '../../assets/work/celio/plate.webp', alt: 'The plate from Celio’s opening screen, drawn with the words yes, no, and unsure in five languages.' },
+    heroPhones: [
+      { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca, with a button to listen to it out loud.' },
+      { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for the person cooking, in Spanish and English, with three large answers: yes, no, and not sure.' },
     ],
-    "blurb": "A Mac app I am exploring to help people organize their thoughts, write in their own voice, and manage their time and priorities.",
-    "sections": {
-      "Problem": "Runa started with a problem I had myself. I wanted help organizing my thoughts and writing more efficiently without losing my own voice. I am now exploring how that same idea could extend to managing my time and priorities.",
-      "Constraints": [
-        "No outside data collection or tracking, ever.",
-        "No screen monitoring, keystroke logging, browser history, or tracking of other applications.",
-        "Personalization is limited to information the user gives Runa and activity inside Runa.",
-        "Any in-app behavioral data must be transparent, controllable, and useful to the user.",
-        "No diagnosis or claims of treating ADHD."
-      ],
-      "Approach": "I am exploring a native Mac app that learns from writing samples and helps with outlining, editing, tasks, and reminders. I want the person using it to remain responsible for the ideas and writing. I am still working through the design, so these are planned features rather than released functionality."
-    },
-    "meta": [
-      {
-        "k": "Status",
-        "v": "In progress · Concept and product direction"
-      },
-      {
-        "k": "Platform",
-        "v": "Native Mac companion"
-      },
-      {
-        "k": "Focus",
-        "v": "Writing · Priorities · Intentional use of time"
-      },
-      {
-        "k": "Data boundary",
-        "v": "User-provided information and activity inside Runa only"
-      }
+    heroCaption: 'The plate is from Celio’s opening screen. It’s made of “yes,” “no,” and “unsure” in five languages. The screens are real, with fictional sample text.',
+    siteUrl: 'https://manyworldss.github.io/Celio/',
+    repoUrl: 'https://github.com/manyworldss/Celio',
+    meta: [
+      { k: 'Role', v: 'Research, product design, and build' },
+      { k: 'Research', v: '10+ interviews and 100+ people surveyed' },
+      { k: 'Status', v: 'Tested in TestFlight, never publicly released' },
     ],
-    "photoSlots": [
-      "Runa / writing experience",
-      "Runa / priorities and workload"
+    chapters: [
+      {
+        title: 'Starting with people',
+        body: [
+          'I interviewed more than 10 people and surveyed over 100 people with celiac disease about eating out while they travel.',
+          'A translation card can explain what you can’t eat. Then the person cooking says something back, and you’re stuck again. I wanted Celio to help with that half of the conversation too.',
+        ],
+      },
+      {
+        title: 'A card, then a conversation',
+        body: ['You hand over your phone with a card in their language. Then they can answer short questions with three big buttons: yes, no, or unsure. That last one matters, because a guess can make someone sick.'],
+        phones: [
+          { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca. It explains celiac disease, asks for help understanding the ingredients and how the food is prepared, and has a Listen aloud button.', label: 'Explain', caption: 'The card is in their language. It can also be read out loud.' },
+          { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for staff in Spanish, Does this dish contain gluten ingredients, with three large answers: Sí, No, and No estoy seguro.', label: 'Understand the answer', caption: 'One question at a time, in both languages, with room to say they aren’t sure.' },
+        ],
+      },
+      {
+        title: 'Saying when it’s AI',
+        body: [
+          'Three set answers don’t cover every conversation, so Celio also has a live exchange that translates what each person says, using Gemini.',
+          'The screen is upfront about that. A label says the translation is online AI and that nobody has reviewed it, and a line at the bottom says your text gets sent to Gemini. You also check what it heard before it translates anything.',
+        ],
+        phones: [
+          { src: '../../assets/work/celio/ai-exchange.webp', island: true, alt: 'Celio’s AI Exchange between English and Spanish. A label reads Online AI, Unreviewed, and a note at the bottom reads Review before translating, sends text online to Gemini.', caption: 'The label sits above the title, where you see it before you start talking.' },
+        ],
+      },
+      {
+        title: 'Why I didn’t release it',
+        body: [
+          'I ran a beta in TestFlight and used the feedback to refine it. Then I stopped. Someone would be relying on Celio at a restaurant table, and one wrong word could make them sick. That’s a serious liability.',
+          'Celio also deals with people’s health, so I had concerns about privacy and HIPAA. I never released it publicly.',
+          'Deciding not to ship was harder than building it, and I still think it was the right call.',
+        ],
+      },
+      {
+        title: 'What I took from it',
+        body: ['I spent a lot of time exploring what Celio could become. It got better when I stopped trying to build a whole travel app and focused on one conversation between two people.'],
+      },
     ],
-    "status": "In progress",
-    "insights": [
-      {
-        "title": "01 / Keep the author in charge",
-        "desc": "Learn from writing examples and offer scaffolding while leaving the creative and intellectual work to the person."
-      },
-      {
-        "title": "02 / Tasks and priorities",
-        "desc": "Explore how tasks, reminders, and workload information can help people decide what to work on next."
-      },
-      {
-        "title": "03 / Keep boundaries visible",
-        "desc": "No outside tracking. Any in-app behavioral data must be transparent, controllable, and useful."
-      }
-    ]
-  }
+    stack: ['Swift', 'SwiftUI'],
+  },
 ];
 Object.assign(window, { WORK });

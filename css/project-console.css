@@ -1,1 +1,123 @@
-.article-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:16px;padding:20px clamp(18px,5vw,70px);background:var(--bg);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px}.article-nav button{border:1px solid var(--border-strong);padding:6px 10px}.project-article{max-width:1120px;margin:auto;padding:60px clamp(20px,5vw,60px) 70px}.article-heading h1{font-size:clamp(48px,8vw,96px);line-height:1.1;letter-spacing:-.06em;font-weight:500;margin:20px 0}.article-lede{font-size:clamp(18px,2vw,23px);max-width:65ch;line-height:1.65;color:var(--text-muted)}.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 45px}.article-hero{overflow:hidden;border:1px solid var(--border-strong);margin-bottom:35px}.article-hero img{width:100%}figcaption{padding:14px 0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}.article-hero figcaption{padding:14px}.article-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;padding:25px 0 40px}.article-meta>div{border-top:1px solid var(--border);padding-top:12px}dt{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}dd{font-size:15px}.article-chapters{counter-reset:chapter}.article-chapters section{border-top:1px solid var(--border);padding:35px 0;max-width:76ch}.article-chapters h2,.project-article section>h2{font-size:30px;letter-spacing:-.03em;font-weight:500;margin:12px 0 18px}.article-chapters p,.article-chapters li{font-size:17px;line-height:1.8;color:var(--text)}.article-chapters ul{padding-left:20px}.article-chapters li{margin-bottom:10px}.article-gallery{margin:40px 0}.article-gallery figure{margin-bottom:30px}.article-gallery img{border:1px solid var(--border);width:100%}.project-article footer{border-top:1px solid var(--border);padding-top:30px}@media(max-width:600px){.article-nav{font-size:10px;align-items:center}.article-nav>span{display:none}.project-article{padding-top:35px}.article-meta{grid-template-columns:1fr}.article-chapters p,.article-chapters li{font-size:16px}}
+/* Case study pages. One template for all six, built by scripts/build-project-pages.js. */
+.project-article{max-width:1160px;margin:auto;padding:clamp(30px,5vw,60px) clamp(18px,5vw,60px) 20px}
+
+.article-heading h1{font-size:clamp(44px,8vw,96px);line-height:1.05;letter-spacing:-.04em;font-weight:500;margin:14px 0 18px;text-wrap:balance}
+.article-lede{font-size:clamp(18px,2vw,23px);max-width:58ch;line-height:1.6;color:var(--text-muted);text-wrap:pretty}
+.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.article-heading{margin-bottom:40px}
+.article-heading .console-label{letter-spacing:.02em;font-size:13px;color:var(--text-muted)}
+
+figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-muted);max-width:68ch;text-wrap:pretty}
+.article-hero{margin-bottom:45px}
+.article-hero img,.article-hero video{width:100%;height:auto;display:block;border:1px solid var(--border-strong)}
+
+.article-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 28px;padding:20px 0 45px}
+/* Four facts make one row or a square, so none is left on a row of its own. */
+.article-meta:has(>:last-child:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.article-meta:has(>:last-child:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.article-meta>div{border-top:1px solid var(--border);padding-top:12px}
+dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+dd{font-size:16px;line-height:1.5}
+
+.article-chapters>section{border-top:1px solid var(--border);padding:44px 0 52px}
+.chapter-text{max-width:70ch}
+.article-chapters h2{font-size:clamp(26px,3vw,32px);letter-spacing:-.03em;line-height:1.2;font-weight:500;margin:0 0 16px;text-wrap:balance}
+.article-chapters .chapter-text p,.article-chapters li{font-size:17px;line-height:1.75;color:var(--text);text-wrap:pretty}
+.article-chapters .chapter-text p+p,.article-chapters ul+p,.article-chapters p+ul{margin-top:16px}
+.article-chapters ul{padding-left:20px;list-style:square}
+.article-chapters li{margin-bottom:10px;padding-left:4px}
+.article-chapters li::marker{color:var(--accent)}
+
+/* Decisions: a plain ruled list, so the titles can be scanned on their own. */
+.decisions{margin-top:26px}
+.decisions>div{display:grid;gap:6px 32px;padding:20px 0;border-top:1px solid var(--border)}
+.decisions h3{font-size:19px;line-height:1.35;letter-spacing:-.01em;font-weight:500;color:var(--text-strong);text-wrap:balance}
+.decisions p{max-width:66ch;font-size:17px;line-height:1.65;color:var(--text);text-wrap:pretty}
+
+/* On a wide screen the heading sits on the left and what it's about on the right. */
+@media(min-width:900px){
+  .chapter-text,.decisions>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);column-gap:clamp(36px,5vw,64px)}
+  .chapter-text{display:grid;max-width:none}
+  .article-chapters h2{margin:0}
+  .chapter-body{margin-top:3px}
+}
+
+/* Phone screens stand on a stage in the project's own color. */
+.project-article{--stage:#1c2a63;--stage-ink:#fff}
+[data-project="prox"]{--stage:#bfe39a;--stage-ink:#003120}
+[data-project="runa"]{--stage:#5b4a92}
+[data-project="celio"]{--stage:#c9e0d8;--stage-ink:#10332b}
+.stage{background:var(--stage);color:var(--stage-ink);border-radius:7px 7px 28px 7px}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:40px clamp(24px,4.5vw,64px);margin-top:38px;padding:clamp(26px,4.5vw,56px)}
+.phone-figure{flex:0 1 300px;min-width:min(100%,220px);margin:0}
+.phones:has(>:nth-child(3)){gap:40px clamp(18px,2.8vw,30px);padding-inline:clamp(20px,3vw,34px)}
+.phones:has(>:nth-child(3)) .phone-figure{flex-basis:276px}
+/* Corners are set in percent, so the frame keeps its shape at any size. */
+.phone{position:relative;display:block;padding:8px;background:#08090c;border-radius:16.8%/7.8%;box-shadow:0 0 0 1px #ffffff40,0 18px 34px #00000040;overflow:hidden}
+.phone img,.phone video{display:block;width:100%;height:auto;border-radius:14.8%/6.8%}
+.has-island::after{content:'';position:absolute;top:2.4%;left:50%;width:29%;aspect-ratio:3.4;translate:-50%;border-radius:99px;background:#000}
+.phone-figure figcaption{padding:20px 4px 0;color:color-mix(in srgb,var(--stage-ink) 88%,var(--stage))}
+.phone-figure strong{display:block;font-size:18px;font-weight:500;line-height:1.35;color:var(--stage-ink);margin-bottom:4px}
+.stage .zoom:focus-visible{outline-color:var(--stage-ink)}
+/* The opening shot. Every phone shows its whole screen. */
+.phone-lineup{margin:0 0 45px}
+.phone-lineup .stage{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4.4vw,56px);padding:clamp(24px,4.2vw,48px) clamp(16px,3vw,44px)}
+.phone-lineup .phone{flex:0 1 262px;padding:clamp(4px,.7vw,8px)}
+/* Celio opens on the plate from its first screen, next to two phones. */
+.has-art .stage{gap:clamp(12px,2.8vw,36px)}
+.hero-art{flex:1 1 0;min-width:0;width:100%;height:auto}
+.has-art .phone{flex:0 0 clamp(150px,23%,236px)}
+@media(max-width:600px){
+  /* Three phones would be too small to read, so only the middle one stays. */
+  .phone-lineup .stage:has(>.phone:nth-child(3)):not(:has(>.hero-art)) .phone{flex-basis:248px}
+  .phone-lineup .stage:has(>.phone:nth-child(3)):not(:has(>.hero-art)) .phone:not(:nth-child(2)){display:none}
+  .has-art .stage{flex-wrap:wrap}
+  .hero-art{flex:1 0 100%}
+  .has-art .phone{flex:0 1 calc(50% - 6px)}
+}
+.clip-toggle{display:block;margin:12px 4px 0;padding:0 16px;min-height:44px;border:1px solid color-mix(in srgb,var(--stage-ink) 60%,transparent);color:var(--stage-ink);font-family:var(--font-mono);font-size:13px}
+.clip-toggle:hover{background:color-mix(in srgb,var(--stage-ink) 12%,transparent)}
+.phones+.decisions{margin-top:40px}
+
+@media(min-width:900px){
+  .has-side-phone{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,80px)}
+  .has-side-phone>.phones{grid-column:2;grid-row:1/3;margin:0;padding:40px;align-self:start}
+  .has-side-phone .chapter-text{display:block}.has-side-phone h2{margin-bottom:16px}
+  .has-side-phone .decisions>div{grid-template-columns:1fr}
+}
+
+.article-gallery{margin-top:38px}
+.screen-figure{margin:0 0 40px}
+.screen-figure:last-child{margin-bottom:0}
+.screen-figure img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+/* A narrow screenshot stands on the stage instead of leaving half the row empty. */
+.screen-figure .stage{display:grid;justify-items:center;padding:clamp(18px,4.2vw,48px) clamp(14px,3vw,44px)}
+.screen-figure .stage .zoom{width:100%;max-width:640px}
+.zoom{cursor:zoom-in}
+.zoom:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
+
+.article-stack{border-top:1px solid var(--border);padding:24px 0 40px;font-size:17px;color:var(--text)}
+.article-stack strong{font-weight:500;color:var(--text-muted);margin-right:10px}
+.article-next{display:grid;justify-items:start;gap:20px}
+.next-project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);align-items:stretch;width:100%;overflow:hidden;border:1px solid var(--border-strong);border-radius:7px 7px 28px 7px;background:var(--bg-raised);transition:border-color .2s}
+.next-project:hover{border-color:var(--accent)}
+.next-text{display:grid;align-content:center;gap:4px;padding:24px clamp(20px,3vw,36px);font-size:16px;line-height:1.5;color:var(--text-muted)}
+.next-text strong{font-size:clamp(28px,3.6vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.1;color:var(--text-strong)}
+.next-project:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.next-project img{align-self:center;width:100%;height:auto}
+.project-article .console-button{display:inline-flex;align-items:center;text-decoration:none}
+
+.lightbox{margin:auto;max-width:min(96vw,1500px);max-height:96dvh;padding:14px;border:1px solid var(--border-strong);background:var(--bg-raised);color:var(--text)}
+.lightbox::backdrop{background:#05070fe6}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;justify-items:center}
+.lightbox .console-button{justify-self:end}
+.lightbox-scroll{overflow:auto;max-width:100%;min-height:0}
+.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 170px)}
+.lightbox p{margin:0;max-width:70ch;font-size:15px;line-height:1.5}
+
+@media(max-width:700px){
+  .next-project{grid-template-columns:1fr}.next-project img{order:-1}
+  /* On a phone, let wide screenshots open full size so they can be panned. */
+  .lightbox:not(.is-phone) img{max-width:none;max-height:none;width:1100px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

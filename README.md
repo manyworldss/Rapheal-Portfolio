@@ -1,6 +1,8 @@
-# Rapheal Suber — Portfolio
+# Rapheal Suber: Portfolio
 
-A personal portfolio for human factors, UX research, and software development. The console-inspired home opens a horizontal, keyboard-accessible project library: Prox, Reach, Birk Aerosystems, Celio, and North Star, with upcoming Runa as a short teaser under the shelf.
+My portfolio site. I'm a UX engineer and product designer with a background in human factors. The home page looks like a handheld game console, and each case study is a cartridge you push into it.
+
+Projects, in order: Birk Metrics, Prox, Runa, Reach, North Star, and Celio.
 
 ## Preview
 
@@ -8,28 +10,53 @@ A personal portfolio for human factors, UX research, and software development. T
 python3 -m http.server 4173
 ```
 
-Open http://localhost:4173. The homepage loads React and Babel from a CDN, so its first load requires an internet connection.
+Open http://localhost:4173. The page runs from local files. Only the fonts come from Google.
 
 ## Edit and build
 
-Canonical homepage components and project records live in `ui_kits/portfolio/`. Theme and console styles live in `tokens/`. Run:
+Install the one build tool the first time:
+
+```sh
+npm install --prefix scripts
+```
+
+Then, after any change:
 
 ```sh
 node scripts/build-standalone.js
 ```
 
-This rebuilds the root homepage, the standalone homepage export, the Celio/Birk/North Star/Runa article pages, and the legacy nested entry point. Edit source components rather than the generated HTML. Prox and Reach retain their existing full articles.
+Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, and the redirects in `Rapheal-Portfolio/` that keep old links working. It stops with a list if a page points to a file that isn't there.
 
-- `ui_kits/portfolio/work.jsx`: project copy, metadata, image paths, and photo slots.
-- `ui_kits/portfolio/sections.jsx`: console home and horizontal cartridge library.
-- `tokens/console.css`: light/dark palette, responsive console styling, reduced-motion rules.
-- `scripts/build-project-pages.js`: current project articles generated from the same records.
-- `assets/work/celio-ios-*.png`: captures of the current Celio GitHub Pages marketing site, including its illustrative phone mockups.
+- `ui_kits/portfolio/work.jsx`: every project, in cartridge order. The home page, the cartridge dock, and the case study pages all read from it, so a fact only has to change in one place.
+- `ui_kits/portfolio/site.jsx`: the menu, the footer links, and the email address. Every page reads from it.
+- `ui_kits/portfolio/sections.jsx`: the header, the home screen, the cartridge dock, and the game.
+- `ui_kits/portfolio/currently.jsx`: the daily pick and the shelf of films, series, books, and records.
+- `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
+- `scripts/build-project-pages.js`: the case study template.
+- `css/project-console.css` and `js/project-console.js`: case study styles, the theme switch, and the larger view for screenshots.
+- `tokens/`: colors, type, and console styles.
+- `scripts/build-standalone.js`: page title, description, and social tags.
 
-## Adding Birk photos or Runa details
+`package.json` lives in `scripts/` on purpose. The root has to stay a plain static folder for Railway.
 
-Birk's `photoSlots` are labeled placeholders, not sample client imagery. Add approved files under `assets/work/`, set `thumb` / `hero`, and replace the placeholders with `gallery` entries (`src` and `caption`) in `work.jsx`. Update Runa's upcoming record when its details are ready, then rebuild. Records with `"upcoming": true` show as a teaser below the shelf; remove that flag to give a project its own cartridge.
+`assets/Rapheal-Suber-Resume.pdf` is the resume linked from home, About, and Contact. Replace the file to update it.
+
+## Adding a project
+
+Add a record to `work.jsx`, a 1400 × 636 cartridge image in `assets/work/cards/`, and a 1200 × 630 social image in `assets/og/` named after the project's `id`. Then build.
+
+Show whole screens in both images. The site never crops them.
+
+## Images
+
+- Birk Metrics: every customer, supplier, and row is fictional. Never add real company data.
+- Prox: captured from `demo/prox/`, a newer looking version of my onboarding prototype with the same flow and made up data. The older one is `demo/prox-onboarding-demo.html`. `demo/prox/CREDITS.md` lists the pictures, icons, and font it uses.
+- Runa: the app with a made up calendar, from an earlier build.
+- Reach: the live prototype, with synthetic patients.
+- North Star: the live prototype, with a sample answer.
+- Celio: real screens from the app, with fictional text. I set the status bars to 9:41 and finished the bottom edge where a screenshot stopped mid box.
 
 ## Interaction
 
-The project library supports touch swipes, a native horizontal scrollbar, previous/next controls, project indicators, and left/right arrow keys while the rail is focused. Parallax is disabled for reduced motion. Case-study dialogs close with Escape, trap keyboard focus, and restore focus to the opener. The light/dark choice persists locally.
+The cartridge dock works with touch, a mouse, and the arrow keys. Press a loaded cartridge again to open its case study. Screenshots open larger in a dialog that closes with Escape. The theme choice is remembered. Motion is off when the system asks for reduced motion.
