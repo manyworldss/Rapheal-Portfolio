@@ -28,20 +28,20 @@ const WORK = [
     blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
     heroVideo: '../../assets/work/birk/metrics-demo.mp4',
     heroPoster: '../../assets/work/birk/metrics-demo-poster.jpg',
-    heroCaption: 'Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Recorded with fictional customers, suppliers, and log data. Real company data stays on company computers.',
+    heroCaption: 'Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Every customer, supplier, and log row on this page is fictional. Real company data stays on company computers.',
     meta: [
       { k: 'Role', v: 'Software Engineer (Contract)' },
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
       { k: 'Period', v: 'Nov 2026 – Dec 2026' },
       { k: 'Used by', v: 'Quality staff in California and Florida' },
       { k: 'My part', v: 'Interviews, surveys, design, build, and testing' },
-      { k: 'Media', v: 'Fictional customers and suppliers throughout' },
+      { k: 'Result', v: 'Audit prep cut from an estimated 90 to 120 team hours a week to a couple of hours' },
     ],
     chapters: [
       {
         title: 'Problem',
         body: [
-          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data.',
+          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data. The reporting was done in Excel and shared by about 30 people. Audit prep took an estimated 90 to 120 team hours a week.',
           'Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.',
         ],
       },
@@ -78,8 +78,8 @@ const WORK = [
       {
         title: 'Outcome',
         body: [
-          'Birk Metrics went live at both the California and Florida sites. It reads a full log in seconds, and the team reviews every correction before a month is closed.',
-          'I haven’t measured how much time it saves, so I can’t give you a number for that. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
+          'Birk Metrics went live at both the California and Florida sites and replaced the Excel reporting. Audit prep went from an estimated 90 to 120 team hours a week to a couple of hours.',
+          'It reads a full log in seconds, and the team reviews every correction before a month is closed. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
         ],
       },
       {

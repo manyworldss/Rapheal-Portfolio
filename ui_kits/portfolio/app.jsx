@@ -38,11 +38,11 @@ function AboutContent() {
       <section className="experience-list" aria-labelledby="experience-heading">
         <h2 id="experience-heading">Where I’ve worked</h2>
         {[
-          ['Birk Aerosystems', 'Software Engineer · Contract', 'Nov 2026 – Dec 2026', 'Interviewed and surveyed staff, then designed and built Birk Metrics, an audit preparation tool used at two sites. I also built a supplier survey tool and an offline project board for hardware engineers.'],
+          ['Birk Aerosystems', 'Software Engineer · Contract', 'Nov 2026 – Dec 2026', 'Interviewed and surveyed staff, then designed and built Birk Metrics, which cut audit prep from an estimated 90 to 120 team hours a week to a couple of hours. It’s live at two sites. I also automated certification reminders to about 60 suppliers, plus calibration reminders, and built a project board for 15 people.'],
           ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct 2025 – Oct 2026', 'Evaluated 500+ AI-generated interfaces and reasoning tasks. Built a taxonomy of interface and interaction defects that a 12 person team adopted, and wrote seven rubrics, used by hundreds of contractors, for how a coding agent talks to developers.'],
           ['Prox', 'UX Engineer · Contract', 'Apr 2026 – June 2026', 'Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. The founder reported sign ups up 30 to 40%. I also shipped SwiftUI features for the iPhone app.'],
-          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Turned survey, email, and in app feedback into onboarding fixes that cut related support requests by 35%. Shipped three features across UX and frontend.'],
-          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Trained election officials and poll workers, and presented election technology in more than 20 sessions to over 300 people. Cut device setup for new hires from two hours to under 20 minutes.'],
+          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Turned survey, email, and in app feedback into onboarding fixes, and monthly support tickets fell from about 120 to 60. Shipped three features across UX and frontend.'],
+          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Trained election officials and poll workers, and presented election technology in more than 20 sessions to over 300 people. Cut device setup for new employees and contractors from two hours to under 30 minutes.'],
         ].map(([company, role, period, description], i) => (
           <Reveal as="article" key={company} delay={i * 70} y="12px">
             <div><h3>{company}</h3><p className="experience-role">{role}</p><p className="experience-dates">{period}</p></div>
