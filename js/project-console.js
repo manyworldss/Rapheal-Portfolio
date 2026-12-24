@@ -36,3 +36,22 @@ document.getElementById('theme-toggle')?.addEventListener('click', () => {
 
 // "All projects" goes back to this cartridge still loaded.
 try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().replace('.html', '')); } catch {}
+
+// Short silent clips: play on screen, stop off screen, always pausable.
+document.querySelectorAll('video[data-clip]').forEach((video) => {
+  const toggle = video.closest('figure').querySelector('.clip-toggle');
+  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; };
+  toggle.hidden = false;
+  label();
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  toggle.addEventListener('click', () => {
+    wanted = video.paused;
+    if (wanted) video.play().catch(() => {}); else video.pause();
+  });
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && wanted) video.play().catch(() => {});
+    else if (!entry.isIntersecting) video.pause();
+  }, { threshold: 0.4 }).observe(video);
+});

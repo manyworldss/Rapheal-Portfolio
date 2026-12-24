@@ -45,7 +45,10 @@ const img = (src, alt, eager) => {
 const zoom = (g, cls = '', eager = false) =>
   `<a class="zoom${cls}" href="${asset(g.src)}" data-caption="${esc(g.caption || g.alt)}" aria-label="Enlarge: ${esc(g.label || g.alt)}">${img(g.src, g.alt, eager)}</a>`;
 
-const phoneFigure = g => `<figure class="phone-figure">${zoom(g, ' phone')}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${esc(g.caption)}</figcaption></figure>`;
+const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
+/* A short silent loop. It plays when it's on screen and motion is allowed. */
+const clip = g => `<div class="phone"><video data-clip muted loop playsinline preload="none" width="804" height="1748" poster="${asset(g.poster)}" aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
+const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${esc(g.caption)}</figcaption>${g.video ? '<button type="button" class="clip-toggle" hidden>Pause</button>' : ''}</figure>`;
 const screenFigure = g => `<figure class="screen-figure${g.narrow ? ' is-narrow' : ''}">${zoom(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`;
 
 function chapter(c, i) {
@@ -56,13 +59,13 @@ function chapter(c, i) {
   const side = c.phones && c.phones.length === 1;
   return `<section${side ? ' class="has-side-phone"' : ''}><div class="chapter-text"><span class="console-label">CHAPTER ${String(i + 1).padStart(2, '0')}</span><h2>${esc(c.title)}</h2>${body}</div>
 ${c.decisions ? `<div class="decisions">${c.decisions.map(d => `<div><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p></div>`).join('')}</div>` : ''}
-${c.phones ? `<div class="phones">${c.phones.map(phoneFigure).join('')}</div>` : ''}
+${c.phones ? `<div class="phones stage">${c.phones.map(phoneFigure).join('')}</div>` : ''}
 ${c.screens ? `<div class="article-gallery">${c.screens.map(screenFigure).join('')}</div>` : ''}
 ${c.note ? `<p class="chapter-note">${esc(c.note)}</p>` : ''}</section>`;
 }
 
 function hero(item) {
-  if (item.phoneVideo) return `<figure class="phone-hero"><div class="phone"><video controls playsinline muted preload="none" width="544" height="1084" poster="${asset(item.phonePoster)}" aria-label="${esc(item.title)} walkthrough video"><source src="${asset(item.phoneVideo)}" type="video/mp4"></video></div><figcaption>${esc(item.phoneCaption)}</figcaption></figure>`;
+  if (item.heroPhones) return `<figure class="phone-lineup"><div class="stage">${item.heroPhones.map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.heroVideo) return `<figure class="article-hero"><video controls playsinline muted preload="metadata" poster="${asset(item.heroPoster)}" aria-label="${esc(item.title)} demo video"><source src="${asset(item.heroVideo)}" type="video/mp4"></video><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.hero) return `<figure class="article-hero">${zoom({ src: item.hero, alt: item.heroAlt, caption: item.heroCaption }, '', true)}${item.heroCaption ? `<figcaption>${esc(item.heroCaption)}</figcaption>` : ''}</figure>`;
   return '';

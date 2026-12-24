@@ -98,9 +98,12 @@ const WORK = [
     caseStudyUrl: 'prox.html',
     short: 'Onboarding around a five minute wait',
     blurb: 'I redesigned sign up for an iPhone grocery savings app that needs three to five minutes to gather local prices before it can show you anything.',
-    phoneVideo: '../../assets/work/prox/walkthrough.mp4',
-    phonePoster: '../../assets/work/prox/walkthrough-poster.jpg',
-    phoneCaption: 'The full walkthrough, 71 seconds, with both versions of the wait. This is my prototype with sample data. The numbers on screen are placeholders.',
+    heroPhones: [
+      { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Three picked stores sit in a group at the top, with more options and a search field.' },
+      { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent complete, with a checklist of four stores.' },
+      { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets.' },
+    ],
+    heroCaption: 'Pick your stores, wait while Prox checks them, and land on your deals. These are screens from my prototype, with sample data.',
     meta: [
       { k: 'Role', v: 'UX Engineer (Contract)' },
       { k: 'Company', v: 'Prox, a grocery savings app' },
@@ -138,6 +141,9 @@ const WORK = [
           'The company went with the honest version, and I think that was the right call. It’s upfront with people from the first screen, and it gives them their time back. You can put the phone down and go do something else.',
           'The exclusive version came with a referral built in, which was appealing for growth. The team can still test it later.',
         ],
+        phones: [
+          { video: '../../assets/work/prox/wait.mp4', poster: '../../assets/work/prox/wait-poster.jpg', alt: 'The Prox wait, sped up. Four stores are checked off one at a time as the percentage climbs, then the deals appear.', caption: 'The wait in my prototype, sped up. Each store checks off as its prices come in, and it ends on your deals.' },
+        ],
       },
       {
         title: 'What changed around it',
@@ -152,8 +158,9 @@ const WORK = [
           'After the redesign, the founder reported sign ups up 30 to 40%, with more than 500 users onboarded. I also shipped SwiftUI features for the iPhone app and added to its design system.',
         ],
         phones: [
-          { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Three picked stores sit in a group at the top, with more options and a search field.', caption: 'Store selection. Most people shop at three or four stores, so it had to be quick to scan.' },
-          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', caption: 'Deals ready. The end of the wait is the start of the app.' },
+          { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Three picked stores sit in a group at the top, with more options and a search field.', label: 'Your stores', caption: 'Most people shop at three or four stores, so it had to be quick to scan.' },
+          { src: '../../assets/work/prox/food-prefs.webp', alt: 'Prox food preferences. Optional dietary needs as small chips, then a grid of what you usually buy with four categories picked.', label: 'What you buy', caption: 'Dietary needs are optional. The categories you pick decide which deals come first.' },
+          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'The end of the wait is the start of the app.' },
         ],
       },
       {
@@ -378,14 +385,20 @@ const WORK = [
     thumb: '../../assets/work/cards/celio.webp',
     caseStudyUrl: 'celio.html',
     short: 'The app I decided not to release',
-    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it, and decided not to release it.',
+    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it in TestFlight, and decided not to release it.',
+    heroPhones: [
+      { src: '../../assets/work/celio/languages.webp', island: true, alt: 'Celio’s language picker, titled Choose the other person’s language, with English, Spanish, Portuguese, French, and German.' },
+      { src: '../../assets/work/celio/splash.webp', island: true, alt: 'Celio’s opening screen. A plate made of text characters, filled with yes, no, and unsure in five languages. Less explaining. More experiencing.' },
+      { src: '../../assets/work/celio/notes.webp', island: true, alt: 'Celio Notes, titled A little note, before you arrive, with options for a restaurant reservation, a dinner party host, and delivery or takeout.' },
+    ],
+    heroCaption: 'Real screens from the app, with fictional sample text. The plate on the opening screen is made of “yes,” “no,” and “unsure” in five languages.',
     liveUrl: 'https://manyworldss.github.io/Celio/',
     liveLabel: 'Project website',
     repoUrl: 'https://github.com/manyworldss/Celio',
     meta: [
       { k: 'Role', v: 'Research, product design, and build' },
       { k: 'Research', v: '10+ interviews and 100+ people surveyed' },
-      { k: 'Status', v: 'Testing ended, never publicly released' },
+      { k: 'Status', v: 'Tested in TestFlight, never publicly released' },
     ],
     chapters: [
       {
@@ -397,17 +410,27 @@ const WORK = [
       },
       {
         title: 'A card, then a conversation',
-        body: ['You hand over your phone with a card in their language. Then they can answer short questions with three big buttons: yes, no, or I don’t know. That last one matters, because a guess can make someone sick.'],
+        body: ['You hand over your phone with a card in their language. Then they can answer short questions with three big buttons: yes, no, or unsure. That last one matters, because a guess can make someone sick.'],
         phones: [
-          { src: '../../assets/work/celio/staff-card.webp', alt: 'Celio’s card for restaurant staff. I have celiac disease. I cannot eat gluten. Even a very small amount makes me ill. A highlighted note asks for clean gloves and separate utensils.', label: 'Explain', caption: 'The card is written for the person cooking, with cross contact called out.' },
-          { src: '../../assets/work/celio/staff-question.webp', alt: 'A question for staff in Spanish asking if the food can be prepared with clean utensils, with three large answer buttons: Sí, No, and No lo sé.', label: 'Understand the answer', caption: 'One question at a time, in their language, with room to say they aren’t sure.' },
+          { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca. It explains celiac disease, asks for help understanding the ingredients and how the food is prepared, and has a Listen aloud button.', label: 'Explain', caption: 'The card is in their language. It can also be read out loud.' },
+          { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for staff in Spanish, Does this dish contain gluten ingredients, with three large answers: Sí, No, and No estoy seguro.', label: 'Understand the answer', caption: 'One question at a time, in both languages, with room to say they aren’t sure.' },
         ],
-        note: 'These are the app mockups from the project website.',
+      },
+      {
+        title: 'Saying when it’s AI',
+        body: [
+          'Three set answers don’t cover every conversation, so Celio also has a live exchange that translates what each person says, using Gemini.',
+          'The screen is upfront about that. A label says the translation is online AI and that nobody has reviewed it, and a line at the bottom says your text gets sent to Gemini. You also check what it heard before it translates anything.',
+        ],
+        phones: [
+          { src: '../../assets/work/celio/ai-exchange.webp', island: true, alt: 'Celio’s AI Exchange between English and Spanish. A label reads Online AI, Unreviewed, and a note at the bottom reads Review before translating, sends text online to Gemini.', caption: 'The label sits above the title, where you see it before you start talking.' },
+        ],
       },
       {
         title: 'Why I didn’t release it',
         body: [
-          'I ran a beta and used the feedback to refine it. Then I stopped. Someone would be relying on Celio at a restaurant table, and one wrong word could make them sick. That’s a serious liability, so Celio was never publicly released.',
+          'I ran a beta in TestFlight and used the feedback to refine it. Then I stopped. Someone would be relying on Celio at a restaurant table, and one wrong word could make them sick. That’s a serious liability.',
+          'Celio also deals with people’s health, so I had concerns about privacy and HIPAA. I never released it publicly.',
           'Deciding not to ship was harder than building it, and I still think it was the right call.',
         ],
       },
