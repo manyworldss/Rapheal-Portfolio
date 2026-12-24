@@ -60,6 +60,9 @@ h1[tabindex]:focus{outline:none}
 .lcd-featured strong{font-family:var(--font-mono);font-size:16px;font-weight:500;letter-spacing:-.02em}
 .lcd-featured span{grid-column:1;font-size:14px;line-height:1.4;color:var(--screen-muted)}
 .lcd-featured b{grid-column:2;grid-row:1/3;font-weight:500}
+.lcd-featured img{display:none}
+/* Wide enough for a small picture beside each name, without making the console taller. */
+@media(min-width:1240px){.lcd-featured a{grid-template-columns:112px minmax(0,1fr) auto;gap:0 14px;padding:7px 14px 7px 9px}.lcd-featured img{display:block;grid-row:1/3;width:100%;height:auto;border:1px solid var(--screen-ink)}.lcd-featured strong{align-self:end;line-height:1.35}.lcd-featured span{grid-column:2;align-self:start;line-height:1.3;text-wrap:balance}.lcd-featured b{grid-column:3}}
 .lcd-featured a:hover,.lcd-featured a:focus-visible{background:var(--screen-ink);color:var(--screen)}
 .lcd-featured a:hover span,.lcd-featured a:focus-visible span{color:var(--screen)}
 .lcd-copy .console-label{font-size:12px;margin-bottom:12px}
@@ -280,14 +283,16 @@ h1[tabindex]:focus{outline:none}
 
 /* The same six as a plain list, for anyone who already knows what they want. */
 .case-list{margin-top:clamp(44px,6vw,72px)}
-.case-list h2{margin:0 0 16px;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
-.case-list ul{list-style:none;border-bottom:1px solid var(--border)}
-.case-list a{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.1fr) minmax(0,1.1fr) 20px;align-items:baseline;gap:2px 28px;padding:17px 10px;border-top:1px solid var(--border);transition:background .15s}
-.case-list strong{font-size:19px;font-weight:500;letter-spacing:-.02em;color:var(--text-strong)}
-.case-list span{font-size:17px;line-height:1.45;color:var(--text)}
-.case-list i{font-size:15px;font-style:normal;line-height:1.45;color:var(--text-muted)}
-.case-list b{font-weight:500;color:var(--accent);text-align:right}
-.case-list a:hover{background:var(--bg-raised)}
+.case-list h2{margin:0 0 22px;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.case-list ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,3.6vw,48px) clamp(20px,2.4vw,32px)}
+.case-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline}
+.case-list img{grid-column:1/-1;display:block;width:100%;height:auto;margin-bottom:14px;border:1px solid var(--border-strong);border-radius:4px 4px 20px 4px;transition:border-color .15s,transform .15s}
+.case-list strong{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.3;color:var(--text-strong)}
+.case-list span,.case-list i{grid-column:1/-1}
+.case-list span{font-size:18px;line-height:1.45;color:var(--text)}
+.case-list i{font-size:15px;font-style:normal;line-height:1.5;color:var(--text-muted)}
+.case-list b{font-size:20px;font-weight:500;color:var(--accent)}
+.case-list a:hover img{border-color:var(--accent);transform:translateY(-3px)}
 .case-list a:hover strong{text-decoration:underline;text-underline-offset:4px}
 
 /* ---- Currently: the shelf ---- */
@@ -328,8 +333,9 @@ h1[tabindex]:focus{outline:none}
 .shelf-note{margin:10px 0 0;font-size:16px;line-height:1.55;max-width:66ch;color:var(--text)}
 .shelf-empty{margin:0;color:var(--text-muted)}
 .shelf-plate .console-button{flex:none;display:inline-flex;align-items:center;text-decoration:none}
-@media(max-width:900px){.dock-body{grid-template-columns:1fr;gap:22px;min-height:0}.case-list a{grid-template-columns:minmax(0,1fr) 20px}.case-list span,.case-list i{grid-column:1}.case-list b{grid-column:2;grid-row:1}}
+@media(max-width:900px){.dock-body{grid-template-columns:1fr;gap:22px;min-height:0}}
 @media(max-width:760px){
+  .case-list ul{grid-template-columns:minmax(0,1fr)}
   .plain-head{margin-bottom:14px}.plain-head p{font-size:16px}
   .dock-screen{padding-top:12px;border-width:6px}.dock-screen .lcd-status{letter-spacing:0}.dock-copy{display:flex;flex-direction:column;align-items:flex-start}.dock-copy .start-button{order:1;margin:2px 0 16px}.dock-copy p:not(.dock-tags){order:2}
   .dock{--push:22px;--deck:30px}

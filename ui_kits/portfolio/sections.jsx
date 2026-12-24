@@ -263,7 +263,7 @@ function Hero({ onOpen }) {
         <div className="lcd-status"><span>Player 01</span><span><Led />Open to work</span></div>
         <div className="lcd-content">
           <div className="lcd-copy"><p className="console-label">Hello, I’m</p><h1 tabIndex="-1">Rapheal<br/>Suber<span className="pixel-cursor" aria-hidden="true">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">I learn how people actually work, design around it, and build it myself. My background is in human factors.</p><a className="start-button" {...viewLink('work', onOpen)}><span className="press" aria-hidden="true">▶</span> See my work</a></div>
-          <nav className="lcd-featured" aria-label="Start with these projects">{featured.map(w=><a key={w.id} href={w.caseStudyUrl}><strong>{w.title}</strong><span>{w.short}</span><b aria-hidden="true">→</b></a>)}</nav>
+          <nav className="lcd-featured" aria-label="Start with these projects">{featured.map(w=><a key={w.id} href={w.caseStudyUrl}><img src={w.thumb} alt="" width="1400" height="636" /><strong>{w.title}</strong><span>{w.short}</span><b aria-hidden="true">→</b></a>)}</nav>
           <div className="lcd-art"><RallyGame onOpen={onOpen} /></div>
         </div>
       </div>
@@ -334,7 +334,7 @@ function CaseStudies({ items }) {
     </div>
     <div className="case-list">
       <h2>Or go straight to one</h2>
-      <ul>{items.map((it) => <li key={it.id}><a href={it.caseStudyUrl}><strong>{it.title}</strong><span>{it.short}</span><i>{it.disciplines.join(', ')}</i><b aria-hidden="true">→</b></a></li>)}</ul>
+      <ul>{items.map((it) => <li key={it.id}><a href={it.caseStudyUrl}><img src={it.thumb} alt="" width="1400" height="636" /><strong>{it.title}</strong><b aria-hidden="true">→</b><span>{it.short}</span><i>{it.disciplines.join(', ')}</i></a></li>)}</ul>
     </div>
   </section>;
 }
