@@ -48,7 +48,7 @@ function makeHtml(records) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${TITLE}</title>
 <meta name="description" content="${DESCRIPTION}">
-<meta name="theme-color" content="#141814">
+<meta name="theme-color" content="#f1f0ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Social sharing -->
@@ -70,8 +70,8 @@ function makeHtml(records) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <script>
-  (function(){ var t; try { t = localStorage.getItem('rs-theme'); } catch(e){}
-    document.documentElement.dataset.theme = (t === 'light') ? 'light' : 'dark'; })();
+  (function(){ var t; try { t = localStorage.getItem('rs-mode'); } catch(e){}
+    document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light'; })();
 </script>
 <style>
 ${css}

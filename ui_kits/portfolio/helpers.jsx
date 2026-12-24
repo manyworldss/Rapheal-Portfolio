@@ -177,15 +177,21 @@ function IntroCurtain() {
 /* ---- Theme toggle pill (Light / Dark mode) ---- */
 function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('rs-theme') || 'dark'; } catch (e) { return 'dark'; }
+    try { return localStorage.getItem('rs-mode') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('rs-theme', theme); } catch (e) {}
+    const bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   }, [theme]);
   const next = theme === 'dark' ? 'light' : 'dark';
+  /* Saved only when someone picks one, so everyone else gets light. */
+  const pick = () => {
+    setTheme(next);
+    try { localStorage.setItem('rs-mode', next); } catch (e) {}
+  };
   return (
-    <button data-hot onClick={() => setTheme(next)} className="theme-toggle"
+    <button data-hot onClick={pick} className="theme-toggle"
       aria-label={`Switch to ${next} mode`}>
       <span aria-hidden="true" className="theme-toggle-icon">◐</span>
       <span className="theme-toggle-label">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>

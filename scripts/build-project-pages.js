@@ -70,13 +70,13 @@ function hero(item) {
 
 function page(item, next) {
   const title = `${item.title}: a case study by Rapheal Suber`;
-  const link = (href, label) => `<a class="console-button" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+  const link = (href, label) => `<a class="console-button is-primary" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
   const actions = [item.liveUrl && link(item.liveUrl, item.liveLabel || 'Website'), item.repoUrl && link(item.repoUrl, 'Repository')].filter(Boolean).join('');
   const social = `assets/og/${item.id}.jpg`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(item.blurb)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapheal Suber"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(item.blurb)}"><meta property="og:url" content="${SITE}${item.caseStudyUrl}"><meta property="og:image" content="${SITE}${social}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(item.title + ': ' + item.short)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(item.blurb)}"><meta name="twitter:image" content="${SITE}${social}">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-mode')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
 <a class="skip-link" href="#article">Skip to the case study</a>
 <header class="article-nav"><a href="index.html#work">← All projects</a><span>${esc(item.code)} / ${esc(item.title)}</span><button id="theme-toggle" aria-label="Switch color theme">Light / dark</button></header>
 <main class="project-article" id="article" data-project="${esc(item.id)}"><div class="article-heading"><p class="console-label">${esc(item.disciplines.join(' / '))}</p><h1>${esc(item.title)}</h1><p class="article-lede">${esc(item.blurb)}</p>${actions ? `<div class="article-actions">${actions}</div>` : ''}</div>
@@ -84,7 +84,7 @@ ${hero(item)}
 <dl class="article-meta">${item.meta.map(m => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>
 <div class="article-chapters">${item.chapters.map(chapter).join('\n')}</div>
 <p class="article-stack"><span class="console-label">Made with</span> ${esc(item.stack.join(' · '))}</p>
-<footer><a class="console-button" href="index.html#work">← All projects</a><a class="console-button" href="${next.caseStudyUrl}">Next: ${esc(next.title)} →</a></footer></main>
+<footer><a class="console-button" href="index.html#work">← All projects</a><a class="console-button is-primary" href="${next.caseStudyUrl}">Next: ${esc(next.title)} →</a></footer></main>
 <script src="js/project-console.js"></script></body></html>
 `;
 }

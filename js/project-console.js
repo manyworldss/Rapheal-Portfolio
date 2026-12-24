@@ -2,7 +2,7 @@
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('rs-theme', theme); } catch {}
+  try { localStorage.setItem('rs-mode', theme); } catch {}
 });
 
 // Click a screenshot to see it larger. A native dialog keeps focus inside,

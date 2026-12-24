@@ -122,7 +122,7 @@ function RallyGame({ onOpen }) {
     const readColors = () => {
       const cs = getComputedStyle(wrap.current);
       const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
-      return { bg:v('--screen','#b6c58e'), ink:v('--screen-ink','#253421'), mid:v('--screen-muted','#4a5b3b') };
+      return { bg:v('--screen','#dbe6ff'), ink:v('--screen-ink','#0d111b'), mid:v('--screen-muted','#3e4452') };
     };
     let col = readColors();
     const themeWatch = new MutationObserver(() => { col = readColors(); });
