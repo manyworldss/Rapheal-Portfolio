@@ -20,7 +20,7 @@ const TITLE = 'Rapheal Suber: UX Engineer and Product Designer';
 const DESCRIPTION = 'Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.';
 
 // ---- CSS: combine tokens + base, with one font import at the top ----
-const css = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');\n\n`
+const css = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');\n\n`
   + ['colors', 'typography', 'spacing', 'motion', 'base', 'console'].map(n => R(`tokens/${n}.css`)).join('\n\n')
       .replace(/@import\s+url\([^)]+\);/g, '');
 
@@ -30,7 +30,7 @@ const shelf = work.map(({ id, code, title, status, disciplines, short, blurb, th
   ({ id, code, title, status, disciplines, short, blurb, thumb: asset(thumb), caseStudyUrl }));
 
 // ---- JSX: compile every source file together, in one scope ----
-const sources = ['helpers', 'sections', 'currently', 'app'].map(n => R(`ui_kits/portfolio/${n}.jsx`));
+const sources = ['site', 'helpers', 'sections', 'currently', 'app'].map(n => R(`ui_kits/portfolio/${n}.jsx`));
 const compile = records => Babel.transform(
   `(() => {\nconst WORK = ${JSON.stringify(records)};\nwindow.WORK = WORK;\n${sources.join('\n')}\n})();`,
   { presets: ['react'], compact: true, comments: false }).code;
@@ -112,7 +112,7 @@ for (const page of ['index.html', ...pages]) {
 // ---- Stop if a page points to a file that isn't there ----
 const missing = new Set();
 for (const file of ['index.html', ...pages]) {
-  for (const [, ref] of R(file).matchAll(/["'(](?:https:\/\/rapheals\.up\.railway\.app\/)?((?:assets|css|js)\/[\w./-]+\.\w+)["')]/g)) {
+  for (const [, ref] of R(file).matchAll(/["'(](?:https:\/\/rapheals\.up\.railway\.app\/)?((?:assets|css|js|demo)\/[\w./-]+\.\w+)["')]/g)) {
     if (!fs.existsSync(path.join(root, ref))) missing.add(`${file}: ${ref}`);
   }
 }

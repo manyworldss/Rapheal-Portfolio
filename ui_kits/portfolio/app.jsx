@@ -1,6 +1,6 @@
 /* ============================================================
    Portfolio — section content + console composition.
-   Home is the console; every channel opens its own screen,
+   Home is the console; every button opens its own screen,
    framed by the same shell and LCD banner.
    Case-study records live in work.jsx.
    ============================================================ */
@@ -30,13 +30,12 @@ function AboutContent() {
           ].map(([k,v])=>(
             <div key={k} className="spec">
               <div className="console-label">{k}</div>
-              <div>{v}</div>
+              <div>{v.replace(/ · /g, '\u00a0· ')}</div>
             </div>
           ))}
         </div>
       </div>
       <section className="experience-list" aria-labelledby="experience-heading">
-        <p className="console-label">Experience</p>
         <h2 id="experience-heading">Where I’ve worked</h2>
         {[
           ['Birk Aerosystems', 'Software Engineer · Contract', 'Nov 2026 – Dec 2026', 'Interviewed and surveyed staff, then designed and built Birk Metrics, an audit preparation tool used at two sites. I also built a supplier survey tool and an offline project board for hardware engineers.'],
@@ -44,15 +43,18 @@ function AboutContent() {
           ['Prox', 'UX Engineer · Contract', 'Apr 2026 – June 2026', 'Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. The founder reported sign ups up 30 to 40%. I also shipped SwiftUI features for the iPhone app.'],
           ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Turned survey, email, and in app feedback into onboarding fixes that cut related support requests by 35%. Shipped three features across UX and frontend.'],
           ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Trained election officials and poll workers, and presented election technology in more than 20 sessions to over 300 people. Cut device setup for new hires from two hours to under 20 minutes.'],
-        ].map(([company,role,period,description],i)=><Reveal as="article" key={company} delay={i*70} y="12px"><span className="experience-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><div className="experience-head"><h3>{company}</h3><span>{period}</span></div><p className="experience-role">{role}</p><p>{description}</p></div></Reveal>)}
+        ].map(([company, role, period, description], i) => (
+          <Reveal as="article" key={company} delay={i * 70} y="12px">
+            <div><h3>{company}</h3><p className="experience-role">{role}</p><p className="experience-dates">{period}</p></div>
+            <p>{description}</p>
+          </Reveal>
+        ))}
       </section>
     </div>
   );
 }
 
-const CONTACT_EMAIL = 'raphealsuberusca@gmail.com';
-
-function ContactContent({ onOpen }) {
+function ContactContent() {
   const [copied, setCopied] = useAppState(false);
   const copy = async () => {
     try {
@@ -66,21 +68,19 @@ function ContactContent({ onOpen }) {
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
     }
   };
-  const roles = ['UX Engineering', 'Product Design', 'Human Factors', 'Human-AI Interaction', 'UX Research'];
   return (
     <div className="contact-grid">
       <div className="lcd-screen lcd-live contact-card">
         <div className="lcd-status"><span>Player 2</span><span><Led />Ready</span></div>
         <div className="contact-card-body">
-          <p className="console-label">Open to roles in</p>
-          <ul className="role-list">{roles.map((r, i) => <li key={r} className="pop-in" style={{ '--i': i }}>{r}</li>)}</ul>
-          <p className="console-label">Email me</p>
+          <h2>Email me</h2>
           <p id="contact-email" className="contact-email">{CONTACT_EMAIL}</p>
           <div className="contact-actions">
             <a className="start-button" href={'mailto:' + CONTACT_EMAIL}><span className="press" aria-hidden="true">▶</span> Send an email</a>
             <button className="start-button ghost" onClick={copy}>{copied ? '✓ Copied' : 'Copy address'}</button>
           </div>
           <span role="status" className="sr-only">{copied ? 'Email address copied' : ''}</span>
+          <p className="contact-roles">I’m open to roles in UX engineering, product design, human factors, human-AI interaction and UX research.</p>
         </div>
       </div>
       <div className="contact-side">
@@ -150,114 +150,102 @@ const BANNER_ART = {
   contact:   { frames: signalFrames(),    fps: 4 },
 };
 
-/* `plain` skips the console frame for views that bring their own console. */
-function SectionView({ channel, label, title, intro, status = 'Ready', art, plain, onBack, children }) {
+/* `plain` skips the LCD banner for views that bring their own console. */
+function SectionView({ title, intro, art, plain, children }) {
   // The intro prints in once the title has finished typing.
   const printDelay = 180 + title.length * 55 + 120;
   return (
-    <div className={'rs-viewin section-view' + (plain ? ' is-plain' : '')}>
-      <div className="rs-viewin-1 section-topbar">
-        <button data-hot onClick={onBack} className="rs-back"><span aria-hidden="true">←</span> Console</button>
-      </div>
-      {plain ? <header className="rs-viewin-2 plain-head">
-        <h1><TypeOn text={title} /></h1>
+    <div className="section-view">
+      {plain ? <header className="view-in plain-head">
+        <h1 tabIndex="-1"><TypeOn text={title} /></h1>
         <p>{intro}</p>
-      </header> : <header className="rs-viewin-2 screen-shell">
-        <div className="handheld-rim"><span><i /> Rapheal Suber / Portfolio</span><span>CH {channel} / 04</span></div>
+      </header> : <header className="view-in screen-shell">
         <div className="lcd-screen lcd-live screen-banner">
-          <div className="lcd-status"><span>CH {channel} / {label}</span><span><Led />{status}</span></div>
-          <div className="banner-body">
-            <div>
-              <h1><TypeOn text={title} /></h1>
-              {intro && <p className="banner-intro" style={{ '--print-delay': printDelay + 'ms' }}>{intro}</p>}
-            </div>
-            {art && <AsciiLoop className="banner-art" frames={art.frames} fps={art.fps} />}
+          <div>
+            <h1 tabIndex="-1"><TypeOn text={title} /></h1>
+            {intro && <p className="banner-intro" style={{ '--print-delay': printDelay + 'ms' }}>{intro}</p>}
           </div>
+          {art && <AsciiLoop className="banner-art" frames={art.frames} fps={art.fps} />}
         </div>
       </header>}
-      <div className="rs-viewin-3">{children}</div>
-      <style>{`
-        /* The frame settles first, then the content rises under it,
-           so the swap reads as a console changing channel. */
-        @keyframes rsRise{ from{ opacity:0; transform:translate3d(0,26px,0); } to{ opacity:1; transform:none; } }
-        @keyframes rsRiseSoft{ from{ opacity:0; transform:translate3d(0,14px,0); } to{ opacity:1; transform:none; } }
-        .rs-viewin-1{ animation:rsRiseSoft 0.55s cubic-bezier(0.16,1,0.3,1) 0.02s both; }
-        .rs-viewin-2{ animation:rsRise 0.78s cubic-bezier(0.16,1,0.3,1) 0.10s both; }
-        .rs-viewin-3{ animation:rsRise 0.86s cubic-bezier(0.16,1,0.3,1) 0.18s both; }
-        @media (prefers-reduced-motion: reduce){
-          .rs-viewin-1,.rs-viewin-2,.rs-viewin-3{ animation:none; }
-        }
-      `}</style>
+      <div className="view-in view-in-2">{children}</div>
+      <SiteFooter />
     </div>
   );
 }
 
-const APP_VIEWS = ['work','about','currently','contact'];
+const VIEW_TITLES = Object.fromEntries(SITE_NAV);
+const HOME_TITLE = document.title;
 const viewFromHash = () => {
   const h = location.hash.slice(1);
-  return APP_VIEWS.includes(h) ? h : (h === '' ? 'home' : null);
+  return VIEW_TITLES[h] ? h : (h === '' ? 'home' : null);
 };
+const jumpTo = (top) => requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+const focusHeading = () => { const h = document.querySelector('main h1'); if (h) h.focus({ preventScroll: true }); };
 
 function App() {
   const [view, setView] = useAppState(viewFromHash() || 'home');
+  const shown = React.useRef(view);
 
+  // Each view remembers how far down it was, so Back returns to the same spot.
   const goTo = (id) => {
-    if (id === view) return;
-    setView(id);
-    history.pushState(null, '', id === 'home' ? location.pathname + location.search : '#'+id);
-    requestAnimationFrame(() => window.scrollTo(0,0));
+    if (id !== view) {
+      history.replaceState({ y: window.scrollY }, '');
+      history.pushState(null, '', id === 'home' ? location.pathname + location.search : '#' + id);
+      setView(id);
+    }
+    jumpTo(0);
   };
 
   // Keep the view in sync with Back/Forward and hand-typed hashes.
   React.useEffect(() => {
-    const sync = () => {
+    const sync = (e) => {
       const next = viewFromHash();
       if (!next) return;
       setView(next);
-      requestAnimationFrame(() => window.scrollTo(0,0));
+      jumpTo((e.state && e.state.y) || 0);
     };
     addEventListener('popstate', sync);
-    addEventListener('hashchange', sync);
-    return () => { removeEventListener('popstate', sync); removeEventListener('hashchange', sync); };
+    return () => removeEventListener('popstate', sync);
   }, []);
-  const onOpen = goTo;
-  const home = () => goTo('home');
+
+  // A new view gets its own page title, and focus moves to its heading.
+  React.useEffect(() => {
+    document.title = view === 'home' ? HOME_TITLE : VIEW_TITLES[view] + ' | Rapheal Suber';
+    if (shown.current !== view) focusHeading();
+    shown.current = view;
+  }, [view]);
 
   return (
     <React.Fragment>
-      {view !== 'home' && <BlueprintBg />}
-      <ScrollProgress />
-
-      <Nav onOpen={onOpen} onHome={home} view={view} />
-      <main id="top" style={{ position:'relative', zIndex:1 }}>
-        {view === 'home' && <Hero onOpen={onOpen} />}
+      <a className="skip-link" href="#top" onClick={(e) => { e.preventDefault(); focusHeading(); }}>Skip to the content</a>
+      <Nav onOpen={goTo} view={view} />
+      <main id="top">
+        {view === 'home' && <Hero onOpen={goTo} />}
         {view === 'work' && (
-          <SectionView title="Case studies" plain onBack={home}
+          <SectionView title="Case studies" plain
             intro="What I made, why I made it that way, and what I know about how it worked.">
             <CaseStudies items={WORK} />
-            <Footer onOpen={onOpen} current="work" />
+            <SignOff onOpen={goTo} current="work" />
           </SectionView>
         )}
         {view === 'about' && (
-          <SectionView channel="02" label="About" title="A little about me" art={BANNER_ART.about} onBack={home}>
+          <SectionView title="A little about me" art={BANNER_ART.about}>
             <AboutContent />
-            <Footer onOpen={onOpen} current="about" />
+            <SignOff onOpen={goTo} current="about" />
           </SectionView>
         )}
         {view === 'currently' && (
-          <SectionView channel="03" label="Currently" title="Currently playing" art={BANNER_ART.currently}
-            intro="The films, shows, books, and records I keep coming back to. A new pick loads each day."
-            status="New pick daily" onBack={home}>
+          <SectionView title="Currently playing" art={BANNER_ART.currently}
+            intro="The films, shows, books, and records I keep coming back to. A new pick loads each day.">
             <Currently />
-            <Footer onOpen={onOpen} current="currently" />
+            <SignOff onOpen={goTo} current="currently" />
           </SectionView>
         )}
         {view === 'contact' && (
-          <SectionView channel="04" label="Contact" title="Let's work together." art={BANNER_ART.contact}
-            intro="I’m looking for contract work now, and for human factors, UX and product design internships for summer 2027. Email is the best way to reach me."
-            onBack={home}>
-            <ContactContent onOpen={onOpen} />
-            <div className="signoff-foot standalone"><span>© 2026 Rapheal Suber</span><span>Designed and built by me.</span></div>
+          <SectionView title="Let’s work together" art={BANNER_ART.contact}
+            intro="I’m looking for contract work now, and for human factors, UX and product design internships for summer 2027. Email is the best way to reach me.">
+            <ContactContent />
           </SectionView>
         )}
       </main>

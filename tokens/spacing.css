@@ -33,8 +33,7 @@
   /* ---- Layout ---- */
   --page-max:      1440px;     /* content max width */
   --reading-max:   62ch;       /* prose measure */
-  --gutter:        clamp(1.5rem, 5vw, 5rem);   /* @kind spacing */
-  --topbar-h:      clamp(56px, 6vw, 76px);     /* @kind spacing */
+  --gutter:        clamp(18px, 5vw, 80px);   /* @kind spacing */
 
   /* ---- Hairlines ---- */
   --hair:   1px;

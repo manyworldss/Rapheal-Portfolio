@@ -9,12 +9,15 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://rapheals.up.railway.app/';
 
-function loadWork() {
+function load(name) {
   const context = { window: {} };
   vm.createContext(context);
-  vm.runInContext(fs.readFileSync(path.join(root, 'ui_kits/portfolio/work.jsx'), 'utf8'), context);
-  return context.window.WORK;
+  vm.runInContext(fs.readFileSync(path.join(root, 'ui_kits/portfolio', name), 'utf8'), context);
+  return context.window;
 }
+const loadWork = () => load('work.jsx').WORK;
+/* The menu and the footer links, shared with the home page. */
+const { SITE_NAV, SITE_LINKS, SITE_ICON, SITE_SIGNATURE } = load('site.jsx');
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const asset = src => src.replace(/^\.\.\/\.\.\//, '');
 
@@ -37,9 +40,9 @@ function size(rel) {
   if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
   throw new Error('unknown image type: ' + rel);
 }
-const img = (src, alt, eager) => {
+const img = (src, alt, eager, cls) => {
   const s = asset(src), [w, h] = size(s);
-  return `<img src="${s}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'}>`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${s}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'}>`;
 };
 /* A plain link to the image, so it still works without JavaScript. */
 const zoom = (g, cls = '', eager = false) =>
@@ -47,47 +50,60 @@ const zoom = (g, cls = '', eager = false) =>
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
 /* A short silent loop. It plays when it's on screen and motion is allowed. */
-const clip = g => `<div class="phone"><video data-clip muted loop playsinline preload="none" width="804" height="1748" poster="${asset(g.poster)}" aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
+const clip = g => `<div class="phone"><video data-clip muted loop playsinline preload="none" width="804" height="1748" poster="${asset(g.poster)}"${g.still ? ` data-still="${asset(g.still)}"` : ''} aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
 const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${esc(g.caption)}</figcaption>${g.video ? '<button type="button" class="clip-toggle" hidden>Pause</button>' : ''}</figure>`;
-const screenFigure = g => `<figure class="screen-figure${g.narrow ? ' is-narrow' : ''}">${zoom(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`;
+const screenFigure = g => `<figure class="screen-figure">${g.narrow ? `<div class="stage">${zoom(g)}</div>` : zoom(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`;
 
-function chapter(c, i) {
+function chapter(c) {
   const body = (c.body || []).map(b => Array.isArray(b)
     ? `<ul>${b.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`
     : `<p>${esc(b)}</p>`).join('');
   // One phone sits beside the text instead of leaving half the page empty.
   const side = c.phones && c.phones.length === 1;
-  return `<section${side ? ' class="has-side-phone"' : ''}><div class="chapter-text"><span class="console-label">CHAPTER ${String(i + 1).padStart(2, '0')}</span><h2>${esc(c.title)}</h2>${body}</div>
+  return `<section${side ? ' class="has-side-phone"' : ''}><div class="chapter-text"><h2>${esc(c.title)}</h2>${body ? `<div class="chapter-body">${body}</div>` : ''}</div>
 ${c.decisions ? `<div class="decisions">${c.decisions.map(d => `<div><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p></div>`).join('')}</div>` : ''}
 ${c.phones ? `<div class="phones stage">${c.phones.map(phoneFigure).join('')}</div>` : ''}
-${c.screens ? `<div class="article-gallery">${c.screens.map(screenFigure).join('')}</div>` : ''}
-${c.note ? `<p class="chapter-note">${esc(c.note)}</p>` : ''}</section>`;
+${c.screens ? `<div class="article-gallery">${c.screens.map(screenFigure).join('')}</div>` : ''}</section>`;
 }
 
 function hero(item) {
-  if (item.heroPhones) return `<figure class="phone-lineup"><div class="stage">${item.heroPhones.map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  if (item.heroPhones) return `<figure class="phone-lineup${item.heroArt ? ' has-art' : ''}"><div class="stage">${item.heroArt ? img(item.heroArt.src, item.heroArt.alt, true, 'hero-art') : ''}${item.heroPhones.map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.heroVideo) return `<figure class="article-hero"><video controls playsinline muted preload="metadata" poster="${asset(item.heroPoster)}" aria-label="${esc(item.title)} demo video"><source src="${asset(item.heroVideo)}" type="video/mp4"></video><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.hero) return `<figure class="article-hero">${zoom({ src: item.hero, alt: item.heroAlt, caption: item.heroCaption }, '', true)}${item.heroCaption ? `<figcaption>${esc(item.heroCaption)}</figcaption>` : ''}</figure>`;
   return '';
 }
 
+/* The same header and footer as Nav and SiteFooter in sections.jsx. */
+const siteHeader = `<header class="site-header"><div class="site-header-inner"><a class="site-home" href="index.html" aria-label="Home" title="Home">${SITE_ICON}</a><nav aria-label="Main">${SITE_NAV.map(([id, label, short]) => `<a href="index.html#${id}"${id === 'work' ? ' aria-current="true"' : ''}>${short ? `<span class="nav-long">${esc(label)}</span><span class="nav-short">${esc(short)}</span>` : esc(label)}</a>`).join('')}</nav><button type="button" class="theme-toggle" id="theme-toggle"><span aria-hidden="true" class="theme-toggle-icon">◐</span><span class="theme-toggle-label"><span class="sr-only">Switch to </span><span class="if-light">dark</span><span class="if-dark">light</span> mode</span></button></div></header>`;
+const siteFooter = `<footer class="site-footer"><p>${esc(SITE_SIGNATURE)}</p><nav aria-label="Elsewhere">${SITE_LINKS.map(([label, href]) => `<a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`).join('')}</nav></footer>`;
+
+/* Something to try is the yellow button. Links that lead away from the page stay plain. */
+const action = (href, label, primary) => {
+  const away = /^https?:/.test(href);
+  return `<a class="console-button${primary ? ' is-primary' : ''}" href="${esc(href)}"${away ? ' target="_blank" rel="noopener"' : ''}>${esc(label)}${away ? ' ↗' : ''}</a>`;
+};
+
 function page(item, next) {
   const title = `${item.title}: a case study by Rapheal Suber`;
-  const link = (href, label) => `<a class="console-button is-primary" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
-  const actions = [item.liveUrl && link(item.liveUrl, item.liveLabel || 'Website'), item.repoUrl && link(item.repoUrl, 'Repository')].filter(Boolean).join('');
+  const actions = [
+    item.tryUrl && action(item.tryUrl, item.tryLabel || 'Try the prototype', true),
+    item.siteUrl && action(item.siteUrl, 'Project website'),
+    item.repoUrl && action(item.repoUrl, 'Code on GitHub'),
+  ].filter(Boolean).join('');
   const social = `assets/og/${item.id}.jpg`;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(item.blurb)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapheal Suber"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(item.blurb)}"><meta property="og:url" content="${SITE}${item.caseStudyUrl}"><meta property="og:image" content="${SITE}${social}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(item.title + ': ' + item.short)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(item.blurb)}"><meta name="twitter:image" content="${SITE}${social}">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-mode')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
 <a class="skip-link" href="#article">Skip to the case study</a>
-<header class="article-nav"><a href="index.html#work">← All projects</a><span>${esc(item.code)} / ${esc(item.title)}</span><button id="theme-toggle" aria-label="Switch color theme">Light / dark</button></header>
+${siteHeader}
 <main class="project-article" id="article" data-project="${esc(item.id)}"><div class="article-heading"><p class="console-label">${esc(item.disciplines.join(' / '))}</p><h1>${esc(item.title)}</h1><p class="article-lede">${esc(item.blurb)}</p>${actions ? `<div class="article-actions">${actions}</div>` : ''}</div>
 ${hero(item)}
 <dl class="article-meta">${item.meta.map(m => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>
 <div class="article-chapters">${item.chapters.map(chapter).join('\n')}</div>
-<p class="article-stack"><span class="console-label">Made with</span> ${esc(item.stack.join(' · '))}</p>
-<footer><a class="console-button" href="index.html#work">← All projects</a><a class="console-button is-primary" href="${next.caseStudyUrl}">Next: ${esc(next.title)} →</a></footer></main>
+<p class="article-stack"><strong>Made with</strong> ${esc(item.stack.join(', '))}</p>
+<nav class="article-next" aria-label="More case studies"><a class="next-project" href="${next.caseStudyUrl}"><span class="next-text"><span>Next case study</span><strong>${esc(next.title)}</strong><span>${esc(next.short)}</span></span>${img(next.thumb, '')}</a><a class="console-button" href="index.html#work">← All case studies</a></nav>
+${siteFooter}</main>
 <script src="js/project-console.js"></script></body></html>
 `;
 }

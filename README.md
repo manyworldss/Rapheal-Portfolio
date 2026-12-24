@@ -29,7 +29,8 @@ node scripts/build-standalone.js
 Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, and the redirects in `Rapheal-Portfolio/` that keep old links working. It stops with a list if a page points to a file that isn't there.
 
 - `ui_kits/portfolio/work.jsx`: every project, in cartridge order. The home page, the cartridge dock, and the case study pages all read from it, so a fact only has to change in one place.
-- `ui_kits/portfolio/sections.jsx`: the home screen, the cartridge dock, the game, and the footer.
+- `ui_kits/portfolio/site.jsx`: the menu, the footer links, and the email address. Every page reads from it.
+- `ui_kits/portfolio/sections.jsx`: the header, the home screen, the cartridge dock, and the game.
 - `ui_kits/portfolio/currently.jsx`: the daily pick and the shelf of films, series, books, and records.
 - `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
 - `scripts/build-project-pages.js`: the case study template.
@@ -45,14 +46,16 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 
 Add a record to `work.jsx`, a 1400 × 636 cartridge image in `assets/work/cards/`, and a 1200 × 630 social image in `assets/og/` named after the project's `id`. Then build.
 
+Show whole screens in both images. The site never crops them.
+
 ## Images
 
 - Birk Metrics: every customer, supplier, and row is fictional. Never add real company data.
-- Prox: captured from the prototype in `demo/`, running with sample data.
+- Prox: captured from `demo/prox/`, a newer looking version of my onboarding prototype with the same flow and made up data. The older one is `demo/prox-onboarding-demo.html`. `demo/prox/CREDITS.md` lists the pictures, icons, and font it uses.
 - Runa: the app with a made up calendar, from an earlier build.
 - Reach: the live prototype, with synthetic patients.
 - North Star: the live prototype, with a sample answer.
-- Celio: the app mockups from the project website.
+- Celio: real screens from the app, with fictional text. I set the status bars to 9:41 and finished the bottom edge where a screenshot stopped mid box.
 
 ## Interaction
 

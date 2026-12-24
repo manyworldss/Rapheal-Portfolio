@@ -1,64 +1,33 @@
 /* ============================================================
-   Portfolio — Nav, console home (with the Rally game), Case
-   Studies, and the sign-off footer.
-   The home screen is a console: four channels, one per section.
+   Portfolio — the header, the console home (with the Rally game),
+   the cartridge dock, and the footer.
+   The home screen is a console: four buttons, one per section.
    ============================================================ */
 const { useState: useStateS, useEffect: useEffectS } = React;
 
-/* One channel order everywhere: home buttons, nav, and section headers. */
-const CHANNELS = [['work','01','Case Studies'],['about','02','About'],['currently','03','Currently'],['contact','04','Contact']];
+/* A real link, so opening one in a new tab works. A plain click swaps the view. */
+const viewLink = (id, onOpen) => ({
+  href: id === 'home' ? 'index.html' : '#' + id,
+  onClick: (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onOpen(id);
+  },
+});
 
-/* ---- Nav ---- */
-function Nav({ onOpen, onHome, view }) {
-  const [scrolled, setScrolled] = useStateS(false);
-  useEffectS(() => {
-    const fn = () => setScrolled(window.scrollY > 12);
-    fn();
-    window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
-  }, []);
-  const isHome = view === 'home';
+/* ---- The header, the same on every page ----
+   scripts/build-project-pages.js prints this markup for the case studies. */
+function Nav({ view, onOpen }) {
   return (
-    <header style={{ position:'fixed', top:0, left:0, right:0, height:'var(--topbar-h)', zIndex:20,
-      background: isHome ? 'transparent' : 'var(--bg)',
-      backdropFilter: 'none',
-      borderBottom: (!isHome && scrolled) ? 'var(--hair) solid var(--border)' : 'var(--hair) solid transparent',
-      transition:'background var(--dur-3) var(--ease-soft), border-color var(--dur-3) var(--ease-soft)',
-      pointerEvents: isHome ? 'none' : 'auto' }}>
-      <style>{`
-        .rs-nav-inner { max-width:var(--page-max); margin:0 auto; height:100%; padding:0 var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-        .rs-nav-links { display:flex; align-items:center; gap:clamp(1.2rem,2.4vw,2.2rem); }
-        @media (max-width: 680px) {
-          .rs-nav-inner { gap:0.5rem; }
-          .rs-nav-links { gap:0.85rem; overflow-x:auto; max-width:100%; padding:0.25rem 0; scrollbar-width:none; -ms-overflow-style:none; }
-          .rs-nav-links::-webkit-scrollbar { display:none; }
-          .rs-nav-links button, .rs-nav-links a { flex-shrink:0; font-size:0.78rem !important; }
-        }
-      `}</style>
-      <div className="rs-nav-inner">
-        {!isHome ? (
-          <button data-hot onClick={onHome} aria-label="Back to the console" style={{ display:'inline-flex', alignItems:'center', gap:'0.65rem',
-            fontFamily:'var(--font-display)', fontSize:'0.95rem', fontWeight:'var(--fw-semibold)', letterSpacing:'-0.01em',
-            color:'var(--text-strong)', flexShrink:0 }}>
-            <span style={{ width:8, height:8, background:'var(--signal-line)' }} />
-            <span>Rapheal Suber</span>
-          </button>
-        ) : <span />}
-        <nav className="rs-nav-links" style={{ pointerEvents:'auto' }}>
-          {!isHome && CHANNELS.map(([id, , label]) => <NavLink key={id} label={label} active={view===id} onClick={() => onOpen(id)} />)}
-          <ThemeToggle />
+    <header className="site-header">
+      <div className="site-header-inner">
+        <a className="site-home" aria-label="Home" title="Home" aria-current={view === 'home' ? 'page' : undefined} {...viewLink('home', onOpen)} dangerouslySetInnerHTML={{ __html: SITE_ICON }} />
+        <nav aria-label="Main">
+          {SITE_NAV.map(([id, label, short]) => <a key={id} aria-current={view === id ? 'page' : undefined} {...viewLink(id, onOpen)}>{short ? <><span className="nav-long">{label}</span><span className="nav-short">{short}</span></> : label}</a>)}
         </nav>
+        <ThemeToggle />
       </div>
     </header>
-  );
-}
-function NavLink({ label, active, onClick }) {
-  const [h, setH] = useStateS(false);
-  return (
-    <button data-hot onClick={onClick} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)} aria-current={active ? 'page' : undefined}
-      style={{ fontSize:'var(--text-sm)', color: (h || active) ? 'var(--text-strong)' : 'var(--text-muted)',
-        textDecoration: active ? 'underline' : 'none', textDecorationColor:'var(--signal-line)', textUnderlineOffset:'6px', textDecorationThickness:'2px',
-        transition:'color var(--dur-2) var(--ease-soft)' }}>{label}</button>
   );
 }
 
@@ -277,7 +246,6 @@ function RallyGame({ onOpen }) {
       </div>
       <div className="rally-caption">
         <span>{caption}</span>
-        {mode !== 'over' && <button className="rally-link" onClick={() => onOpen('work')}>Case studies →</button>}
       </div>
     </div>
   );
@@ -285,28 +253,25 @@ function RallyGame({ onOpen }) {
 
 /* Three projects one click from the home screen. */
 const START_WITH = ['birk', 'prox', 'runa'];
+const CONSOLE_KEYS = { work: WORK.length + ' projects', about: 'Where I’ve worked', currently: 'Films, books and music', contact: 'Email is best' };
 
 function Hero({ onOpen }) {
   const featured = START_WITH.map(id => WORK.find(w => w.id === id));
   return <section className="console-home">
-    <div className="console-topline"><span>RS / PERSONAL SYSTEM</span><span>DESIGN · RESEARCH · BUILD</span></div>
     <div className="handheld">
-      <div className="handheld-rim"><span><i /> UX / PRODUCT / HUMAN FACTORS</span><span>4 CHANNELS</span></div>
       <div className="lcd-screen">
-        <div className="lcd-status"><span>PLAYER 01</span><span><Led />SYSTEM READY</span></div>
+        <div className="lcd-status"><span>Player 01</span><span><Led />Open to work</span></div>
         <div className="lcd-content">
-          <div className="lcd-copy"><p className="console-label">Hello, I'm</p><h1>Rapheal<br/>Suber<span className="pixel-cursor">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">I learn how people actually work, design around it, and build it myself. My background is in human factors.</p><button className="start-button" onClick={()=>onOpen('work')}><span className="press" aria-hidden="true">▶</span> SEE MY WORK</button></div>
+          <div className="lcd-copy"><p className="console-label">Hello, I’m</p><h1 tabIndex="-1">Rapheal<br/>Suber<span className="pixel-cursor" aria-hidden="true">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">I learn how people actually work, design around it, and build it myself. My background is in human factors.</p><a className="start-button" {...viewLink('work', onOpen)}><span className="press" aria-hidden="true">▶</span> See my work</a></div>
           <nav className="lcd-featured" aria-label="Start with these projects">{featured.map(w=><a key={w.id} href={w.caseStudyUrl}><strong>{w.title}</strong><span>{w.short}</span><b aria-hidden="true">→</b></a>)}</nav>
           <div className="lcd-art"><RallyGame onOpen={onOpen} /></div>
         </div>
       </div>
-      <div className="console-controls"><div className="d-pad" aria-hidden="true">✚</div><nav aria-label="Portfolio channels" className="channel-buttons">{CHANNELS.map(([id,num,label])=><button key={id} onClick={()=>onOpen(id)}><span>{num}</span>{label}<b aria-hidden="true">↗</b></button>)}</nav><div className="speaker" aria-hidden="true">/////</div></div>
+      <div className="console-controls"><div className="d-pad" aria-hidden="true">✚</div><nav aria-label="Console buttons" className="channel-buttons">{SITE_NAV.map(([id,label])=><a key={id} {...viewLink(id, onOpen)}><strong>{label}</strong><span>{CONSOLE_KEYS[id]}</span></a>)}</nav><div className="speaker" aria-hidden="true">/////</div></div>
     </div>
-    <div className="console-home-foot"><span>DESIGNED AND BUILT BY ME</span><nav aria-label="Elsewhere"><a href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">RESUME ↗</a><a href="https://github.com/manyworldss" target="_blank" rel="noopener">GITHUB ↗</a></nav></div>
+    <SiteFooter />
   </section>;
 }
-
-function PrimaryBtn({ children, onClick }) { return <button className="console-button" onClick={onClick}>{children} →</button>; }
 
 /* Case studies are cartridges standing in a six slot console. Pushing one down
    loads it on the screen. Pressing the loaded one again opens it. */
@@ -353,9 +318,8 @@ function CaseStudies({ items }) {
       </div>)}
     </div>
     <div className="handheld dock-console">
-      <div className="handheld-rim"><span><i /> Slot {pad2(active + 1)} / {pad2(items.length)}</span><span className="dock-hint">Push a cartridge in, then press start</span></div>
       <div className="lcd-screen lcd-live dock-screen" id="dock-screen" role="tabpanel" aria-labelledby={'cart-' + item.id}>
-        <div className="lcd-status"><span>{item.code} / {item.status}</span><span><Led />Loaded</span></div>
+        <div className="lcd-status"><span>{item.status}</span><span><Led />Slot {pad2(active + 1)} loaded</span></div>
         <div className="dock-body" key={item.id}>
           <div className="dock-copy">
             <h2>{item.title}</h2>
@@ -368,29 +332,39 @@ function CaseStudies({ items }) {
         </div>
       </div>
     </div>
+    <div className="case-list">
+      <h2>Or go straight to one</h2>
+      <ul>{items.map((it) => <li key={it.id}><a href={it.caseStudyUrl}><strong>{it.title}</strong><span>{it.short}</span><i>{it.disciplines.join(', ')}</i><b aria-hidden="true">→</b></a></li>)}</ul>
+    </div>
   </section>;
 }
 
-/* Sign-off: a small LCD panel that closes every section and points onward. */
-function Footer({ onOpen, current }) {
+/* Sign-off: a small LCD panel that closes a section and points onward. */
+function SignOff({ onOpen, current }) {
   return (
-    <footer className="signoff">
+    <section className="signoff">
       <div className="lcd-screen lcd-live signoff-panel">
-        <div className="lcd-status"><span>Next step</span><span><Led />Open to roles</span></div>
         <div className="signoff-body">
           <div>
             <h2>Have a role or project in mind?</h2>
-            <p>I'm looking for contract work now, and for human factors, UX and product design internships for summer 2027.</p>
+            <p>I’m looking for contract work now, and for human factors, UX and product design internships for summer 2027.</p>
           </div>
           <div className="signoff-actions">
-            <button className="start-button" onClick={()=>onOpen('contact')}><span className="press" aria-hidden="true">▶</span> Get in touch</button>
-            {current !== 'work' && <button className="start-button ghost" onClick={()=>onOpen('work')}>See case studies →</button>}
+            <a className="start-button" {...viewLink('contact', onOpen)}><span className="press" aria-hidden="true">▶</span> Get in touch</a>
+            {current !== 'work' && <a className="start-button ghost" {...viewLink('work', onOpen)}>See case studies →</a>}
           </div>
         </div>
       </div>
-      <div className="signoff-foot"><span>© 2026 Rapheal Suber</span><span>Designed and built by me.</span></div>
-    </footer>
+    </section>
   );
 }
 
-Object.assign(window, { Nav, Hero, CaseStudies, Footer, PrimaryBtn, CHANNELS });
+/* The last line of every page. The case study pages print the same links. */
+function SiteFooter() {
+  return <footer className="site-footer">
+    <p>{SITE_SIGNATURE}</p>
+    <nav aria-label="Elsewhere">{SITE_LINKS.map(([label, href]) => <a key={label} href={href} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener' })}>{label}</a>)}</nav>
+  </footer>;
+}
+
+Object.assign(window, { Nav, Hero, CaseStudies, SignOff, SiteFooter, viewLink });

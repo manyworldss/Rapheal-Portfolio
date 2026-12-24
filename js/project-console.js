@@ -42,6 +42,8 @@ document.querySelectorAll('video[data-clip]').forEach((video) => {
   const toggle = video.closest('figure').querySelector('.clip-toggle');
   let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const label = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; };
+  // With motion off the clip stays still, so show the moment it's about.
+  if (!wanted && video.dataset.still) video.poster = video.dataset.still;
   toggle.hidden = false;
   label();
   video.addEventListener('play', label);

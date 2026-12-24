@@ -28,7 +28,7 @@ const FEATURED = [
     note: "The series is particularly interesting from a human factors perspective, given the role of communication, authority, and equipment in the disaster." },
   { t: 'The Brothers Karamazov', by: 'Fyodor Dostoevsky', yr: '1880', m: 'book',
     note: "The questions about morality, faith, and responsibility are what make this book interesting." },
-  { t: 'Meditations', by: 'Marcus Aurelius', yr: '180', m: 'book',
+  { t: 'Meditations', by: 'Marcus Aurelius', yr: '180 AD', m: 'book',
     note: "A collection of personal reflections on responsibility, judgment, and dealing with things outside our control." },
   { t: 'To Pimp a Butterfly', by: 'Kendrick Lamar', yr: '2015', m: 'sound',
     note: "There is a great deal to unpack in the album, both musically and in the ideas Kendrick explores." },
@@ -168,7 +168,10 @@ const SHELF_GROUPS = [['film', 'Films'], ['series', 'Series'], ['book', 'Books']
 }));
 
 function Shelf({ playing }) {
-  const [held, setHeld] = useCurState(null);
+  // One title starts out pulled, so the plate shows what pulling one does.
+  const sample = FEATURED.find((x) => x.t !== playing);
+  const [picked, setPicked] = useCurState(undefined);
+  const held = picked === undefined || (picked && picked.t === playing) ? sample : picked;
   const link = held && LINKS[held.m](held.t);
   const look = (it) => {
     const [width, height] = spineSize(it);
@@ -192,14 +195,14 @@ function Shelf({ playing }) {
                   {out
                     ? <span className="spine is-out" style={look(it)}><span>Playing now</span></span>
                     : <button type="button" className={'spine spine-' + it.m + (it.note ? ' has-note' : '')} style={look(it)}
-                        aria-pressed={on} onClick={() => setHeld(on ? null : it)}><span>{it.t}</span>{it.note && <i aria-hidden="true" />}</button>}
+                        aria-pressed={on} onClick={() => setPicked(on ? null : it)}><span>{it.t}</span>{it.note && <i aria-hidden="true" />}</button>}
                 </li>
               );
             })}
           </ul>
         ))}
       </div>
-      <div className={'shelf-plate' + (held ? ' is-holding' : '')} aria-live="polite">
+      <div className={'shelf-plate' + (picked && held === picked ? ' is-holding' : '')} aria-live="polite">
         {held ? (
           <div className="np-swap" key={held.t}>
             <div>
@@ -209,13 +212,11 @@ function Shelf({ playing }) {
             </div>
             <a className="console-button" href={link[1]} target="_blank" rel="noopener">Open in {link[0]} ↗</a>
           </div>
-        ) : <p className="shelf-empty">Nothing pulled out yet.</p>}
+        ) : <p className="shelf-empty">Pull one out to see what it is.</p>}
       </div>
     </div>
   );
 }
-
-const pad2c = n => String(n).padStart(2, '0');
 
 function Currently() {
   const [roll, setRoll] = useCurState(0);
@@ -227,22 +228,22 @@ function Currently() {
   return (
     <section className="now-playing">
       <div className="np-feature">
-        <a className="lcd-screen lcd-live np-screen" href={fHref} target="_blank" rel="noopener" aria-label={'Open ' + feat.t + ' in ' + fLabel}>
-          <div className="lcd-status"><span><Led /> Now playing · {MEDIUM_LABEL[feat.m]}</span><span>{feat.yr}</span></div>
+        <div className="lcd-screen lcd-live np-screen">
+          <div className="lcd-status"><span><Led />Now playing</span><span>{MEDIUM_LABEL[feat.m]}</span></div>
           <NowPlayingArt medium={feat.m} pickKey={seed} />
-          <div className="np-title"><Scramble text={feat.t} /></div>
-          <div className="np-by">{feat.by}</div>
-          <div className="lcd-bottom"><span>Pick {pad2c(pick + 1)} / {pad2c(FEATURED.length)}</span><span>{fLabel} ↗</span></div>
-        </a>
-        <div className="np-note np-swap" key={seed}>
-          <p className="console-label">Why it stays with me</p>
-          <h2>{feat.t}</h2>
-          <p className="np-meta">{feat.by} · {MEDIUM_LABEL[feat.m]} · {feat.yr}</p>
-          <p className="np-quote">{feat.note}</p>
-          <div className="np-actions">
-            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗</a>
-            <button className="console-button" onClick={() => setRoll(r => r + 1)}><span aria-hidden="true">↻</span> Shuffle</button>
+          <h2 className="np-title"><Scramble text={feat.t} /></h2>
+          <p className="np-by">{feat.by}, {feat.yr}</p>
+        </div>
+        <div className="np-note">
+          <div className="np-swap" key={seed}>
+            <h3>Why it stays with me</h3>
+            <p className="np-quote">{feat.note}</p>
           </div>
+          <div className="np-actions">
+            <button type="button" className="console-button is-primary" onClick={() => setRoll((r) => r + 1)}><span aria-hidden="true">↻</span> Shuffle</button>
+            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗</a>
+          </div>
+          <span role="status" className="sr-only">{roll ? feat.t + ' by ' + feat.by : ''}</span>
         </div>
       </div>
 

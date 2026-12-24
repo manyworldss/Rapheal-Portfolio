@@ -9,7 +9,12 @@
      body       paragraphs (strings) and lists (arrays of strings)
      decisions  [{ title, desc }]
      phones     [{ src, alt, label?, caption }]  phone screens, side by side
-     screens    [{ src, alt, caption, narrow? }] wider screenshots */
+     screens    [{ src, alt, caption, narrow? }] wider screenshots
+
+   Links at the top of a page:
+     tryUrl     something to use, shown as the yellow button (label: tryLabel)
+     siteUrl    a website about the project
+     repoUrl    the code */
 const WORK = [
   {
     id: 'birk',
@@ -85,7 +90,7 @@ const WORK = [
         ],
       },
     ],
-    stack: ['JavaScript', 'HTML and CSS', 'Excel logs'],
+    stack: ['JavaScript', 'HTML and CSS'],
   },
 
   {
@@ -99,11 +104,12 @@ const WORK = [
     short: 'Onboarding around a five minute wait',
     blurb: 'I redesigned sign up for an iPhone grocery savings app that needs three to five minutes to gather local prices before it can show you anything.',
     heroPhones: [
-      { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Three picked stores sit in a group at the top, with more options and a search field.' },
-      { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent complete, with a checklist of four stores.' },
+      { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Four picked stores sit in a group at the top, with more to choose from and a search field.' },
+      { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. A large 74 percent, with four stores checked one at a time.' },
       { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets.' },
     ],
-    heroCaption: 'Pick your stores, wait while Prox checks them, and land on your deals. These are screens from my prototype, with sample data.',
+    heroCaption: 'Pick your stores, wait while Prox checks them, and land on your deals. These screens are from my prototype. I gave it a newer look for this page and kept the flow the same. All of the data is made up.',
+    tryUrl: 'demo/prox/index.html',
     meta: [
       { k: 'Role', v: 'UX Engineer (Contract)' },
       { k: 'Company', v: 'Prox, a grocery savings app' },
@@ -131,8 +137,8 @@ const WORK = [
         title: 'Two ways to handle it',
         body: ['We surveyed users, and I designed two approaches to the same wait. We built both so the team could make an informed choice.'],
         phones: [
-          { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent complete, a checklist of four stores with two finished, and a button to get a notification when deals are ready.', label: 'Tell the truth (shipped)', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
-          { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. Number 107, with a progress bar and an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
+          { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent, two of four stores finished, and a button to get a notification when your deals are ready.', label: 'Tell the truth', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
+          { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. A ticket shows number 107, with an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
         ],
       },
       {
@@ -142,7 +148,7 @@ const WORK = [
           'The exclusive version came with a referral built in, which was appealing for growth. The team can still test it later.',
         ],
         phones: [
-          { video: '../../assets/work/prox/wait.mp4', poster: '../../assets/work/prox/wait-poster.jpg', alt: 'The Prox wait, sped up. Four stores are checked off one at a time as the percentage climbs, then the deals appear.', caption: 'The wait in my prototype, sped up. Each store checks off as its prices come in, and it ends on your deals.' },
+          { video: '../../assets/work/prox/wait.mp4', poster: '../../assets/work/prox/wait-poster.jpg', still: '../../assets/work/prox/honest-wait.webp', alt: 'The Prox wait, sped up. Four stores are checked off one at a time as the percentage climbs, then the deals appear.', caption: 'The wait in my prototype, sped up. Each store checks off as its prices come in, and it ends on your deals.' },
         ],
       },
       {
@@ -158,8 +164,8 @@ const WORK = [
           'After the redesign, the founder reported sign ups up 30 to 40%, with more than 500 users onboarded. I also shipped SwiftUI features for the iPhone app and added to its design system.',
         ],
         phones: [
-          { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Three picked stores sit in a group at the top, with more options and a search field.', label: 'Your stores', caption: 'Most people shop at three or four stores, so it had to be quick to scan.' },
-          { src: '../../assets/work/prox/food-prefs.webp', alt: 'Prox food preferences. Optional dietary needs as small chips, then a grid of what you usually buy with four categories picked.', label: 'What you buy', caption: 'Dietary needs are optional. The categories you pick decide which deals come first.' },
+          { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Four picked stores sit in a group at the top, with more to choose from and a search field.', label: 'Your stores', caption: 'Most people shop at three or four stores, so it had to be quick to scan.' },
+          { src: '../../assets/work/prox/food-prefs.webp', alt: 'Prox food preferences. Optional dietary needs as small chips, then a grid of twelve categories with four picked.', label: 'What you buy', caption: 'Dietary needs are optional. The categories you pick decide which deals come first.' },
           { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'The end of the wait is the start of the app.' },
         ],
       },
@@ -171,7 +177,7 @@ const WORK = [
         ],
       },
     ],
-    stack: ['Figma', 'React prototype', 'SwiftUI', 'Capacitor'],
+    stack: ['Figma', 'HTML prototypes', 'SwiftUI', 'Capacitor'],
   },
 
   {
@@ -191,6 +197,11 @@ const WORK = [
       { k: 'Platform', v: 'iPhone first, with a Mac version' },
       { k: 'Privacy', v: 'No account, no ads, no tracking' },
     ],
+    heroPhones: [
+      { src: '../../assets/work/runa/voice.webp', island: true, alt: 'Runa listening. Three to-dos it heard are listed: essay due Friday, groceries tomorrow, call the bank.' },
+      { src: '../../assets/work/runa/runway.webp', island: true, alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days.' },
+    ],
+    heroCaption: 'Say a list out loud and Runa splits it into separate to-dos. Runway drafts a time for each one. These are real screens from an earlier build, with a made up calendar.',
     chapters: [
       {
         title: 'Why I’m making it',
@@ -206,8 +217,7 @@ const WORK = [
           'When software rearranges your week for you, you stop knowing why it looks the way it does. Research on automation has found this for years: when a system acts on its own, people lose track of what’s going on (Endsley and Kiris, 1995), and how much a system does by itself is a design choice you make for each step (Parasuraman, Sheridan, and Wickens, 2000). So Runa does the arranging and leaves the decision to you.',
         ],
         phones: [
-          { src: '../../assets/work/runa/runway.webp', alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days, a button to add all five, and a note that nothing is on your calendar yet.', label: 'A draft you can change', caption: 'Five to-dos over four days. Each one has an x to take it off, and the note at the bottom says nothing is on your calendar yet.' },
-          { src: '../../assets/work/runa/voice.webp', alt: 'Runa listening. Three to-dos it heard are listed: essay due Friday, groceries tomorrow, call the bank.', label: 'Say it before you forget it', caption: 'Say the whole list out loud. Runa splits it into separate to-dos and shows you what it heard while you talk.' },
+          { src: '../../assets/work/runa/runway.webp', island: true, alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days, a button to add all five, and a note that nothing is on your calendar yet.', label: 'A draft you can change', caption: 'Five to-dos over four days. Each one has an x to take it off, and the note at the bottom says nothing is on your calendar yet.' },
         ],
       },
       {
@@ -221,7 +231,7 @@ const WORK = [
         title: 'What I took out',
         body: ['Using Runa myself showed me that two things had to go.'],
         phones: [
-          { src: '../../assets/work/runa/today.webp', alt: 'An earlier Today screen in Runa, with a large arc showing the day and the words Hold and slide to read.', label: 'Before', caption: 'An earlier Today screen. The big arc in the middle is gone from the iPhone now.' },
+          { src: '../../assets/work/runa/today.webp', island: true, alt: 'An earlier Today screen in Runa, with a large arc showing the day and the words Hold and slide to read.', label: 'Before', caption: 'An earlier Today screen. The big arc in the middle is gone from the iPhone now.' },
         ],
         decisions: [
           { title: 'The arc', desc: 'You slid your finger along it to read your day, so your thumb covered the answer. It also got in the way of scrolling. If you have to touch something to read it, your finger can’t be on top of what it says.' },
@@ -247,11 +257,10 @@ const WORK = [
         title: 'What I don’t know yet',
         body: [
           'Ten people is enough to show me what’s confusing. I don’t know yet if they’ll still be using Runa in a few months, or if it helps them get more done.',
-          'The screens above are real, with a made up calendar. They’re from an earlier build, and the app has changed since.',
         ],
       },
     ],
-    stack: ['Swift', 'SwiftUI', 'Built with Claude'],
+    stack: ['Swift', 'SwiftUI', 'Claude'],
   },
 
   {
@@ -264,8 +273,7 @@ const WORK = [
     caseStudyUrl: 'reach.html',
     short: 'Stroke recovery, shaped by three therapists',
     blurb: 'A prototype that helps occupational therapists see which stroke patients need attention first. Feedback from three therapists changed how I approached it.',
-    liveUrl: 'https://reach-health.up.railway.app/',
-    liveLabel: 'Try the prototype',
+    tryUrl: 'https://reach-health.up.railway.app/',
     hero: '../../assets/work/reach/caseload.webp',
     heroAlt: 'The Reach caseload. Six patients in a table with scores, trends, and home exercise adherence. Two are marked Needs review, and one is open in a side panel.',
     heroCaption: 'The caseload. Patients who need a closer look come first, and opening one keeps the list in view. Every patient here is made up.',
@@ -322,8 +330,7 @@ const WORK = [
     caseStudyUrl: 'north-star.html',
     short: 'What happens when the AI is confidently wrong',
     blurb: 'What do you do when an AI confidently gives you the wrong answer? North Star is a proof of concept for measuring when people change a right answer because of it.',
-    liveUrl: 'https://north-star-prototype.up.railway.app',
-    liveLabel: 'Try it',
+    tryUrl: 'https://north-star-prototype.up.railway.app',
     repoUrl: 'https://github.com/manyworldss/Project-North-Star',
     hero: '../../assets/work/north-star/landing.webp',
     heroAlt: 'North Star’s landing screen. Benchmarks measure models. This measures you.',
@@ -386,14 +393,13 @@ const WORK = [
     caseStudyUrl: 'celio.html',
     short: 'The app I decided not to release',
     blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it in TestFlight, and decided not to release it.',
+    heroArt: { src: '../../assets/work/celio/plate.webp', alt: 'The plate from Celio’s opening screen, drawn with the words yes, no, and unsure in five languages.' },
     heroPhones: [
-      { src: '../../assets/work/celio/languages.webp', island: true, alt: 'Celio’s language picker, titled Choose the other person’s language, with English, Spanish, Portuguese, French, and German.' },
-      { src: '../../assets/work/celio/splash.webp', island: true, alt: 'Celio’s opening screen. A plate made of text characters, filled with yes, no, and unsure in five languages. Less explaining. More experiencing.' },
-      { src: '../../assets/work/celio/notes.webp', island: true, alt: 'Celio Notes, titled A little note, before you arrive, with options for a restaurant reservation, a dinner party host, and delivery or takeout.' },
+      { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca, with a button to listen to it out loud.' },
+      { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for the person cooking, in Spanish and English, with three large answers: yes, no, and not sure.' },
     ],
-    heroCaption: 'Real screens from the app, with fictional sample text. The plate on the opening screen is made of “yes,” “no,” and “unsure” in five languages.',
-    liveUrl: 'https://manyworldss.github.io/Celio/',
-    liveLabel: 'Project website',
+    heroCaption: 'The plate is from Celio’s opening screen. It’s made of “yes,” “no,” and “unsure” in five languages. The screens are real, with fictional sample text.',
+    siteUrl: 'https://manyworldss.github.io/Celio/',
     repoUrl: 'https://github.com/manyworldss/Celio',
     meta: [
       { k: 'Role', v: 'Research, product design, and build' },
