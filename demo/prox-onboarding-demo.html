@@ -373,8 +373,8 @@ Object.assign(window, {
 
 const R = (typeof window !== 'undefined' && window.__resources) || {};
 const ASSETS = {
-  logo: R.proxLogo || '../../public/Icon-01.png',
-  produce: R.proxProduce || '../../public/produce_background.jpg',
+  logo: R.proxLogo || 'prox-logo.png',
+  produce: R.proxProduce || '', // photo isn't in this repo, so these screens fall back to solid green,
   cartFinder: '../../public/cart_finder.png',
   cartResult: '../../public/cart_result.png',
   deal: '../../public/deal.png',
@@ -799,8 +799,7 @@ function StoreTile({ store, selected, onClick }) {
       <span style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0, gap: 2 }}>
         <span style={{
           fontSize: 13, fontWeight: 800, color: '#211B16',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-          letterSpacing: '-0.005em',
+          lineHeight: 1.15, letterSpacing: '-0.005em',
         }}>{label}</span>
         {tag && (
           <span style={{
@@ -1113,7 +1112,8 @@ function Screen0_Splash({ onAuto }) {
     <div style={{
       width: '100%', height: '100%', position: 'relative',
       overflow: 'hidden',
-      backgroundImage: `url(${PROX_ASSETS.produce})`,
+      backgroundColor: '#0c2b18',
+      backgroundImage: PROX_ASSETS.produce ? `url(${PROX_ASSETS.produce})` : 'none',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
     }}>
@@ -1216,7 +1216,8 @@ function Screen1_Welcome({ onCreate, onSignIn, onGuest }) {
       {/* Top: produce bg with overlay */}
       <div style={{
         position: 'relative', flex: 1,
-        backgroundImage: `url(${PROX_ASSETS.produce})`,
+        backgroundColor: '#0c2b18',
+        backgroundImage: PROX_ASSETS.produce ? `url(${PROX_ASSETS.produce})` : 'none',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -1881,6 +1882,9 @@ function Screen4_Stores({ onBack, onContinue }) {
           // hide scrollbar visually (still scrollable)
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
+          // soft edge so a half visible row reads as "keep scrolling"
+          WebkitMaskImage: 'linear-gradient(180deg, #000 calc(100% - 56px), transparent)',
+          maskImage: 'linear-gradient(180deg, #000 calc(100% - 56px), transparent)',
         }}>
           {selectedStores.length > 0 && (
             <StoreSection title="Your stores" tint="#175C43">
@@ -1903,7 +1907,7 @@ function Screen4_Stores({ onBack, onContinue }) {
               fontSize: 13, color: 'rgba(33,27,22,0.5)',
             }}>No stores match "{query}".</div>
           )}
-          <div style={{ height: 8 }}/>
+          <div style={{ height: 48 }}/>
         </div>
 
         <div style={{
@@ -3691,20 +3695,27 @@ function ScreenFoundingMember({ onReady, onContinue, firstName = '' }) {
 
   <script type="text/babel">
 
-const SCREENS = [
-  { id: 0,  label: '01 Splash',            comp: 'Screen0_Splash' },
-  { id: 1,  label: '02 Welcome',           comp: 'Screen1_Welcome' },
-  { id: 2,  label: '03 Create Account',    comp: 'Screen2_SignUp' },
-  { id: 3,  label: '04 Verify Email',      comp: 'Screen3_VerifyEmail' },
-  { id: 4,  label: '05 Choose Stores',     comp: 'Screen4_Stores' },
-  { id: 5,  label: '06 Food Preferences',  comp: 'Screen5_FoodPrefs' },
-  { id: 6,  label: '07 Feature Reveal',    comp: 'Screen6_FeatureReveal' },
-  { id: 7,  label: '08 Savings Preview',   comp: 'Screen7_SavingsPreview' },
-  { id: 8,  label: '09 Location Access',   comp: 'Screen9_Location' },
-  { id: 9,  label: '10 Building Prox',     comp: 'Screen10_BuildingProx' },
-  { id: 10, label: '11 Notification Echo', comp: 'Screen12_NotificationEcho' },
-  { id: 11, label: '12 Deals Ready',       comp: 'Screen13_DealsReady' },
+const HONEST = [
+  { label: 'Splash',            comp: 'Screen0_Splash' },
+  { label: 'Welcome',           comp: 'Screen1_Welcome' },
+  { label: 'Create account',    comp: 'Screen2_CreateAccount' },
+  { label: 'Verify email',      comp: 'Screen3_VerifyEmail' },
+  { label: 'Choose stores',     comp: 'Screen4_Stores' },
+  { label: 'Food preferences',  comp: 'ScreenFoodPrefs' },
+  { label: 'Feature reveal',    comp: 'Screen5_FeatureReveal' },
+  { label: 'Savings preview',   comp: 'Screen6_SavingsPreview' },
+  { label: 'Location',          comp: 'ScreenLocation' },
+  { label: 'Building Prox',     comp: 'Screen7_Building' },
+  { label: 'Notification',      comp: 'Screen8_NotificationEcho' },
+  { label: 'Deals ready',       comp: 'Screen9_DealsReady' },
 ];
+// The approach that wasn't shipped. Open this file with ?path=waitlist to see it.
+const WAITLIST = HONEST.flatMap(s => s.comp === 'Screen7_Building'
+  ? [{ label: 'Early list',      comp: 'ScreenWaitlistIntro' },
+     { label: 'Place in line',   comp: 'Screen7b_Queue' },
+     { label: 'Founding member', comp: 'ScreenFoundingMember' }]
+  : s.comp === 'Screen8_NotificationEcho' ? [] : [s]);
+const SCREENS = new URLSearchParams(location.search).get('path') === 'waitlist' ? WAITLIST : HONEST;
 
 function ProxApp() {
   const [idx, setIdx] = React.useState(0);
@@ -3730,25 +3741,25 @@ function ProxApp() {
       onNext: () => next(),
       onBack: () => prev(),
       onSkip: () => next(),
-      onGetStarted: () => next(),
-      onSignUp: (d) => {
+      onAuto: () => next(),
+      onCreate: () => next(),
+      onSignIn: () => next(),
+      onGuest: () => next(),
+      onVerified: () => next(),
+      onReady: () => next(),
+      onContinue: (d) => {
         if (d?.email) setEmail(d.email);
-        if (d?.firstName) setFirstName(d.firstName);
+        if (d?.first) setFirstName(d.first);
         if (d?.zip) setZip(d.zip);
         next();
       },
-      onVerify: () => next(),
-      onSelectStores: () => next(),
-      onSelectPrefs: () => next(),
-      onContinue: () => next(),
       onTap: () => next(),
       onAllow: () => next(),
       onOpen: () => {
         setIdx(0);
       },
       email, firstName, zip,
-      defaultZip: zip,
-      buildMode: 'honest'
+      defaultZip: zip, defaultFirst: firstName, defaultEmail: email,
     };
     return <C {...passProps}/>;
   };
@@ -3771,7 +3782,7 @@ function ProxApp() {
           boxShadow: '0 35px 80px -20px rgba(0,0,0,0.8), 0 0 100px -20px rgba(23,92,67,0.4)',
           borderRadius: 54,
         }}>
-          <IOSDevice width={385} height={775}>
+          <IOSDevice width={402} height={874}>
             {renderScreen(idx)}
           </IOSDevice>
         </div>
@@ -3798,7 +3809,7 @@ function ProxApp() {
             }}>‹</button>
 
           <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.04em', color: 'rgba(244,235,221,0.9)' }}>
-            {idx + 1} of {SCREENS.length} · {SCREENS[idx].label.replace(/^\d+\s*/, '')}
+            {idx + 1} of {SCREENS.length} · {SCREENS[idx].label}
           </span>
 
           <button onClick={next} disabled={idx === SCREENS.length - 1}

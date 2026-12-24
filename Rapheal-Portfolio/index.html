@@ -1,29 +1,31 @@
-<!-- @dsCard group="Portfolio" viewport="1440x900" name="Portfolio — Home" subtitle="Human Factors · UX Systems & Research" -->
+<!-- @dsCard group="Portfolio" viewport="1440x900" name="Portfolio: Home" subtitle="UX engineering · Product design · Human factors" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rapheal Suber — Human Factors &amp; UX Systems</title>
-<meta name="description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
+<title>Rapheal Suber: UX Engineer and Product Designer</title>
+<meta name="description" content="Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.">
 <meta name="theme-color" content="#141814">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<!-- Open Graph / Social Sharing -->
+<!-- Social sharing -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rapheal Suber — Human Factors &amp; UX Systems">
-<meta property="og:description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
-<meta property="og:site_name" content="Rapheal Suber Portfolio">
-
-<!-- Twitter Card -->
+<meta property="og:site_name" content="Rapheal Suber">
+<meta property="og:title" content="Rapheal Suber: UX Engineer and Product Designer">
+<meta property="og:description" content="Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.">
+<meta property="og:url" content="https://rapheals.up.railway.app/">
+<meta property="og:image" content="https://rapheals.up.railway.app/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rapheal Suber: UX Engineer and Product Designer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rapheal Suber — Human Factors &amp; UX Systems">
-<meta name="twitter:description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
+<meta name="twitter:title" content="Rapheal Suber: UX Engineer and Product Designer">
+<meta name="twitter:description" content="Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.">
+<meta name="twitter:image" content="https://rapheals.up.railway.app/assets/og/home.jpg">
 
-<!-- Performance Preconnects -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
 
 <script>
   (function(){ var t; try { t = localStorage.getItem('rs-theme'); } catch(e){}
@@ -438,29 +440,37 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 :root,[data-theme="light"] {
   --bg:#e4e2d8;--bg-raised:#eeede6;--bg-inset:#d8d7cc;--text-strong:#20291f;--text:#344032;--text-muted:#53614d;--text-faint:#5d6857;
   --border:#bcc0ae;--border-strong:#7a876d;--accent:#405a32;--accent-hover:#263b20;--accent-wash:#405a3214;--accent-line:#405a3266;--focus-ring:#405a32;
-  --shell:#d0d0c6;--shell-edge:#a7aa9f;--screen:#c5cf9d;--screen-ink:#283822;--screen-muted:#4d6040;--console-shadow:#b2b3a9;
+  --shell:#d0d0c6;--shell-edge:#a7aa9f;--screen:#c5cf9d;--screen-ink:#283822;--screen-muted:#42543a;--console-shadow:#b2b3a9;
 }
 [data-theme="dark"] {
   --bg:#141814;--bg-raised:#1e241d;--bg-inset:#262e23;--text-strong:#e4e8d8;--text:#d0d7c5;--text-muted:#abb89e;--text-faint:#94a287;
   --border:#364230;--border-strong:#617254;--accent:#bed28d;--accent-hover:#d3e5a7;--accent-wash:#bed28d14;--accent-line:#bed28d66;--focus-ring:#c5d99d;
-  --shell:#252b24;--shell-edge:#46513f;--screen:#b6c58e;--screen-ink:#253421;--screen-muted:#4a5b3b;--console-shadow:#090d09;
+  --shell:#252b24;--shell-edge:#46513f;--screen:#b6c58e;--screen-ink:#253421;--screen-muted:#3d4c30;--console-shadow:#090d09;
 }
-.console-label,.console-topline,.console-home-foot,.handheld-rim,.lcd-status,.lcd-bottom,.channel-buttons,.library-count,.cartridge-heading,.library-bottom,.console-button,.start-button {font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6}
-.console-home{max-width:1480px;margin:auto;padding:95px clamp(18px,5vw,80px) 25px;--px:0px;--py:0px}
+.console-label,.console-topline,.console-home-foot,.handheld-rim,.lcd-status,.channel-buttons,.library-count,.cartridge-heading,.library-bottom,.console-button,.start-button {font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
+.console-home{max-width:1480px;margin:auto;padding:78px clamp(18px,5vw,80px) 25px;--px:0px;--py:0px}
 .console-topline,.console-home-foot{display:flex;justify-content:space-between;gap:20px;color:var(--text-muted);padding:0 0 20px}
-.console-home-foot{padding:28px 0 0;font-size:10px}
+.console-home-foot{padding:28px 0 0;font-size:12px}
 .handheld{background:var(--shell);border:2px solid var(--shell-edge);border-radius:18px 18px 65px 18px;padding:22px 26px 20px;box-shadow:0 10px 0 var(--console-shadow)}
-.handheld-rim{display:flex;justify-content:space-between;gap:16px;color:var(--text-muted);padding:0 4px 16px;font-size:10px}
+.handheld-rim{display:flex;justify-content:space-between;gap:16px;white-space:nowrap;color:var(--text);padding:0 4px 16px;font-size:12px}
 .handheld-rim i{display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:9px}
 .lcd-screen{background:var(--screen);color:var(--screen-ink);border:10px solid #30372d;border-radius:8px 8px 28px 8px;padding:20px clamp(20px,3.5vw,55px) 16px;box-shadow:inset 0 3px 0 #26321e33;position:relative;overflow:hidden}
-.lcd-status,.lcd-bottom{display:flex;justify-content:space-between;border-bottom:1px solid #28382244;padding-bottom:12px;font-size:10px;color:var(--screen-muted)}
-.lcd-bottom{border-top:1px solid #28382244;border-bottom:0;padding:12px 0 0}
-.lcd-content{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;min-height:430px;padding:28px 0}
+.lcd-status{display:flex;justify-content:space-between;border-bottom:1px solid #28382244;padding-bottom:12px;font-size:12px;color:var(--screen-muted)}
+.lcd-content{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"copy art" "featured featured";align-items:center;gap:24px 40px;padding:24px 0 6px}
+.lcd-copy{grid-area:copy}.lcd-art{grid-area:art}
+.lcd-featured{grid-area:featured;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--screen-ink)}
+.lcd-featured a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:2px 12px;padding:12px 16px;color:var(--screen-ink);text-decoration:none}
+.lcd-featured a+a{border-left:2px solid var(--screen-ink)}
+.lcd-featured strong{font-family:var(--font-mono);font-size:16px;font-weight:500;letter-spacing:-.02em}
+.lcd-featured span{grid-column:1;font-size:14px;line-height:1.4;color:var(--screen-muted)}
+.lcd-featured b{grid-column:2;grid-row:1/3;font-weight:500}
+.lcd-featured a:hover,.lcd-featured a:focus-visible{background:var(--screen-ink);color:var(--screen)}
+.lcd-featured a:hover span,.lcd-featured a:focus-visible span{color:var(--screen)}
 .lcd-copy .console-label{font-size:12px;margin-bottom:12px}
-.lcd-copy h1{font-family:var(--font-mono);font-size:clamp(42px,5.7vw,82px);font-weight:500;letter-spacing:-.09em;line-height:1.02;margin:0 0 20px}
+.lcd-copy h1{font-family:var(--font-mono);font-size:clamp(42px,5.2vw,76px);font-weight:500;letter-spacing:-.07em;line-height:1;margin:0 0 18px}
 .pixel-cursor{font-size:.65em}
 .lcd-role{font-family:var(--font-mono);font-size:clamp(14px,1.6vw,19px);line-height:1.45;font-weight:500;margin-bottom:14px}
-.lcd-intro{font-size:15px;line-height:1.6;max-width:35ch;color:var(--screen-muted)}
+.lcd-intro{font-size:16px;line-height:1.55;max-width:40ch;color:var(--screen-muted)}
 .start-button{background:var(--screen-ink);color:var(--screen);padding:12px 18px;margin-top:22px;border:2px solid var(--screen-ink);box-shadow:3px 3px 0 #28382255;letter-spacing:.04em}
 .start-button:hover{background:transparent;color:var(--screen-ink)}
 .lcd-art{min-width:0}
@@ -468,9 +478,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .console-controls{display:flex;align-items:center;gap:35px;padding:25px 3px 8px}
 .d-pad{font-family:monospace;font-size:65px;line-height:1;color:var(--text-strong);text-shadow:0 3px var(--console-shadow)}
 .channel-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
-.channel-buttons button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--shell-edge);padding:13px 12px;border-radius:4px;background:var(--bg-raised);box-shadow:0 3px 0 var(--console-shadow);font-size:11px}
+.channel-buttons button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--shell-edge);padding:13px 12px;border-radius:4px;background:var(--bg-raised);box-shadow:0 3px 0 var(--console-shadow);font-size:12px}
 .channel-buttons button:hover{border-color:var(--accent);transform:translateY(-2px)}
-.channel-buttons span{color:var(--text-muted);font-size:9px}.channel-buttons b{margin-left:auto;color:var(--accent)}
+.channel-buttons span{color:var(--text-muted);font-size:12px}.channel-buttons b{margin-left:auto;color:var(--accent)}
 .speaker{font-family:monospace;font-size:25px;letter-spacing:4px;color:var(--shell-edge);transform:rotate(-12deg)}
 .console-backdrop{position:fixed;inset:0;z-index:0;background:var(--bg);pointer-events:none}
 .library-count{border:1px solid var(--border-strong);padding:9px 15px;white-space:nowrap;color:var(--accent)}
@@ -478,44 +488,33 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .library-toolbar>div{display:flex;gap:8px}.library-toolbar button{border:1px solid var(--border-strong);height:44px;width:48px;font-size:20px;background:var(--bg-raised)}
 .library-toolbar button:disabled{opacity:.3;cursor:default}
 .cartridge-rail{display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-inset);padding:4px 4px 24px;position:relative;align-items:stretch}
-.cartridge{flex:0 0 min(76%,640px);border:1px solid var(--border-strong);border-top:5px solid var(--accent);border-radius:7px 7px 24px 7px;background:var(--bg-raised);scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--bg-inset)}
-.cartridge-heading{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;color:var(--text-muted);font-size:10px;border-bottom:1px solid var(--border)}
+.cartridge{position:relative;flex:0 0 min(76%,640px);border:1px solid var(--border-strong);border-top:5px solid var(--accent);border-radius:7px 7px 24px 7px;background:var(--bg-raised);scroll-snap-align:start;overflow:hidden;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--bg-inset)}
+.cartridge-heading{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;color:var(--text-muted);font-size:12px;border-bottom:1px solid var(--border)}
 .cartridge-media{position:relative;overflow:hidden;aspect-ratio:2.2;background:var(--bg-inset);border-bottom:1px solid var(--border)}
 .cartridge-media>img{width:100%;height:100%;object-fit:cover;object-position:top;transform:translateX(var(--card-px,0px)) scale(1.05);transition:transform .15s linear}
 .media-index{position:absolute;right:16px;bottom:12px;font-family:var(--font-mono);font-size:40px;font-weight:500;color:var(--screen);background:var(--screen-ink);padding:0 8px;line-height:1.2}
 .cartridge-copy{padding:25px 28px 28px;flex:1;display:flex;flex-direction:column;align-items:start}
-.cartridge-copy .console-label{font-size:9px;color:var(--accent)}
+.cartridge-copy .console-label{font-size:12px;color:var(--accent)}
 .cartridge-copy h2{width:100%;display:flex;justify-content:space-between;font-size:clamp(30px,4vw,48px);letter-spacing:-.05em;line-height:1.3;margin:8px 0 12px;font-weight:500}
 .cartridge-copy h2 span{font-size:25px;color:var(--accent)}
 .cartridge-copy p{color:var(--text-muted);font-size:15px;line-height:1.65;max-width:60ch;margin-bottom:24px}
-.console-button{border:1px solid var(--border-strong);background:var(--bg-inset);padding:12px 18px;color:var(--text-strong);font-size:11px;min-height:44px;text-align:left}
+.console-button{border:1px solid var(--border-strong);background:var(--bg-inset);padding:12px 18px;color:var(--text-strong);font-size:12px;min-height:44px;text-align:left}
 .console-button:hover{border-color:var(--accent);background:var(--accent-wash)}
-.cartridge-copy .console-button{margin-top:auto}
-.media-placeholder{height:100%;display:grid;place-content:center;text-align:center;color:var(--accent);gap:13px;background:var(--bg-inset)}
-.media-placeholder .ascii-scene{transform:translateX(calc(var(--card-px,0px) * 2));transition:transform .15s linear;opacity:.65;font-size:8px}
-.media-placeholder>span{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;position:relative}
-.media-placeholder small{font-size:10px;color:var(--text-muted)}
-.library-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;color:var(--text-muted);font-size:9px}
+.cartridge-copy .console-button{margin-top:auto;display:inline-flex;align-items:center;text-decoration:none}
+.cartridge-copy .console-button::after{content:"";position:absolute;inset:0}
+.cartridge:hover .console-button{border-color:var(--accent);background:var(--accent-wash)}
+.library-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;color:var(--text-muted);font-size:12px}
 .library-dots{display:flex;gap:2px}.library-dots button{height:30px;width:26px;display:grid;place-content:center}.library-dots button::after{content:'';width:7px;height:7px;background:var(--border-strong)}.library-dots button[aria-current]::after{background:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--accent)}
-.next-cartridge{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;margin-top:28px;padding:18px 20px;border:1px dashed var(--border-strong);background:var(--bg-inset)}
-.next-cartridge .console-label{color:var(--accent)}
-.next-cartridge p{margin:0;font-size:15px;line-height:1.5;color:var(--text-muted);max-width:72ch}
-.next-cartridge strong{color:var(--text-strong);font-weight:600}
-@media(max-width:700px){.next-cartridge{grid-template-columns:1fr;justify-items:start}}
-.photo-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:32px 0}
-.photo-slot{aspect-ratio:1.4;border:1px dashed var(--border-strong);background:var(--bg-inset);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;gap:10px}
-.photo-slot span{font-family:var(--font-mono);font-size:30px;color:var(--accent)}.photo-slot p{font-size:13px;color:var(--text-muted)}
-.rs-case-body:focus{outline:none}
 @media(max-width:900px){.console-controls{gap:16px}.speaker{display:none}.channel-buttons{grid-template-columns:repeat(2,1fr)}.lcd-art .ascii-scene{font-size:6.5px}.rs-nav-inner>button span:last-child{display:none}}
-@media(max-width:600px){.console-home{padding-top:78px}.console-topline{font-size:9px}.console-topline>span:last-child{display:none}.handheld{padding:13px 12px 18px;border-radius:12px 12px 38px 12px}.handheld-rim{font-size:8px;padding-bottom:10px}.lcd-screen{border-width:6px;padding:14px 18px}.lcd-content{grid-template-columns:1fr;gap:15px;min-height:0;padding:23px 0}.lcd-copy h1{font-size:48px}.lcd-intro{font-size:14px}.lcd-art .ascii-scene{font-size:5.6px}.lcd-art>span{display:none}.lcd-status,.lcd-bottom{font-size:8px}.lcd-bottom>span:last-child{display:none}.lcd-art{padding:10px 0}.console-controls{gap:15px;padding-top:18px}.d-pad{font-size:45px}.channel-buttons button{font-size:9px;padding:10px 8px;gap:7px}.console-home-foot{font-size:8px}.cartridge{flex-basis:92%}.cartridge-copy{padding:20px}.cartridge-media{aspect-ratio:1.4}.cartridge-heading{font-size:8px;padding:10px 14px}.media-placeholder .ascii-scene{font-size:5px}.library-bottom>span:first-child{font-size:8px;max-width:14ch}.library-bottom>span:last-child{display:none}.library-heading .console-label{font-size:9px}.library-count{font-size:10px;padding:7px}.library-toolbar p{font-size:13px}.photo-slots{grid-template-columns:1fr}.rs-nav-links{gap:12px!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.lcd-art,.media-placeholder .ascii-scene,.cartridge-media>img{transform:none!important}}
+@media(max-width:600px){.console-home{padding-top:78px}.console-topline{font-size:12px}.console-topline>span:last-child{display:none}.handheld{padding:13px 12px 18px;border-radius:12px 12px 38px 12px}.handheld-rim{letter-spacing:.02em;padding-bottom:10px}.console-home .handheld-rim>span:last-child{display:none}.lcd-screen{border-width:6px;padding:14px 18px}.lcd-content{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "featured" "art";gap:22px;padding:20px 0 4px}.lcd-featured{grid-template-columns:1fr}.lcd-featured a+a{border-left:0;border-top:2px solid var(--screen-ink)}.lcd-copy h1{font-size:48px}.lcd-intro{font-size:16px}.lcd-art .ascii-scene{font-size:5.6px}.lcd-art>span{display:none}.lcd-status{font-size:12px}.lcd-art{padding:10px 0}.console-controls{gap:15px;padding-top:18px}.d-pad{font-size:45px}.channel-buttons button{font-size:12px;padding:10px 8px;gap:7px}.console-home-foot{font-size:12px}.cartridge{flex-basis:92%}.cartridge-copy{padding:20px}.cartridge-media{aspect-ratio:1.4}.cartridge-heading{font-size:12px;padding:10px 14px}.library-bottom>span:first-child{font-size:12px;max-width:14ch}.library-bottom>span:last-child{display:none}.library-heading .console-label{font-size:12px}.library-count{font-size:12px;padding:7px}.library-toolbar p{font-size:13px}.rs-nav-links{gap:12px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.lcd-art,.cartridge-media>img{transform:none!important}}
 @media print{.console-backdrop,.library-toolbar,.library-bottom{display:none}.cartridge-rail{display:block;overflow:visible}.cartridge{break-inside:avoid;margin-bottom:20px}}
 /* Trailing space lets the last cartridge reach the same snap position. */
 .cartridge-rail::after{content:'';flex:0 0 max(0px,calc(100% - min(76%,640px) - 24px))}
 @media(max-width:600px){.cartridge-rail::after{flex-basis:calc(8% - 24px)}}
 
 /* ---- Theme toggle ---- */
-.theme-toggle{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-strong);background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:4px;padding:.42rem .75rem;box-shadow:0 3px 0 var(--console-shadow);flex-shrink:0;cursor:pointer}
+.theme-toggle{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-strong);background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:4px;padding:.42rem .75rem;box-shadow:0 3px 0 var(--console-shadow);flex-shrink:0;cursor:pointer}
 .theme-toggle:hover{border-color:var(--accent)}
 .theme-toggle-icon{color:var(--accent);font-size:13px;line-height:1}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -523,7 +522,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 /* ---- Rally: the home console game ---- */
 .rally,.rally[tabindex]:focus-visible{outline:none}
 .rally{position:relative;font-family:var(--font-mono);color:var(--screen-ink)}
-.rally-hud,.rally-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-muted)}
+.rally-hud,.rally-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--screen-muted)}
 .rally-hud{padding:0 2px 8px}
 .rally-hud b{font-size:15px;font-weight:500;color:var(--screen-ink);letter-spacing:.06em}
 .rally-screen{position:relative;border:2px solid var(--screen-ink);background:var(--screen);box-shadow:3px 3px 0 #28382233}
@@ -533,35 +532,35 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .rally-cover,.rally-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px}
 .rally-cover{background:var(--screen)}
 .rally-cover .ascii-scene{font-size:clamp(5px,.6vw,9px);color:var(--screen-ink)}
-.rally-cover span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--screen-muted)}
+.rally-cover span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--screen-muted)}
 .rally-overlay-demo{justify-content:flex-end;padding-bottom:8%;pointer-events:none}
 .rally-overlay-demo .rally-btn{pointer-events:auto}
 .rally-end{background:var(--screen);background:color-mix(in srgb,var(--screen) 90%,transparent)}
-.rally-end p{margin:0;text-transform:uppercase;letter-spacing:.1em}
+.rally-end p{margin:0;text-transform:uppercase;letter-spacing:.06em}
 .rally-end .rally-title{font-size:clamp(20px,2.4vw,30px);font-weight:500;letter-spacing:.04em}
 .rally-score{font-size:13px;color:var(--screen-muted)}
-.rally-end .rally-continue{font-size:11px;margin-top:4px}
+.rally-end .rally-continue{font-size:12px;margin-top:4px}
 .rally-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.rally-btn{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--screen-ink);color:var(--screen);border:2px solid var(--screen-ink);padding:8px 14px;min-height:38px;box-shadow:3px 3px 0 #28382255;cursor:pointer}
+.rally-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--screen-ink);color:var(--screen);border:2px solid var(--screen-ink);padding:8px 14px;min-height:38px;box-shadow:3px 3px 0 #28382255;cursor:pointer}
 .rally-btn:hover,.rally-btn:focus-visible{background:var(--screen);color:var(--screen-ink)}
 .rally-btn-ghost{background:transparent;color:var(--screen-ink);box-shadow:none}
 .rally-blink{animation:rallyBlink 1.2s steps(1,end) infinite}
 .rally-btn.rally-blink:hover,.rally-btn.rally-blink:focus-visible{animation:none}
 @keyframes rallyBlink{50%{opacity:.45}}
-.rally-hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-muted);pointer-events:none}
+.rally-hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--screen-muted);pointer-events:none}
 .rally-caption{padding:9px 2px 0}
-.rally-link{white-space:nowrap;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-ink);border-bottom:1px solid currentColor;padding:2px 0;cursor:pointer}
+.rally-link{white-space:nowrap;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--screen-ink);border-bottom:1px solid currentColor;padding:2px 0;cursor:pointer}
 .rally-link:hover{border-bottom-width:2px}
 
 /* ---- Shared section frame: shell + LCD banner ---- */
 .section-view{position:relative;min-height:100vh;width:100%;max-width:var(--page-max);margin:0 auto;padding:calc(var(--topbar-h) + clamp(1rem,3vh,2rem)) var(--gutter) clamp(3rem,7vh,6rem)}
 .section-topbar{margin-bottom:18px}
-.rs-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border-strong);border-radius:4px;padding:.55rem 1rem;background:var(--bg-raised);box-shadow:0 3px 0 var(--console-shadow);transition:color .2s,border-color .2s,transform .2s}
+.rs-back{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--border-strong);border-radius:4px;padding:.55rem 1rem;background:var(--bg-raised);box-shadow:0 3px 0 var(--console-shadow);transition:color .2s,border-color .2s,transform .2s}
 .rs-back span{color:var(--accent)}
 .rs-back:hover{color:var(--text-strong);border-color:var(--accent);transform:translateY(-1px)}
 .screen-shell{background:var(--shell);border:2px solid var(--shell-edge);border-radius:16px 16px 44px 16px;padding:16px 20px 22px;box-shadow:0 8px 0 var(--console-shadow);margin-bottom:clamp(32px,5vw,56px)}
 .screen-banner{padding:18px clamp(18px,3.5vw,48px) 28px;border-width:8px}
-.screen-banner h1{font-family:var(--font-mono);font-size:clamp(32px,4.8vw,64px);font-weight:500;letter-spacing:-.07em;line-height:1.05;margin:26px 0 0;max-width:22ch;color:var(--screen-ink)}
+.screen-banner h1{font-family:var(--font-mono);font-size:clamp(32px,4.2vw,56px);font-weight:500;letter-spacing:-.06em;line-height:1.05;margin:20px 0 0;max-width:22ch;color:var(--screen-ink)}
 .screen-banner p{margin:16px 0 0;max-width:62ch;font-size:16px;line-height:1.6;color:var(--screen-muted)}
 .start-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
 .start-button.ghost{background:transparent;color:var(--screen-ink);box-shadow:none}
@@ -576,7 +575,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .signoff-body p{margin:0;max-width:52ch;color:var(--screen-muted);font-size:15px;line-height:1.6}
 .signoff-actions,.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
 .signoff-actions .start-button,.contact-actions .start-button{margin-top:0}
-.signoff-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.signoff-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
 .signoff-foot.standalone{margin-top:clamp(48px,7vw,80px);padding-top:18px;border-top:1px solid var(--border)}
 
 /* ---- Currently playing ---- */
@@ -585,11 +584,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .np-screen:hover{transform:translateY(-2px)}
 .np-art{flex:1;display:grid;place-content:center;font-size:clamp(10px,1.15vw,15px);line-height:1.25;padding:26px 0 18px;color:var(--screen-ink)}
 .np-title{font-family:var(--font-mono);font-size:clamp(22px,2.6vw,32px);font-weight:500;letter-spacing:-.04em;line-height:1.15;color:var(--screen-ink)}
-.np-by{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-muted);margin:6px 0 18px}
+.np-by{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--screen-muted);margin:6px 0 18px}
 .np-note .console-label{color:var(--accent)}
 .np-note h2{font-size:clamp(30px,3.6vw,46px);font-weight:500;letter-spacing:-.05em;line-height:1.1;margin:10px 0 8px;color:var(--text-strong)}
-.np-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin:0 0 20px}
-.np-quote{font-size:18px;line-height:1.65;color:var(--text);max-width:48ch;margin:0 0 26px;border-left:3px solid var(--accent);padding-left:18px}
+.np-meta{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0 0 20px}
+.np-quote{font-size:18px;line-height:1.65;color:var(--text);max-width:48ch;margin:0 0 26px}
 .np-actions{display:flex;flex-wrap:wrap;gap:10px}
 .np-actions .console-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .np-shelf{margin-top:clamp(48px,7vw,80px)}
@@ -600,7 +599,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .np-shelf a:hover{background:var(--accent-wash)}
 .np-idx{font-family:var(--font-mono);font-size:12px;color:var(--screen);background:var(--screen-ink);padding:1px 6px}
 .np-name{font-size:clamp(17px,1.8vw,21px);font-weight:500;letter-spacing:-.02em}
-.np-medium,.np-src{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.np-medium,.np-src{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
 .np-shelf a:hover .np-src{color:var(--accent)}
 
 /* ---- About ---- */
@@ -609,29 +608,29 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .spec-sheet{border:1px solid var(--border-strong);border-radius:7px 7px 22px 7px;background:var(--bg-raised);box-shadow:4px 4px 0 var(--bg-inset)}
 .spec{padding:16px 20px;font-size:14px;line-height:1.6;color:var(--text)}
 .spec+.spec{border-top:1px solid var(--border)}
-.spec .console-label{color:var(--accent);font-size:10px;margin-bottom:4px}
+.spec .console-label{color:var(--accent);font-size:12px;margin-bottom:4px}
 .experience-list{margin-top:clamp(56px,8vw,90px)}
 .experience-list>.console-label{color:var(--accent)}
 .experience-list>h2{font-size:36px;font-weight:500;letter-spacing:-.04em;margin:12px 0 25px}
 .experience-list article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2.5vw,28px);border-top:1px solid var(--border);padding:25px 0}
 .experience-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .experience-list h3{font-size:22px;font-weight:500}
-.experience-head span{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);white-space:nowrap}
+.experience-head span{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);white-space:nowrap}
 .experience-list .experience-index{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--screen);background:var(--screen-ink);padding:1px 6px;align-self:start;margin-top:5px}
 .experience-list p{font-size:15px;line-height:1.7;color:var(--text-muted);max-width:72ch}
-.experience-list .experience-role{color:var(--accent);font-family:var(--font-mono);font-size:11px;margin:8px 0 12px}
+.experience-list .experience-role{color:var(--accent);font-family:var(--font-mono);font-size:12px;margin:8px 0 12px}
 
 /* ---- Contact ---- */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
 .contact-card{border-width:8px;box-shadow:0 8px 0 var(--console-shadow)}
 .contact-card-body{padding:24px 0 10px}
-.contact-card .console-label{color:var(--screen-muted);font-size:10px}
+.contact-card .console-label{color:var(--screen-muted);font-size:12px}
 .role-list{list-style:none;margin:10px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .role-list li{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;border:1.5px solid var(--screen-ink);padding:6px 10px;color:var(--screen-ink)}
 .contact-email{font-family:var(--font-mono);font-size:clamp(17px,2.2vw,26px);font-weight:500;letter-spacing:-.03em;color:var(--screen-ink);margin:8px 0 18px;overflow-wrap:anywhere}
 .contact-side{display:grid;gap:14px}
 .contact-tile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;text-align:left;text-decoration:none;padding:20px 22px;border:1px solid var(--border-strong);border-radius:7px 7px 20px 7px;background:var(--bg-raised);box-shadow:4px 4px 0 var(--bg-inset);color:var(--text-strong);cursor:pointer;transition:border-color .2s,transform .2s}
-.contact-tile .console-label{grid-column:1;color:var(--accent);font-size:10px}
+.contact-tile .console-label{grid-column:1;color:var(--accent);font-size:12px}
 .contact-tile strong{grid-column:1;font-size:19px;font-weight:500;letter-spacing:-.02em}
 .contact-tile b{grid-column:2;grid-row:1/3;color:var(--accent);font-size:20px}
 .contact-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -642,7 +641,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .screen-shell{padding:10px 10px 16px;border-radius:12px 12px 32px 12px}.screen-shell .handheld-rim{padding-bottom:10px}
   .screen-banner{border-width:6px;padding:14px 16px 22px}.screen-banner h1{font-size:30px;margin-top:20px}.screen-banner p{font-size:14px}
   .signoff-panel,.contact-card,.np-screen{border-width:6px}
-  .rally-hud b{font-size:13px}.rally-caption{font-size:9px;justify-content:flex-end}.rally-caption>span{display:none}
+  .rally-hud b{font-size:13px}.rally-caption{font-size:12px;justify-content:flex-end}.rally-caption>span{display:none}
   .np-shelf a{grid-template-columns:auto minmax(0,1fr) auto}.np-src{display:none}.np-quote{font-size:16px}
   .experience-head{flex-direction:column;gap:6px}
 }
@@ -678,7 +677,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .cartridge.is-active .media-index{animation:flick .45s steps(1,end)}
 .flick{display:inline-block;animation:flick .4s steps(1,end)}
 .library-dots button[aria-current]::after{animation:ledBlink 1.8s steps(1,end) infinite}
-.inline-loop{display:inline;font-size:inherit;line-height:inherit;margin-left:.7em;color:inherit}
 .np-swap{animation:rowIn .45s cubic-bezier(.2,.8,.2,1) backwards}
 .pop-in{animation:popIn .3s steps(3,end) backwards;animation-delay:calc(var(--i,0) * 80ms + 450ms)}
 @media(max-width:760px){.banner-body{grid-template-columns:1fr}.banner-art{display:none}}
@@ -689,107 +687,11 @@ html, body { background: var(--bg); }
 </head>
 <body>
 <div id="root"></div>
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
-<script type="text/babel">
-/* ============================================================
-   Portfolio — shared helpers.
-   Scroll reveals, the atmospheric aurora backdrop, the glass
-   sphere primitive, theme toggle, and the intro curtain.
-   ============================================================ */
-const { useState, useEffect, useRef } = React;
-
-function useReveal() {
-  const ref = useRef(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) { setShown(true); return; }
-    // If already in (or above) the viewport at mount, reveal on next frame.
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.92) {
-      const id = requestAnimationFrame(() => setShown(true));
-      return () => cancelAnimationFrame(id);
-    }
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } });
-    }, { threshold: 0.16 });
-    io.observe(el);
-    // Safety fallback: never leave content invisible.
-    const t = setTimeout(() => setShown(true), 1200);
-    return () => { io.disconnect(); clearTimeout(t); };
-  }, []);
-  return [ref, shown];
-}
-
-function Reveal({ children, delay = 0, y = '18px', as = 'div', style = {}, ...rest }) {
-  const [ref, shown] = useReveal();
-  const Tag = as;
-  return (
-    <Tag ref={ref} style={{
-      opacity: shown ? 1 : 0,
-      transform: shown ? 'none' : `translateY(${y})`,
-      transition: `opacity 0.7s var(--ease-out) ${delay}ms, transform 0.7s var(--ease-out) ${delay}ms`,
-      ...style,
-    }} {...rest}>{children}</Tag>
-  );
-}
-
-/* ---- Blueprint backdrop: slow clay/pine aurora + cursor spotlight ---- */
-function BlueprintBg() {
-  return <div aria-hidden="true" className="console-backdrop" />;
-}
-
-function ScrollProgress() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const onScroll = () => {
-      const h = document.documentElement;
-      const p = h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1);
-      if (ref.current) ref.current.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
-    };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    return () => removeEventListener('scroll', onScroll);
-  }, []);
-  return <div ref={ref} aria-hidden="true" style={{ position:'fixed', top:0, left:0, right:0, height:2, zIndex:900,
-    transformOrigin:'0 50%', transform:'scaleX(0)', background:'var(--accent)',
-    transition:'transform 0.1s linear' }} />;
-}
-
-/* ---- Magnetic hover (fine pointers only) ---- */
-function useMagnetic(strength = 0.28) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current; if (!el) return;
-    if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const move = (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * strength;
-      const y = (e.clientY - r.top - r.height / 2) * strength;
-      el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
-    };
-    const leave = () => { el.style.transform = 'translate(0,0)'; };
-    el.addEventListener('mousemove', move);
-    el.addEventListener('mouseleave', leave);
-    return () => { el.removeEventListener('mousemove', move); el.removeEventListener('mouseleave', leave); };
-  }, [strength]);
-  return ref;
-}
-
-/* ---- Channel sphere: dense volumetric glass. Same optical language as
-   the kiosk orbs — rim light from behind-right, whisper specular, fine
-   grain to kill the CGI plastic sheen, optional instrument ring. ---- */
-function Sphere({ size = 160, ring = false, style = {} }) {
-  return (
-    <div className="rs-sphere-wrap" style={{ width:size, height:size, ...style }}>
-      <div className="rs-sphere">
-        <div className="rs-sphere-grad" />
-        <div className="rs-sphere-shade" />
-        <div className="rs-sphere-spec" />
-        <div className="rs-sphere-grain" />
-      </div>
-      {ring && <div className="rs-sphere-ring" />}
-      <style>{`
+<noscript><main style="max-width:60ch;margin:60px auto;padding:0 24px"><h1>Rapheal Suber</h1><p>UX engineer and product designer.</p><ul><li><a href="birk.html">Birk Metrics</a>: Audit prep for an aerospace team</li><li><a href="prox.html">Prox</a>: Onboarding around a five minute wait</li><li><a href="runa.html">Runa</a>: My iPhone app, now in TestFlight</li><li><a href="reach.html">Reach</a>: Stroke recovery, shaped by three therapists</li><li><a href="north-star.html">North Star</a>: What happens when the AI is confidently wrong</li><li><a href="celio.html">Celio</a>: The app I decided not to release</li></ul></main></noscript>
+<script src="js/vendor/react.production.min.js"></script>
+<script src="js/vendor/react-dom.production.min.js"></script>
+<script>
+function _extends(){return _extends=Object.assign?Object.assign.bind():function(n){for(var e=1;e<arguments.length;e++){var t=arguments[e];for(var r in t)({}).hasOwnProperty.call(t,r)&&(n[r]=t[r]);}return n;},_extends.apply(null,arguments);}(()=>{const WORK=[{"id":"birk","code":"CS-01","title":"Birk Metrics","status":"Internal tool","disciplines":["UX Engineering","Human Factors","Internal Tools"],"short":"Audit prep for an aerospace team","blurb":"An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.","thumb":"assets/work/cards/birk.webp","caseStudyUrl":"birk.html"},{"id":"prox","code":"CS-02","title":"Prox","status":"Contract / Shipped","disciplines":["UX Engineering","Product Design","Onboarding"],"short":"Onboarding around a five minute wait","blurb":"I redesigned sign up for an iPhone grocery savings app that needs three to five minutes to gather local prices before it can show you anything.","thumb":"assets/work/cards/prox.webp","caseStudyUrl":"prox.html"},{"id":"runa","code":"CS-03","title":"Runa","status":"In TestFlight","disciplines":["Product Design","Human Factors","SwiftUI"],"short":"My iPhone app, now in TestFlight","blurb":"An iPhone app that helps you remember what you’d forget, and finds time to do it. I lead the idea, the research, and the design, and I build it with Claude.","thumb":"assets/work/cards/runa.webp","caseStudyUrl":"runa.html"},{"id":"reach","code":"CS-04","title":"Reach","status":"Research prototype","disciplines":["Human Factors","Healthcare","Product Design"],"short":"Stroke recovery, shaped by three therapists","blurb":"A prototype that helps occupational therapists see which stroke patients need attention first. Feedback from three therapists changed how I approached it.","thumb":"assets/work/cards/reach.webp","caseStudyUrl":"reach.html"},{"id":"north-star","code":"CS-05","title":"North Star","status":"Proof of concept","disciplines":["Human-AI Interaction","Research Methods"],"short":"What happens when the AI is confidently wrong","blurb":"What do you do when an AI confidently gives you the wrong answer? North Star is a proof of concept for measuring when people change a right answer because of it.","thumb":"assets/work/cards/north-star.webp","caseStudyUrl":"north-star.html"},{"id":"celio","code":"CS-06","title":"Celio","status":"Testing ended","disciplines":["UX Research","Product Design","Accessibility"],"short":"The app I decided not to release","blurb":"An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it, and decided not to release it.","thumb":"assets/work/cards/celio.webp","caseStudyUrl":"celio.html"}];window.WORK=WORK;const{useState,useEffect,useRef}=React;function useReveal(){const ref=useRef(null);const[shown,setShown]=useState(false);useEffect(()=>{const el=ref.current;if(!el){setShown(true);return;}const r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.92){const id=requestAnimationFrame(()=>setShown(true));return()=>cancelAnimationFrame(id);}const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){setShown(true);io.disconnect();}});},{threshold:0.16});io.observe(el);const t=setTimeout(()=>setShown(true),1200);return()=>{io.disconnect();clearTimeout(t);};},[]);return[ref,shown];}function Reveal({children,delay=0,y='18px',as='div',style={},...rest}){const[ref,shown]=useReveal();const Tag=as;return React.createElement(Tag,_extends({ref:ref,style:{opacity:shown?1:0,transform:shown?'none':`translateY(${y})`,transition:`opacity 0.7s var(--ease-out) ${delay}ms, transform 0.7s var(--ease-out) ${delay}ms`,...style}},rest),children);}function BlueprintBg(){return React.createElement("div",{"aria-hidden":"true",className:"console-backdrop"});}function ScrollProgress(){const ref=useRef(null);useEffect(()=>{const onScroll=()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);if(ref.current)ref.current.style.transform=`scaleX(${Math.min(1,Math.max(0,p))})`;};addEventListener('scroll',onScroll,{passive:true});onScroll();return()=>removeEventListener('scroll',onScroll);},[]);return React.createElement("div",{ref:ref,"aria-hidden":"true",style:{position:'fixed',top:0,left:0,right:0,height:2,zIndex:900,transformOrigin:'0 50%',transform:'scaleX(0)',background:'var(--accent)',transition:'transform 0.1s linear'}});}function useMagnetic(strength=0.28){const ref=useRef(null);useEffect(()=>{const el=ref.current;if(!el)return;if(window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const move=e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*strength;const y=(e.clientY-r.top-r.height/2)*strength;el.style.transform=`translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;};const leave=()=>{el.style.transform='translate(0,0)';};el.addEventListener('mousemove',move);el.addEventListener('mouseleave',leave);return()=>{el.removeEventListener('mousemove',move);el.removeEventListener('mouseleave',leave);};},[strength]);return ref;}function Sphere({size=160,ring=false,style={}}){return React.createElement("div",{className:"rs-sphere-wrap",style:{width:size,height:size,...style}},React.createElement("div",{className:"rs-sphere"},React.createElement("div",{className:"rs-sphere-grad"}),React.createElement("div",{className:"rs-sphere-shade"}),React.createElement("div",{className:"rs-sphere-spec"}),React.createElement("div",{className:"rs-sphere-grain"})),ring&&React.createElement("div",{className:"rs-sphere-ring"}),React.createElement("style",null,`
         .rs-sphere-wrap{ position:relative; }
         .rs-sphere{ position:absolute; inset:0; border-radius:50%; overflow:hidden; isolation:isolate; }
         .rs-sphere::after{ content:''; position:absolute; inset:0; border-radius:50%; z-index:4;
@@ -813,218 +715,7 @@ function Sphere({ size = 160, ring = false, style = {} }) {
           animation:rsSpin 40s linear infinite; will-change:transform; }
         @keyframes rsSpin{ to{ transform:rotate(360deg); } }
         @media (prefers-reduced-motion: reduce){ .rs-sphere-grad, .rs-sphere-ring{ animation:none; } }
-      `}</style>
-    </div>
-  );
-}
-
-/* ---- Intro curtain: sphere assembles + a 00→100 counter, then wipes up ---- */
-function IntroCurtain() {
-  const [n, setN] = useState(0);
-  const [lifted, setLifted] = useState(false);
-  const [gone, setGone] = useState(false);
-  const [skip] = useState(() => {
-    try { if (sessionStorage.getItem('rs-intro')) return true; } catch (e) {}
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-  useEffect(() => {
-    try { sessionStorage.setItem('rs-intro', '1'); } catch (e) {}
-    if (skip) { setLifted(true); setGone(true); return; }
-    let v = 0;
-    const tick = setInterval(() => {
-      v = Math.min(100, v + Math.round(3 + Math.random() * 6));
-      setN(v);
-      if (v >= 100) {
-        clearInterval(tick);
-        setTimeout(() => setLifted(true), 320);
-        setTimeout(() => setGone(true), 320 + 1100);
-      }
-    }, 34);
-    return () => clearInterval(tick);
-  }, [skip]);
-  if (gone) return null;
-  return (
-    <div aria-hidden="true" style={{ position:'fixed', inset:0, zIndex:9500, background:'var(--bg)',
-      display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'2.2rem',
-      transform: lifted ? 'translateY(-100%)' : 'none',
-      transition:'transform 1.1s var(--ease-io)' }}>
-      <div style={{ opacity: lifted ? 0 : 1, transform: `scale(${lifted ? 0.9 : 1})`,
-        transition:'opacity 0.5s var(--ease-out), transform 0.9s var(--ease-out)' }}>
-        <Sphere size="clamp(120px, 22vw, 180px)" ring />
-      </div>
-      <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'0.9rem',
-        opacity: lifted ? 0 : 1, transition:'opacity 0.4s var(--ease-out)' }}>
-        <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)',
-          textTransform:'uppercase', color:'var(--text-muted)' }}>Rapheal Suber</div>
-        <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-h2)', fontWeight:'var(--fw-regular)',
-          color:'var(--text-strong)', fontVariantNumeric:'tabular-nums', letterSpacing:'var(--track-tight)' }}>
-          {String(n).padStart(3,'0')}
-        </div>
-        <div style={{ width:180, maxWidth:'40vw', height:1, background:'var(--border)', position:'relative', overflow:'hidden' }}>
-          <div style={{ position:'absolute', inset:0, transformOrigin:'0 50%', transform:`scaleX(${n/100})`,
-            background:'var(--clay-soft)', transition:'transform 0.1s linear' }} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ---- Theme toggle pill (Light / Dark mode) ---- */
-function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('rs-theme') || 'dark'; } catch (e) { return 'dark'; }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('rs-theme', theme); } catch (e) {}
-  }, [theme]);
-  const next = theme === 'dark' ? 'light' : 'dark';
-  return (
-    <button data-hot onClick={() => setTheme(next)} className="theme-toggle"
-      aria-label={`Switch to ${next} mode`}>
-      <span aria-hidden="true" className="theme-toggle-icon">◐</span>
-      <span className="theme-toggle-label">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
-    </button>
-  );
-}
-
-/* ---- Game motion: small ASCII loops and LCD text effects ----
-   Everything here holds still when the visitor prefers reduced
-   motion, and stops ticking while off screen or in a hidden tab. */
-const REDUCED_Q = '(prefers-reduced-motion: reduce)';
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED_Q).matches);
-  useEffect(() => {
-    const m = window.matchMedia(REDUCED_Q);
-    const fn = () => setReduced(m.matches);
-    m.addEventListener ? m.addEventListener('change', fn) : m.addListener(fn);
-    return () => { m.removeEventListener ? m.removeEventListener('change', fn) : m.removeListener(fn); };
-  }, []);
-  return reduced;
-}
-
-/* Counts frames at `fps` while the element in `ref` is on screen. */
-function useTicker(ref, fps) {
-  const reduced = useReducedMotion();
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    if (reduced) return;
-    let onScreen = true, id = 0;
-    const run = () => {
-      clearInterval(id);
-      if (onScreen && !document.hidden) id = setInterval(() => setTick((t) => t + 1), 1000 / fps);
-    };
-    const io = ref.current ? new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }) : null;
-    if (io) io.observe(ref.current);
-    document.addEventListener('visibilitychange', run);
-    run();
-    return () => { clearInterval(id); if (io) io.disconnect(); document.removeEventListener('visibilitychange', run); };
-  }, [reduced, fps]);
-  return [tick, reduced];
-}
-
-/* Plays a list of ASCII frames (or a frame function) on a loop. Frame 0 is the still. */
-function AsciiLoop({ frames, fps = 6, className = '', as: Tag = 'pre' }) {
-  const ref = useRef(null);
-  const [tick] = useTicker(ref, fps);
-  const text = typeof frames === 'function' ? frames(tick) : frames[tick % frames.length];
-  return <Tag ref={ref} aria-hidden="true" className={'ascii-scene ' + className}>{text}</Tag>;
-}
-
-/* Types a line out like an LCD, then leaves a blinking caret. The untyped
-   rest stays in the layout (invisible) so nothing shifts while it types. */
-function TypeOn({ text, speed = 55, delay = 180 }) {
-  const reduced = useReducedMotion();
-  const [n, setN] = useState(reduced ? text.length : 0);
-  useEffect(() => {
-    if (reduced) { setN(text.length); return; }
-    setN(0);
-    let i = 0, id = 0;
-    const t = setTimeout(() => {
-      id = setInterval(() => { i += 1; setN(i); if (i >= text.length) clearInterval(id); }, speed);
-    }, delay);
-    return () => { clearTimeout(t); clearInterval(id); };
-  }, [text, reduced]);
-  return (
-    <React.Fragment>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">{text.slice(0, n)}<span className="type-caret">_</span><span className="type-rest">{text.slice(n)}</span></span>
-    </React.Fragment>
-  );
-}
-
-/* Decodes text from random glyphs, left to right, whenever it changes. */
-const SCRAMBLE_GLYPHS = '#%&*+=-/<>?_';
-function Scramble({ text, duration = 650 }) {
-  const reduced = useReducedMotion();
-  const [out, setOut] = useState(text);
-  useEffect(() => {
-    if (reduced) { setOut(text); return; }
-    const start = performance.now();
-    let raf = 0, last = 0;
-    const step = (now) => {
-      const p = Math.min(1, (now - start) / duration);
-      if (now - last > 40 || p === 1) {
-        last = now;
-        const fixed = Math.floor(p * text.length);
-        let s = '';
-        for (let i = 0; i < text.length; i++) {
-          s += (i < fixed || text[i] === ' ') ? text[i] : SCRAMBLE_GLYPHS[(Math.random() * SCRAMBLE_GLYPHS.length) | 0];
-        }
-        setOut(s);
-      }
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [text, reduced]);
-  return <React.Fragment><span className="sr-only">{text}</span><span aria-hidden="true">{out}</span></React.Fragment>;
-}
-
-/* LCD static, sized to match a piece of ASCII art. */
-function asciiNoise(art) {
-  const rows = art.split('\n');
-  const w = Math.max(...rows.map((r) => r.length));
-  const chars = '   ..::-=+*#';
-  return rows.map(() => Array.from({ length: w }, () => chars[(Math.random() * chars.length) | 0]).join('')).join('\n');
-}
-
-/* A status light: the same dot as before, now blinking. */
-function Led() { return <span className="led" aria-hidden="true">●</span>; }
-
-Object.assign(window, { Reveal, useReveal, BlueprintBg, ScrollProgress, useMagnetic, Sphere, IntroCurtain, ThemeToggle,
-  useReducedMotion, useTicker, AsciiLoop, TypeOn, Scramble, asciiNoise, Led });
-
-</script>
-<script type="text/babel">
-/* ============================================================
-   Portfolio — Nav, console home (with the Rally game), Case
-   Studies, and the sign-off footer.
-   The home screen is a console: four channels, one per section.
-   ============================================================ */
-const { useState: useStateS, useEffect: useEffectS } = React;
-
-/* One channel order everywhere: home buttons, nav, and section headers. */
-const CHANNELS = [['work','01','Case Studies'],['about','02','About'],['currently','03','Currently'],['contact','04','Contact']];
-
-/* ---- Nav ---- */
-function Nav({ onOpen, onHome, view }) {
-  const [scrolled, setScrolled] = useStateS(false);
-  useEffectS(() => {
-    const fn = () => setScrolled(window.scrollY > 12);
-    fn();
-    window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
-  }, []);
-  const isHome = view === 'home';
-  return (
-    <header style={{ position:'fixed', top:0, left:0, right:0, height:'var(--topbar-h)', zIndex:20,
-      background: isHome ? 'transparent' : 'var(--bg)',
-      backdropFilter: 'none',
-      borderBottom: (!isHome && scrolled) ? 'var(--hair) solid var(--border)' : 'var(--hair) solid transparent',
-      transition:'background var(--dur-3) var(--ease-soft), border-color var(--dur-3) var(--ease-soft)',
-      pointerEvents: isHome ? 'none' : 'auto' }}>
-      <style>{`
+      `));}function IntroCurtain(){const[n,setN]=useState(0);const[lifted,setLifted]=useState(false);const[gone,setGone]=useState(false);const[skip]=useState(()=>{try{if(sessionStorage.getItem('rs-intro'))return true;}catch(e){}return window.matchMedia('(prefers-reduced-motion: reduce)').matches;});useEffect(()=>{try{sessionStorage.setItem('rs-intro','1');}catch(e){}if(skip){setLifted(true);setGone(true);return;}let v=0;const tick=setInterval(()=>{v=Math.min(100,v+Math.round(3+Math.random()*6));setN(v);if(v>=100){clearInterval(tick);setTimeout(()=>setLifted(true),320);setTimeout(()=>setGone(true),320+1100);}},34);return()=>clearInterval(tick);},[skip]);if(gone)return null;return React.createElement("div",{"aria-hidden":"true",style:{position:'fixed',inset:0,zIndex:9500,background:'var(--bg)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'2.2rem',transform:lifted?'translateY(-100%)':'none',transition:'transform 1.1s var(--ease-io)'}},React.createElement("div",{style:{opacity:lifted?0:1,transform:`scale(${lifted?0.9:1})`,transition:'opacity 0.5s var(--ease-out), transform 0.9s var(--ease-out)'}},React.createElement(Sphere,{size:"clamp(120px, 22vw, 180px)",ring:true})),React.createElement("div",{style:{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.9rem',opacity:lifted?0:1,transition:'opacity 0.4s var(--ease-out)'}},React.createElement("div",{style:{fontFamily:'var(--font-mono)',fontSize:'var(--text-micro)',letterSpacing:'var(--track-micro)',textTransform:'uppercase',color:'var(--text-muted)'}},"Rapheal Suber"),React.createElement("div",{style:{fontFamily:'var(--font-mono)',fontSize:'var(--text-h2)',fontWeight:'var(--fw-regular)',color:'var(--text-strong)',fontVariantNumeric:'tabular-nums',letterSpacing:'var(--track-tight)'}},String(n).padStart(3,'0')),React.createElement("div",{style:{width:180,maxWidth:'40vw',height:1,background:'var(--border)',position:'relative',overflow:'hidden'}},React.createElement("div",{style:{position:'absolute',inset:0,transformOrigin:'0 50%',transform:`scaleX(${n/100})`,background:'var(--clay-soft)',transition:'transform 0.1s linear'}}))));}function ThemeToggle(){const[theme,setTheme]=useState(()=>{try{return localStorage.getItem('rs-theme')||'dark';}catch(e){return'dark';}});useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('rs-theme',theme);}catch(e){}},[theme]);const next=theme==='dark'?'light':'dark';return React.createElement("button",{"data-hot":true,onClick:()=>setTheme(next),className:"theme-toggle","aria-label":`Switch to ${next} mode`},React.createElement("span",{"aria-hidden":"true",className:"theme-toggle-icon"},"\u25D0"),React.createElement("span",{className:"theme-toggle-label"},theme==='dark'?'Light mode':'Dark mode'));}const REDUCED_Q='(prefers-reduced-motion: reduce)';function useReducedMotion(){const[reduced,setReduced]=useState(()=>window.matchMedia(REDUCED_Q).matches);useEffect(()=>{const m=window.matchMedia(REDUCED_Q);const fn=()=>setReduced(m.matches);m.addEventListener?m.addEventListener('change',fn):m.addListener(fn);return()=>{m.removeEventListener?m.removeEventListener('change',fn):m.removeListener(fn);};},[]);return reduced;}function useTicker(ref,fps){const reduced=useReducedMotion();const[tick,setTick]=useState(0);useEffect(()=>{if(reduced)return;let onScreen=true,id=0;const run=()=>{clearInterval(id);if(onScreen&&!document.hidden)id=setInterval(()=>setTick(t=>t+1),1000/fps);};const io=ref.current?new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;run();}):null;if(io)io.observe(ref.current);document.addEventListener('visibilitychange',run);run();return()=>{clearInterval(id);if(io)io.disconnect();document.removeEventListener('visibilitychange',run);};},[reduced,fps]);return[tick,reduced];}function AsciiLoop({frames,fps=6,className='',as:Tag='pre'}){const ref=useRef(null);const[tick]=useTicker(ref,fps);const text=typeof frames==='function'?frames(tick):frames[tick%frames.length];return React.createElement(Tag,{ref:ref,"aria-hidden":"true",className:'ascii-scene '+className},text);}function TypeOn({text,speed=55,delay=180}){const reduced=useReducedMotion();const[n,setN]=useState(reduced?text.length:0);useEffect(()=>{if(reduced){setN(text.length);return;}setN(0);let i=0,id=0;const t=setTimeout(()=>{id=setInterval(()=>{i+=1;setN(i);if(i>=text.length)clearInterval(id);},speed);},delay);return()=>{clearTimeout(t);clearInterval(id);};},[text,reduced]);return React.createElement(React.Fragment,null,React.createElement("span",{className:"sr-only"},text),React.createElement("span",{"aria-hidden":"true"},text.slice(0,n),React.createElement("span",{className:"type-caret"},"_"),React.createElement("span",{className:"type-rest"},text.slice(n))));}const SCRAMBLE_GLYPHS='#%&*+=-/<>?_';function Scramble({text,duration=650}){const reduced=useReducedMotion();const[out,setOut]=useState(text);useEffect(()=>{if(reduced){setOut(text);return;}const start=performance.now();let raf=0,last=0;const step=now=>{const p=Math.min(1,(now-start)/duration);if(now-last>40||p===1){last=now;const fixed=Math.floor(p*text.length);let s='';for(let i=0;i<text.length;i++){s+=i<fixed||text[i]===' '?text[i]:SCRAMBLE_GLYPHS[Math.random()*SCRAMBLE_GLYPHS.length|0];}setOut(s);}if(p<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf);},[text,reduced]);return React.createElement(React.Fragment,null,React.createElement("span",{className:"sr-only"},text),React.createElement("span",{"aria-hidden":"true"},out));}function asciiNoise(art){const rows=art.split('\n');const w=Math.max(...rows.map(r=>r.length));const chars='   ..::-=+*#';return rows.map(()=>Array.from({length:w},()=>chars[Math.random()*chars.length|0]).join('')).join('\n');}function Led(){return React.createElement("span",{className:"led","aria-hidden":"true"},"\u25CF");}Object.assign(window,{Reveal,useReveal,BlueprintBg,ScrollProgress,useMagnetic,Sphere,IntroCurtain,ThemeToggle,useReducedMotion,useTicker,AsciiLoop,TypeOn,Scramble,asciiNoise,Led});const{useState:useStateS,useEffect:useEffectS}=React;const CHANNELS=[['work','01','Case Studies'],['about','02','About'],['currently','03','Currently'],['contact','04','Contact']];function Nav({onOpen,onHome,view}){const[scrolled,setScrolled]=useStateS(false);useEffectS(()=>{const fn=()=>setScrolled(window.scrollY>12);fn();window.addEventListener('scroll',fn,{passive:true});return()=>window.removeEventListener('scroll',fn);},[]);const isHome=view==='home';return React.createElement("header",{style:{position:'fixed',top:0,left:0,right:0,height:'var(--topbar-h)',zIndex:20,background:isHome?'transparent':'var(--bg)',backdropFilter:'none',borderBottom:!isHome&&scrolled?'var(--hair) solid var(--border)':'var(--hair) solid transparent',transition:'background var(--dur-3) var(--ease-soft), border-color var(--dur-3) var(--ease-soft)',pointerEvents:isHome?'none':'auto'}},React.createElement("style",null,`
         .rs-nav-inner { max-width:var(--page-max); margin:0 auto; height:100%; padding:0 var(--gutter); display:flex; align-items:center; justify-content:space-between; gap:1rem; }
         .rs-nav-links { display:flex; align-items:center; gap:clamp(1.2rem,2.4vw,2.2rem); }
         @media (max-width: 680px) {
@@ -1033,36 +724,7 @@ function Nav({ onOpen, onHome, view }) {
           .rs-nav-links::-webkit-scrollbar { display:none; }
           .rs-nav-links button, .rs-nav-links a { flex-shrink:0; font-size:0.78rem !important; }
         }
-      `}</style>
-      <div className="rs-nav-inner">
-        {!isHome ? (
-          <button data-hot onClick={onHome} aria-label="Back to the console" style={{ display:'inline-flex', alignItems:'center', gap:'0.65rem',
-            fontFamily:'var(--font-display)', fontSize:'0.95rem', fontWeight:'var(--fw-semibold)', letterSpacing:'-0.01em',
-            color:'var(--text-strong)', flexShrink:0 }}>
-            <span style={{ width:8, height:8, background:'var(--accent)' }} />
-            <span>Rapheal Suber</span>
-          </button>
-        ) : <span />}
-        <nav className="rs-nav-links" style={{ pointerEvents:'auto' }}>
-          {!isHome && CHANNELS.map(([id, , label]) => <NavLink key={id} label={label} active={view===id} onClick={() => onOpen(id)} />)}
-          <ThemeToggle />
-        </nav>
-      </div>
-    </header>
-  );
-}
-function NavLink({ label, active, onClick }) {
-  const [h, setH] = useStateS(false);
-  return (
-    <button data-hot onClick={onClick} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)} aria-current={active ? 'page' : undefined}
-      style={{ fontSize:'var(--text-sm)', color: (h || active) ? 'var(--text-strong)' : 'var(--text-muted)',
-        textDecoration: active ? 'underline' : 'none', textDecorationColor:'var(--accent)', textUnderlineOffset:'6px', textDecorationThickness:'2px',
-        transition:'color var(--dur-2) var(--ease-soft)' }}>{label}</button>
-  );
-}
-
-/* A quiet handheld console. */
-const ASCII_WORLD = `                 .           +                       .
+      `),React.createElement("div",{className:"rs-nav-inner"},!isHome?React.createElement("button",{"data-hot":true,onClick:onHome,"aria-label":"Back to the console",style:{display:'inline-flex',alignItems:'center',gap:'0.65rem',fontFamily:'var(--font-display)',fontSize:'0.95rem',fontWeight:'var(--fw-semibold)',letterSpacing:'-0.01em',color:'var(--text-strong)',flexShrink:0}},React.createElement("span",{style:{width:8,height:8,background:'var(--accent)'}}),React.createElement("span",null,"Rapheal Suber")):React.createElement("span",null),React.createElement("nav",{className:"rs-nav-links",style:{pointerEvents:'auto'}},!isHome&&CHANNELS.map(([id,,label])=>React.createElement(NavLink,{key:id,label:label,active:view===id,onClick:()=>onOpen(id)})),React.createElement(ThemeToggle,null))));}function NavLink({label,active,onClick}){const[h,setH]=useStateS(false);return React.createElement("button",{"data-hot":true,onClick:onClick,onMouseEnter:()=>setH(true),onMouseLeave:()=>setH(false),"aria-current":active?'page':undefined,style:{fontSize:'var(--text-sm)',color:h||active?'var(--text-strong)':'var(--text-muted)',textDecoration:active?'underline':'none',textDecorationColor:'var(--accent)',textUnderlineOffset:'6px',textDecorationThickness:'2px',transition:'color var(--dur-2) var(--ease-soft)'}},label);}const ASCII_WORLD=`                 .           +                       .
          +                 __________________
                           /_________________/|
        .                 |  .  .  .  .  .  | |
@@ -1074,1617 +736,7 @@ const ASCII_WORLD = `                 .           +                       .
   /___________/_______________________________/   /
   |           |                               |  /
   |___________|_______________________________|/
-             .                 +                    .`;
-
-function AsciiScene({ className = '' }) {
-  return <pre aria-hidden="true" className={'ascii-scene ' + className}>{ASCII_WORLD}</pre>;
-}
-
-/* ---- Rally: an original paddle game for the console screen ----
-   Attract mode: both paddles play themselves. START (button, tap, or
-   Enter) hands the left paddle to the visitor; first to five wins and
-   the end screen points to the case studies. Reduced motion gets a
-   still title card and only moves if the visitor chooses to play. */
-const RW = 160, RH = 100, PAD_H = 18, PAD_W = 3, BALL = 3, PAD_X = 6, WIN_AT = 5;
-const pad2 = n => String(n).padStart(2, '0');
-
-function RallyGame({ onOpen }) {
-  const reduced = React.useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
-  const idle = reduced ? 'still' : 'demo';
-  const [mode, setMode] = useStateS('boot');           // boot | demo | still | play | over
-  const [score, setScore] = useStateS([0, 0]);
-  const [hint, setHint] = useStateS(false);
-  const wrap = React.useRef(null), canvas = React.useRef(null);
-  const keys = React.useRef({ up:false, down:false }), pointer = React.useRef(null);
-
-  const start = () => { setMode('play'); wrap.current && wrap.current.focus({ preventScroll:true }); };
-
-  // Boot splash, then the demo.
-  useEffectS(() => {
-    if (mode !== 'boot') return;
-    const t = setTimeout(() => setMode(idle), 1500);
-    return () => clearTimeout(t);
-  }, [mode]);
-
-  // After a game ends, drift back to the demo if nobody acts.
-  useEffectS(() => {
-    if (mode !== 'over') return;
-    const t = setTimeout(() => setMode(idle), 15000);
-    return () => clearTimeout(t);
-  }, [mode]);
-
-  // Game loop: runs only while the demo or a game is on screen.
-  useEffectS(() => {
-    if (mode !== 'demo' && mode !== 'play') return;
-    const human = mode === 'play';
-    const cv = canvas.current, ctx = cv.getContext('2d');
-    const readColors = () => {
-      const cs = getComputedStyle(wrap.current);
-      const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
-      return { bg:v('--screen','#b6c58e'), ink:v('--screen-ink','#253421'), mid:v('--screen-muted','#4a5b3b') };
-    };
-    let col = readColors();
-    const themeWatch = new MutationObserver(() => { col = readColors(); });
-    themeWatch.observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold:0.05 });
-    io.observe(cv);
-
-    const rnd = (a, b) => a + Math.random() * (b - a);
-    const s = { ly:RH/2 - PAD_H/2, ry:RH/2 - PAD_H/2, bx:0, by:0, vx:0, vy:0, speed:0, wait:0, err:[0,0], score:[0,0] };
-    // Each paddle aims with a little error, so rallies end now and then.
-    const aim = p => { s.err[p] = rnd(-1, 1) * PAD_H * (human && p === 1 ? 0.6 : 0.68); };
-    const serve = dir => {
-      s.bx = RW/2 - BALL/2; s.by = rnd(RH*0.3, RH*0.7); s.speed = 72;
-      const a = rnd(-0.45, 0.45); s.vx = Math.cos(a) * s.speed * dir; s.vy = Math.sin(a) * s.speed;
-      s.wait = 0.8; aim(dir > 0 ? 1 : 0);
-    };
-    const track = (y, p, dt, maxV) => {
-      const coming = p === 0 ? s.vx < 0 : s.vx > 0;
-      const target = coming ? s.by + BALL/2 + s.err[p] - PAD_H/2 : RH/2 - PAD_H/2;
-      const step = maxV * dt;
-      return y + Math.max(-step, Math.min(step, target - y));
-    };
-    const clampY = y => Math.max(0, Math.min(RH - PAD_H, y));
-    const hit = (py, dirOut) => {
-      const rel = Math.max(-1, Math.min(1, ((s.by + BALL/2) - (py + PAD_H/2)) / (PAD_H/2)));
-      const a = rel * 0.95;
-      s.speed = Math.min(s.speed * 1.07, 175);
-      s.vx = Math.cos(a) * s.speed * dirOut; s.vy = Math.sin(a) * s.speed;
-      aim(dirOut > 0 ? 1 : 0);
-    };
-    serve(Math.random() < 0.5 ? -1 : 1);
-    setScore([0, 0]);
-
-    const step = dt => {
-      if (human) {
-        if (pointer.current != null) s.ly += (pointer.current - PAD_H/2 - s.ly) * Math.min(1, dt * 18);
-        if (keys.current.up) s.ly -= 130 * dt;
-        if (keys.current.down) s.ly += 130 * dt;
-      } else s.ly = track(s.ly, 0, dt, 82);
-      s.ry = track(s.ry, 1, dt, human ? 74 : 82);
-      s.ly = clampY(s.ly); s.ry = clampY(s.ry);
-      if (s.wait > 0) { s.wait -= dt; return; }
-      s.bx += s.vx * dt; s.by += s.vy * dt;
-      if (s.by < 0) { s.by = 0; s.vy = Math.abs(s.vy); }
-      if (s.by > RH - BALL) { s.by = RH - BALL; s.vy = -Math.abs(s.vy); }
-      const rx = RW - PAD_X - PAD_W;
-      if (s.vx < 0 && s.bx <= PAD_X + PAD_W && s.bx + BALL >= PAD_X && s.by + BALL >= s.ly && s.by <= s.ly + PAD_H) { s.bx = PAD_X + PAD_W; hit(s.ly, 1); }
-      if (s.vx > 0 && s.bx + BALL >= rx && s.bx <= rx + PAD_W && s.by + BALL >= s.ry && s.by <= s.ry + PAD_H) { s.bx = rx - BALL; hit(s.ry, -1); }
-      if (s.bx < -BALL * 2 || s.bx > RW + BALL) {
-        const scorer = s.bx < 0 ? 1 : 0;
-        s.score[scorer]++;
-        if (s.score[scorer] >= WIN_AT) {
-          if (human) { setScore([...s.score]); setMode('over'); return 'stop'; }
-          s.score = [0, 0];
-        }
-        setScore([...s.score]);
-        serve(scorer === 0 ? 1 : -1);   // serve toward whoever just lost the point
-      }
-    };
-    const draw = ghost => {
-      // A partial wipe leaves a faint trail, like a slow handheld LCD.
-      ctx.globalAlpha = ghost ? 0.5 : 1; ctx.fillStyle = col.bg; ctx.fillRect(0, 0, RW, RH); ctx.globalAlpha = 1;
-      ctx.fillStyle = col.mid;
-      for (let y = 2; y < RH; y += 7) ctx.fillRect(RW/2 - 1, y, 1, 3);
-      ctx.fillStyle = col.ink;
-      ctx.fillRect(PAD_X, Math.round(s.ly), PAD_W, PAD_H);
-      ctx.fillRect(RW - PAD_X - PAD_W, Math.round(s.ry), PAD_W, PAD_H);
-      if (s.wait <= 0 || Math.floor(s.wait * 6) % 2 === 0) ctx.fillRect(Math.round(s.bx), Math.round(s.by), BALL, BALL);
-    };
-
-    let raf = 0, last = performance.now(), acc = 0;
-    const DT = 1 / 120;
-    const loop = now => {
-      raf = requestAnimationFrame(loop);
-      const elapsed = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!visible || document.hidden) return;
-      acc += elapsed;
-      while (acc >= DT) {
-        acc -= DT;
-        if (step(DT) === 'stop') { cancelAnimationFrame(raf); draw(false); return; }
-      }
-      draw(!reduced);
-    };
-    draw(false);
-    raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); themeWatch.disconnect(); io.disconnect(); };
-  }, [mode]);
-
-  // Controls while playing: arrows / W S, pointer or touch drag, Esc to quit.
-  useEffectS(() => {
-    if (mode !== 'play') return;
-    setHint(true);
-    const t = setTimeout(() => setHint(false), 3500);
-    const map = { ArrowUp:'up', w:'up', W:'up', ArrowDown:'down', s:'down', S:'down' };
-    const down = e => {
-      if (e.key === 'Escape') { setMode(idle); return; }
-      const k = map[e.key];
-      if (k) { e.preventDefault(); keys.current[k] = true; pointer.current = null; }
-    };
-    const up = e => { const k = map[e.key]; if (k) keys.current[k] = false; };
-    addEventListener('keydown', down); addEventListener('keyup', up);
-    return () => {
-      clearTimeout(t); removeEventListener('keydown', down); removeEventListener('keyup', up);
-      keys.current = { up:false, down:false }; pointer.current = null;
-    };
-  }, [mode]);
-
-  const onPointer = e => {
-    if (mode !== 'play') return;
-    const r = canvas.current.getBoundingClientRect();
-    pointer.current = (e.clientY - r.top) / r.height * RH;
-  };
-  const human = mode === 'play' || mode === 'over';
-  const won = score[0] >= WIN_AT;
-  const caption = { boot:'Loading Rally…', demo:'Demo · press start to play', still:'Rally · a tiny paddle game', play:'You are the left paddle', over:'Thanks for playing' }[mode];
-
-  return (
-    <div className={'rally rally-' + mode} ref={wrap} tabIndex={-1}
-      onKeyDown={e => { if (mode === 'demo' && e.key === 'Enter' && e.target === wrap.current) start(); }}>
-      <div className="rally-hud" aria-hidden="true">
-        <span>{human ? 'You' : 'CPU'} <b>{pad2(score[0])}</b></span>
-        <span>{mode === 'play' ? 'First to ' + WIN_AT : 'Rally'}</span>
-        <span><b>{pad2(score[1])}</b> CPU</span>
-      </div>
-      <div className="rally-screen">
-        <canvas ref={canvas} width={RW} height={RH} role="img"
-          aria-label={mode === 'play' ? 'Rally game in progress. Use the arrow keys or drag to move your paddle. Press Escape to quit.' : 'Rally, a small paddle game, playing a demo on the console screen.'}
-          onPointerMove={onPointer} onPointerDown={onPointer}
-          onClick={() => { if (mode === 'demo') start(); }} />
-        {(mode === 'boot' || mode === 'still') && (
-          <div className="rally-cover">
-            <AsciiScene />
-            {mode === 'boot'
-              ? <span className="rally-blink">Loading…</span>
-              : <button className="rally-btn" onClick={start}>▶ Play a quick game</button>}
-          </div>
-        )}
-        {mode === 'demo' && <div className="rally-overlay rally-overlay-demo"><button className="rally-btn rally-blink" onClick={start}>▶ Press start</button></div>}
-        {mode === 'play' && hint && <div className="rally-hint" aria-hidden="true">↑ ↓ or drag · Esc to quit</div>}
-        {mode === 'over' && (
-          <div className="rally-overlay rally-end" role="status">
-            <p className="rally-title">{won ? 'You win!' : 'Game over'}</p>
-            <p className="rally-score">{pad2(score[0])} : {pad2(score[1])}</p>
-            <p className="rally-continue">Continue?</p>
-            <div className="rally-actions">
-              <button className="rally-btn" onClick={() => onOpen('work')}>▶ See my work</button>
-              <button className="rally-btn rally-btn-ghost" onClick={start}>↻ Play again</button>
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="rally-caption">
-        <span>{caption}</span>
-        {mode !== 'over' && <button className="rally-link" onClick={() => onOpen('work')}>Case studies →</button>}
-      </div>
-    </div>
-  );
-}
-
-function Hero({ onOpen }) {
-  return <section className="console-home">
-    <div className="console-topline"><span>RS / PERSONAL SYSTEM</span><span>DESIGN · RESEARCH · DEVELOPMENT</span></div>
-    <div className="handheld">
-      <div className="handheld-rim"><span><i /> HUMAN FACTORS / INTERACTIVE PORTFOLIO</span><span>01 — 04</span></div>
-      <div className="lcd-screen">
-        <div className="lcd-status"><span>PLAYER 01</span><span><Led />SYSTEM READY</span></div>
-        <div className="lcd-content">
-          <div className="lcd-copy"><p className="console-label">Hello, I'm</p><h1>Rapheal<br/>Suber<span className="pixel-cursor">_</span></h1><p className="lcd-role">Human factors.<br/>Human-centered software.</p><p className="lcd-intro">I study human factors and build software. I’m interested in how people use technology and how we can make it easier to use.</p><button className="start-button" onClick={()=>onOpen('work')}><span className="press" aria-hidden="true">▶</span> EXPLORE MY WORK</button></div>
-          <div className="lcd-art"><RallyGame onOpen={onOpen} /></div>
-        </div>
-        <div className="lcd-bottom"><span>SELECT A CHANNEL TO BEGIN</span><span>© 2026 RS</span></div>
-      </div>
-      <div className="console-controls"><div className="d-pad" aria-hidden="true">✚</div><nav aria-label="Portfolio channels" className="channel-buttons">{CHANNELS.map(([id,num,label])=><button key={id} onClick={()=>onOpen(id)}><span>{num}</span>{label}<b aria-hidden="true">↗</b></button>)}</nav><div className="speaker" aria-hidden="true">/////</div></div>
-    </div>
-    <div className="console-home-foot"><span>DESIGNED AND BUILT BY ME</span><a href="https://github.com/manyworldss" target="_blank" rel="noopener">GITHUB ↗</a></div>
-  </section>;
-}
-
-function PrimaryBtn({ children, onClick }) { return <button className="console-button" onClick={onClick}>{children} →</button>; }
-
-const CARTRIDGE_STATUS = { reach:'Research prototype', celio:'iOS / Closed beta', birk:'Internal tools', prox:'Client project' };
-
-function CaseStudies({ items: all, onOpen }) {
-  // Finished work goes on the shelf; anything still upcoming gets a short teaser below it.
-  const items = all.filter(w => !w.upcoming);
-  const next = all.find(w => w.upcoming);
-  const rail = React.useRef(null);
-  const [active,setActive] = useStateS(0);
-  useEffectS(() => {
-    const node = rail.current;
-    if (!node) return;
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let raf=0;
-    const update=()=>{
-      raf=0;
-      const cards=[...node.children];
-      let nearest=0, distance=Infinity;
-      cards.forEach((card,i)=>{const delta=card.offsetLeft-node.offsetLeft-node.scrollLeft;const d=Math.abs(delta);if(d<distance){distance=d;nearest=i;}if(!media.matches)card.style.setProperty('--card-px',Math.max(-14,Math.min(14,delta*.025))+'px');});
-      setActive(nearest);
-    };
-    const scroll=()=>{if(!raf)raf=requestAnimationFrame(update);};
-    node.addEventListener('scroll',scroll,{passive:true});update();
-    return()=>{cancelAnimationFrame(raf);node.removeEventListener('scroll',scroll);};
-  },[]);
-  const select = i => {
-    const node=rail.current;
-    const card=node.children[Math.max(0,Math.min(items.length-1,i))];
-    node.scrollTo({left:card.offsetLeft-node.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  };
-  return <section id="work" className="project-library">
-    <div className="library-toolbar"><span className="library-count">Cartridge <span key={active} className="flick">{pad2(active+1)}</span> / {pad2(items.length)}</span><div><button aria-label="Previous project" disabled={active===0} onClick={()=>select(active-1)}>←</button><button aria-label="Next project" disabled={active===items.length-1} onClick={()=>select(active+1)}>→</button></div></div>
-    <div className="cartridge-rail" ref={rail} role="region" aria-label="Case studies, scroll horizontally" tabIndex="0" onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));}}}>
-      {items.map((item,i)=><article className={'cartridge cartridge-'+item.id+(i===active?' is-active':'')} style={{'--i':i}} key={item.id}>
-        <div className="cartridge-heading"><span>{item.code}</span><span>{item.status || CARTRIDGE_STATUS[item.id] || 'Case study'}</span><span aria-hidden="true">▥</span></div>
-        <div className="cartridge-media">{item.thumb?<img src={item.thumb} alt={item.title+' project preview'} loading={i<2?'eager':'lazy'}/>:<div className="media-placeholder"><AsciiScene/><span>{item.upcoming?'NEXT CARTRIDGE / RUNA':'BIRK / PHOTO ARCHIVE'}<br/><small>{item.upcoming?'Concept in progress / visuals to come':'Screenshots to be added'}</small></span></div>}<span className="media-index" aria-hidden="true">{pad2(i+1)}</span></div>
-        <div className="cartridge-copy"><div className="console-label">{item.disciplines.join(' / ')}</div><h2>{item.title}</h2><p>{item.blurb}</p><button className="console-button" onClick={()=>onOpen(item.id)}>{item.upcoming?'Explore the concept':'Open case study'} →</button></div>
-      </article>)}
-    </div>
-    <div className="library-bottom"><span>Swipe, scroll, or use ← →</span><div className="library-dots">{items.map((it,i)=><button key={it.id} aria-label={'Go to '+it.title} aria-current={i===active?'true':undefined} onClick={()=>select(i)}/>)}</div><span aria-live="polite">{items[active].title}</span></div>
-    {next && <aside className="next-cartridge" aria-label="In progress">
-      <span className="console-label">In progress<AsciiLoop as="span" className="inline-loop" fps={4} frames={['[    ]','[#   ]','[##  ]','[### ]','[####]','[####]']} /></span>
-      <p><strong>{next.title}.</strong> {next.blurb}</p>
-      <button className="console-button" onClick={()=>onOpen(next.id)}>Read the concept →</button>
-    </aside>}
-  </section>;
-}
-
-/* Sign-off: a small LCD panel that closes every section and points onward. */
-function Footer({ onOpen, current }) {
-  return (
-    <footer className="signoff">
-      <div className="lcd-screen lcd-live signoff-panel">
-        <div className="lcd-status"><span>Next step</span><span><Led />Open to roles</span></div>
-        <div className="signoff-body">
-          <div>
-            <h2>Have a role or project in mind?</h2>
-            <p>I'm open to software engineering, human factors, UX research, and product design roles. Feel free to reach out if you think we’d be a good fit.</p>
-          </div>
-          <div className="signoff-actions">
-            <button className="start-button" onClick={()=>onOpen('contact')}><span className="press" aria-hidden="true">▶</span> Get in touch</button>
-            {current !== 'work' && <button className="start-button ghost" onClick={()=>onOpen('work')}>See case studies →</button>}
-          </div>
-        </div>
-      </div>
-      <div className="signoff-foot"><span>© 2026 Rapheal Suber</span><span>Designed and built by me.</span></div>
-    </footer>
-  );
-}
-
-Object.assign(window, { Nav, Hero, CaseStudies, Footer, PrimaryBtn, CHANNELS });
-
-</script>
-<script type="text/babel">
-/* ============================================================
-   Portfolio — the case-study takeover.
-   Supports rich media, live links, video frames, side-by-side
-   comparisons, insight grids, multi-screen galleries, and a
-   full-screen click-to-zoom Lightbox.
-   ============================================================ */
-const { useState: useStateO, useEffect: useEffectO } = React;
-
-function useLockScroll(active) {
-  useEffectO(() => {
-    if (!active) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = prev; };
-  }, [active]);
-}
-// `topmost` overlays (the image lightbox) listen in the capture phase and stop
-// the event, so Escape closes only the lightbox, not the case study under it.
-function useEsc(onClose, active, topmost = false) {
-  useEffectO(() => {
-    if (!active) return;
-    const h = (e) => { if (e.key !== 'Escape') return; if (topmost) e.stopPropagation(); onClose(); };
-    addEventListener('keydown', h, topmost); return () => removeEventListener('keydown', h, topmost);
-  }, [active, onClose, topmost]);
-}
-
-/* ---- Lightbox Modal with Interactive 2x Zoom ---- */
-function ImageLightbox({ src, caption, onClose }) {
-  const active = !!src;
-  const [scale, setScale] = useStateO(1);
-  useLockScroll(active);
-  useEsc(onClose, active, true);
-
-  useEffectO(() => {
-    if (active) setScale(1);
-  }, [src, active]);
-
-  if (!active) return null;
-
-  const toggleZoom = (e) => {
-    e.stopPropagation();
-    setScale(prev => (prev === 1 ? 2 : 1));
-  };
-
-  return (
-    <div style={{ position:'fixed', inset:0, zIndex:2000, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',
-      padding:'1.5rem', background:'rgba(10, 8, 6, 0.95)', backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)' }}
-      onClick={onClose}>
-      
-      {/* Top Toolbar */}
-      <div style={{ position:'absolute', top:'1.5rem', right:'1.5rem', zIndex:2010, display:'flex', alignItems:'center', gap:'0.6rem' }} onClick={(e)=>e.stopPropagation()}>
-        <button onClick={toggleZoom} aria-label="Toggle 2x zoom" style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-          color:'#FFFFFF', background:'rgba(255,255,255,0.14)', border:'1px solid rgba(255,255,255,0.24)', borderRadius:'var(--radius-pill)', padding:'0.5rem 1rem', cursor:'pointer' }}>
-          {scale === 1 ? '🔍 2x Zoom' : '↙ Fit Screen'}
-        </button>
-        <button onClick={onClose} aria-label="Close image" style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-          color:'#FFFFFF', background:'rgba(255,255,255,0.14)', border:'1px solid rgba(255,255,255,0.24)', borderRadius:'var(--radius-pill)', padding:'0.5rem 1rem', cursor:'pointer' }}>
-          Close ✕
-        </button>
-      </div>
-
-      {/* Image Container with Scroll & Magnification */}
-      <div style={{ position:'relative', maxWidth:'96vw', maxHeight:'85vh', overflow: scale > 1 ? 'auto' : 'hidden',
-        display:'flex', flexDirection:'column', alignItems:'center', borderRadius:'var(--radius-md)', padding: scale > 1 ? '1rem' : 0 }}
-        onClick={(e)=>e.stopPropagation()}>
-        
-        <img src={src} alt={caption || 'Full view'} onClick={toggleZoom}
-          style={{ maxWidth: scale === 1 ? '100%' : 'none', maxHeight: scale === 1 ? '80vh' : 'none', width: scale > 1 ? '180%' : 'auto',
-            objectFit:'contain', borderRadius:'var(--radius-md)', border:'1px solid rgba(255,255,255,0.18)',
-            boxShadow:'0 30px 80px rgba(0,0,0,0.88)', cursor: scale === 1 ? 'zoom-in' : 'zoom-out',
-            transition:'transform 0.3s cubic-bezier(0.19,1,0.22,1), width 0.3s cubic-bezier(0.19,1,0.22,1)' }} />
-
-        {caption && (
-          <div style={{ marginTop:'0.9rem', fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)',
-            color:'rgba(255,255,255,0.82)', textAlign:'center', maxWidth:'70ch', lineHeight:1.5 }}>
-            {caption} {scale === 1 ? '· (Click image to zoom 2x)' : '· (Click image to fit screen)'}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* ---- Case-study takeover ---- */
-function CaseOverlay({ item, onClose }) {
-  const active = !!item;
-  const panel = React.useRef(null);
-  useLockScroll(active);
-  useEsc(onClose, active);
-  React.useEffect(() => {
-    if (!active) return;
-    const previous = document.activeElement;
-    const node = panel.current;
-    node.scrollTop = 0;
-    node.focus();
-    const trap = e => {
-      if (e.key !== 'Tab') return;
-      const targets = [...node.querySelectorAll('a[href],button,video[controls],[tabindex="0"]')].filter(el=>el.getClientRects().length);
-      const first=targets[0], last=targets[targets.length-1];
-      if(e.shiftKey && (document.activeElement===first || document.activeElement===node)){e.preventDefault();last?.focus();}
-      else if(!e.shiftKey && (document.activeElement===last || document.activeElement===node)){e.preventDefault();first?.focus();}
-    };
-    node.addEventListener('keydown',trap);
-    return()=>{node.removeEventListener('keydown',trap);previous?.focus();};
-  },[active]);
-  if(!item) return null;
-  return <div ref={panel} className="rs-case-body" role="dialog" aria-modal="true" aria-label={item.title+' case study'} tabIndex={-1} style={{position:'fixed',inset:0,zIndex:1000,background:'var(--bg)',color:'var(--text-strong)',overflowY:'auto'}}>
-    <CaseBody key={item.id} item={item} onClose={onClose}/>
-  </div>;
-}
-
-function CaseBody({ item, onClose }) {
-  const SECTIONS = ['Problem', 'Constraints', 'Approach', 'Outcome', 'Lessons Learned'];
-  const [zoomTarget, setZoomTarget] = useStateO(null);
-
-  return (
-    <div>
-      <style>{`
-        @keyframes rsCaseIn{ from{ opacity:0; transform:translate3d(0,22px,0); } to{ opacity:1; transform:none; } }
-        .rs-case-1{ animation:rsCaseIn 0.7s cubic-bezier(0.16,1,0.3,1) 0.14s both; }
-        .rs-case-2{ animation:rsCaseIn 0.75s cubic-bezier(0.16,1,0.3,1) 0.24s both; }
-        .rs-case-3{ animation:rsCaseIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.34s both; }
-        .rs-case-grid{ display:grid; grid-template-columns:minmax(0,16rem) minmax(0,1fr); gap:clamp(2rem,5vw,5rem); align-items:start; }
-        .rs-case-rail{ position:sticky; top:calc(var(--topbar-h) + 2rem); }
-        .rs-insight-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.2rem; margin:1.5rem 0; }
-        .rs-insight-card{ background:var(--bg-raised); border:var(--hair) solid var(--border); padding:1.25rem; border-radius:var(--radius-md); }
-        .rs-comp-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; margin:1.8rem 0; }
-        .rs-comp-card{ background:var(--bg-raised); border:var(--hair) solid var(--border); border-radius:var(--radius-md); padding:1.2rem; overflow:hidden; position:relative; cursor:pointer; transition:border-color 0.2s ease, transform 0.2s ease; }
-        .rs-comp-card:hover{ border-color:var(--accent); transform:translateY(-2px); }
-        
-        .rs-hero-img-wrap{ position:relative; width:100%; background:var(--bg-raised); border:var(--hair) solid var(--border); border-radius:var(--radius-lg); overflow:hidden; cursor:pointer; transition:border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
-        .rs-hero-img-wrap:hover{ border-color:var(--accent); box-shadow:var(--shadow-md); transform:scale(1.005); }
-        .rs-hero-img{ width:100%; height:auto; display:block; object-fit:contain; }
-
-        .rs-gallery-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:1.5rem; margin:1.8rem 0; }
-        .rs-gallery-card{ background:var(--bg-raised); border:var(--hair) solid var(--border); border-radius:var(--radius-md); overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:border-color 0.2s ease, transform 0.2s ease; position:relative; }
-        .rs-gallery-card:hover{ border-color:var(--accent); transform:translateY(-2px); }
-        .rs-gallery-img{ width:100%; height:auto; display:block; border-bottom:var(--hair) solid var(--border); object-fit:contain; }
-        .rs-gallery-caption{ padding:0.8rem 1rem; font-family:var(--font-mono); font-size:var(--text-micro); color:var(--text-muted); line-height:1.45; }
-        
-        .prox-stage{ position:relative; display:flex; justify-content:center; padding:clamp(1.5rem,4vw,3rem) 0; }
-        .prox-stage::before{ content:''; position:absolute; top:50%; left:50%; width:min(72%,500px); aspect-ratio:1/1;
-            transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(23,92,67,0.28), transparent 64%);
-            filter:blur(24px); pointer-events:none; z-index:0; }
-        .prox-phone{ position:relative; z-index:1; width:290px; max-width:82vw; padding:12px;
-            background:linear-gradient(155deg,#242426,#0a0a0b); border-radius:48px;
-            box-shadow:0 40px 80px -30px rgba(0,0,0,0.75), inset 0 0 0 1.5px rgba(255,255,255,0.08); }
-        .prox-phone__island{ position:absolute; top:22px; left:50%; transform:translateX(-50%);
-            width:80px; height:24px; background:#000; border-radius:14px; z-index:3; }
-        .prox-phone__screen{ display:block; width:100%; aspect-ratio:544/1084; object-fit:cover;
-            background:#000; border-radius:38px; border:none; }
-
-        @media (max-width: 820px){
-          .rs-case-grid{ grid-template-columns:1fr; }
-          .rs-case-rail{ position:static; }
-        }
-        @media (prefers-reduced-motion: reduce){
-          .rs-case-1,.rs-case-2,.rs-case-3{ animation:none; }
-        }
-      `}</style>
-
-      {/* Lightbox component */}
-      <ImageLightbox src={zoomTarget ? zoomTarget.src : null} caption={zoomTarget ? zoomTarget.caption : null} onClose={() => setZoomTarget(null)} />
-
-      {/* top bar */}
-      <div style={{ position:'sticky', top:0, zIndex:5, display:'flex', alignItems:'center', justifyContent:'space-between',
-        height:'var(--topbar-h)', padding:'0 var(--gutter)', background:'color-mix(in srgb, var(--bg) 86%, transparent)',
-        backdropFilter:'blur(12px)', borderBottom:'var(--hair) solid var(--border)' }}>
-        <span style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase', color:'var(--accent)' }}>{item.code} · {item.year}</span>
-        <div style={{ display:'flex', alignItems:'center', gap:'0.8rem' }}>
-          {item.demoUrl && (
-            <a data-hot href={item.demoUrl} target="_blank" rel="noopener" style={{ display:'inline-flex', alignItems:'center', gap:'0.4rem',
-              fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-              color:'#FCFAF5', background:'var(--clay, #A6603C)', borderRadius:'var(--radius-sm)', padding:'0.4rem 0.8rem', textDecoration:'none' }}>
-              Prototype ↗
-            </a>
-          )}
-          {item.liveUrl && (
-            <a data-hot href={item.liveUrl} target="_blank" rel="noopener" style={{ display:'inline-flex', alignItems:'center', gap:'0.4rem',
-              fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-              color:'var(--text-strong)', border:'var(--hair) solid var(--accent)', borderRadius:'var(--radius-sm)', padding:'0.4rem 0.8rem', background:'var(--accent-wash)' }}>
-              {item.liveLabel || "Live App"} <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {item.repoUrl && (
-            <a data-hot href={item.repoUrl} target="_blank" rel="noopener" style={{ display:'inline-flex', alignItems:'center', gap:'0.4rem',
-              fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-              color:'var(--text-muted)', border:'var(--hair) solid var(--border-strong)', borderRadius:'var(--radius-sm)', padding:'0.4rem 0.8rem' }}>
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          <button data-hot onClick={onClose} style={{ fontFamily:'var(--font-sans)', fontSize:'var(--text-sm)', fontWeight:'var(--fw-medium)',
-            color:'var(--text-strong)', border:'var(--hair) solid var(--border-strong)', borderRadius:'var(--radius-sm)', padding:'0.4rem 0.9rem', cursor:'pointer' }}>Close</button>
-        </div>
-      </div>
-
-      {/* masthead */}
-      <div className="rs-case-1" style={{ maxWidth:'var(--page-max)', margin:'0 auto', width:'100%', padding:'clamp(2.5rem,5vw,4.5rem) var(--gutter) clamp(1.5rem,3vw,2.5rem)' }}>
-        <div style={{ display:'flex', gap:'0.5rem', flexWrap:'wrap', marginBottom:'1.4rem' }}>
-          {item.disciplines.map((d)=>(
-            <span key={d} style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-              color:'var(--text-muted)', border:'var(--hair) solid var(--border)', borderRadius:'var(--radius-pill)', padding:'0.35rem 0.8rem' }}>{d}</span>
-          ))}
-        </div>
-        <h2 style={{ fontFamily:'var(--font-display)', fontWeight:'var(--fw-display)', fontSize:'var(--text-hero)', lineHeight:'var(--leading-hero)',
-          letterSpacing:'var(--track-hero)', color:'var(--text-strong)', margin:'0 0 1.2rem', maxWidth:'22ch' }}>{item.title}</h2>
-        <p style={{ fontFamily:'var(--font-body)', fontSize:'var(--text-body-lg)', lineHeight:'var(--leading-body-lg)', color:'var(--text-muted)', maxWidth:'64ch', margin:0 }}>{item.blurb}</p>
-
-        {/* Action CTAs in masthead */}
-        {(item.demoUrl || item.liveUrl || item.caseStudyUrl || item.repoUrl) && (
-          <div style={{ display:'flex', gap:'0.8rem', flexWrap:'wrap', marginTop:'1.8rem' }}>
-            {item.demoUrl && (
-              <a data-hot href={item.demoUrl} target="_blank" rel="noopener" style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem',
-                fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-                color:'#FCFAF5', background:'var(--clay, #A6603C)', borderRadius:'var(--radius-sm)', padding:'0.7rem 1.3rem', fontWeight:600, textDecoration:'none' }}>
-                Launch Interactive Demo ↗
-              </a>
-            )}
-            {item.liveUrl && (
-              <a data-hot href={item.liveUrl} target="_blank" rel="noopener" style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem',
-                fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-                color:'var(--text-on-inverse)', background:'var(--text-strong)', borderRadius:'var(--radius-sm)', padding:'0.7rem 1.3rem', textDecoration:'none' }}>
-                {item.liveLabel || "View Live App"} ↗
-              </a>
-            )}
-            {item.caseStudyUrl && (
-              <a data-hot href={item.caseStudyUrl} style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem',
-                fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-                color:'var(--text-strong)', border:'var(--hair-2) solid var(--border-strong)', borderRadius:'var(--radius-sm)', padding:'0.7rem 1.3rem', textDecoration:'none' }}>
-                Read the full write-up ↗
-              </a>
-            )}
-            {item.repoUrl && (
-              <a data-hot href={item.repoUrl} target="_blank" rel="noopener" style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem',
-                fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase',
-                color:'var(--text-strong)', border:'var(--hair-2) solid var(--border-strong)', borderRadius:'var(--radius-sm)', padding:'0.7rem 1.3rem', textDecoration:'none' }}>
-                View Repository ↗
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Hero Media / Video player */}
-      {item.video ? (
-        <div className="rs-case-2" style={{ maxWidth:'var(--page-max)', margin:'0 auto', width:'100%', padding:'0 var(--gutter)' }}>
-          <div className="prox-stage">
-            <div className="prox-phone">
-              <span className="prox-phone__island" aria-hidden="true"></span>
-              <video className="prox-phone__screen" autoPlay muted loop playsInline controls preload="auto" aria-label="Prox onboarding walkthrough video recording">
-                <source src={item.video} type="video/mp4" />
-              </video>
-            </div>
-          </div>
-          <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'0.6rem', marginTop:'0.6rem' }}>
-            <span style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', color:'var(--text-muted)' }}>
-              Prox Onboarding Walkthrough — prototype recording
-            </span>
-          </div>
-        </div>
-      ) : ((item.hero || item.thumb) && (
-        <div className="rs-case-2" style={{ maxWidth:'var(--page-max)', margin:'0 auto', width:'100%', padding:'0 var(--gutter)' }}>
-          <div className="rs-hero-img-wrap" onClick={() => setZoomTarget({ src: item.hero || item.thumb, caption: `${item.title} Dashboard Interface` })}>
-            <img src={item.hero || item.thumb} alt={item.title} className="rs-hero-img" />
-          </div>
-        </div>
-      ))}
-
-      {/* body: meta rail + content sections */}
-      <div className="rs-case-grid rs-case-3" style={{ maxWidth:'var(--page-max)', margin:'0 auto', width:'100%', padding:'clamp(2.5rem,5vw,4.5rem) var(--gutter)' }}>
-        {/* meta rail */}
-        <div className="rs-case-rail" style={{ display:'flex', flexDirection:'column', gap:'1.4rem' }}>
-          {item.meta.map((m)=>(
-            <div key={m.k} style={{ borderTop:'var(--hair) solid var(--border)', paddingTop:'0.8rem' }}>
-              <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase', color:'var(--text-faint)', marginBottom:'0.4rem' }}>{m.k}</div>
-              <div style={{ fontSize:'var(--text-sm)', color:'var(--text-strong)', lineHeight:1.5 }}>{m.v}</div>
-            </div>
-          ))}
-          {item.stack && (
-            <div style={{ borderTop:'var(--hair) solid var(--border)', paddingTop:'0.8rem' }}>
-              <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase', color:'var(--text-faint)', marginBottom:'0.6rem' }}>Tech Stack</div>
-              <div style={{ display:'flex', flexWrap:'wrap', gap:'0.4rem' }}>
-                {item.stack.map((st)=>(
-                  <span key={st} style={{ fontFamily:'var(--font-mono)', fontSize:'0.65rem', color:'var(--text-muted)', background:'var(--bg-raised)', border:'var(--hair) solid var(--border)', borderRadius:'var(--radius-sm)', padding:'0.2rem 0.5rem' }}>{st}</span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* main sections column */}
-        <div style={{ display:'flex', flexDirection:'column', gap:'clamp(2rem,4vw,3.5rem)' }}>
-
-          {/* Key Insights Grid if present */}
-          {item.insights && (
-            <div>
-              <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase', color:'var(--accent)', marginBottom:'0.7rem' }}>Key decisions</div>
-              <div className="rs-insight-grid">
-                {item.insights.map((ins, idx)=>(
-                  <div key={idx} className="rs-insight-card">
-                    <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', color:'var(--accent)', textTransform:'uppercase', marginBottom:'0.4rem' }}>{ins.title}</div>
-                    <div style={{ fontSize:'var(--text-sm)', color:'var(--text-muted)', lineHeight:1.55 }}>{ins.desc}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Comparative A/B Blocks if present (e.g. Prox) */}
-          {item.comparisons && (
-            <div>
-              <div style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase', color:'var(--accent)', marginBottom:'0.7rem' }}>Strategy Comparison</div>
-              <div className="rs-comp-grid">
-                {item.comparisons.map((c, idx)=>(
-                  <div key={idx} className="rs-comp-card" onClick={() => setZoomTarget({ src: c.src, caption: `${c.label}: ${c.desc}` })}>
-                    <span style={{ display:'inline-block', fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', textTransform:'uppercase', color:'var(--accent)', marginBottom:'0.6rem' }}>{c.label}</span>
-                    <img src={c.src} alt={c.label} style={{ width:'100%', height:'auto', borderRadius:'var(--radius-sm)', border:'var(--hair) solid var(--border)' }} />
-                    <p style={{ fontSize:'var(--text-sm)', color:'var(--text-muted)', lineHeight:1.5, marginTop:'0.8rem', margin:0 }}>{c.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Engineering / Research Sections */}
-          {SECTIONS.map((s, i) => item.sections[s] && (
-            <div key={s} style={{ display:'grid', gridTemplateColumns:'auto 1fr', gap:'1.2rem', alignItems:'start' }}>
-              <span style={{ fontFamily:'var(--font-mono)', fontSize:'var(--text-micro)', letterSpacing:'var(--track-micro)', color:'var(--accent)', paddingTop:'0.45rem' }}>{String(i+1).padStart(2,'0')}</span>
-              <div>
-                <h3 style={{ fontFamily:'var(--font-display)', fontWeight:'var(--fw-semibold)', fontSize:'var(--text-h3)',
-                  letterSpacing:'var(--track-tight)', color:'var(--text-strong)', margin:'0 0 0.7rem' }}>{s}</h3>
-                {Array.isArray(item.sections[s]) ? (
-                  <ul style={{ margin:0, paddingLeft:'1.1rem', display:'flex', flexDirection:'column', gap:'0.5rem' }}>
-                    {item.sections[s].map((li, k)=>(
-                      <li key={k} style={{ fontFamily:'var(--font-body)', fontSize:'var(--text-body)', lineHeight:'var(--leading-body)', color:'var(--text)' }}>{li}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p style={{ fontFamily:'var(--font-body)', fontSize:'var(--text-body)', lineHeight:'var(--leading-body)', color:'var(--text)', margin:0, maxWidth:'64ch' }}>{item.sections[s]}</p>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {item.photoSlots && <div><h3 style={{fontSize:'var(--text-h3)'}}>Project visuals</h3><div className="photo-slots">{item.photoSlots.map((label,i)=><div className="photo-slot" key={label}><span aria-hidden="true">[ + ]</span><strong>{label}</strong><p>{item.upcoming ? 'Coming soon' : 'Photo / screenshot to be added'}</p></div>)}</div></div>}
-
-          {/* Multi-screen Gallery if present */}
-          {item.gallery && item.gallery.length > 0 && (
-            <div style={{ borderTop:'var(--hair) solid var(--border)', paddingTop:'2rem', marginTop:'1rem' }}>
-              <h3 style={{ fontFamily:'var(--font-display)', fontWeight:'var(--fw-semibold)', fontSize:'var(--text-h3)', letterSpacing:'var(--track-tight)', color:'var(--text-strong)', marginBottom:'1.2rem' }}>Screens and artifacts</h3>
-              <div className="rs-gallery-grid">
-                {item.gallery.map((g, idx)=>(
-                  <div key={idx} className="rs-gallery-card" onClick={() => setZoomTarget({ src: g.src, caption: g.caption })}>
-                    <img src={g.src} alt={g.caption || item.title} className="rs-gallery-img" loading="lazy" />
-                    {g.caption && <div className="rs-gallery-caption">{g.caption}</div>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-        </div>
-      </div>
-    </div>
-  );
-}
-
-Object.assign(window, { CaseOverlay });
-
-</script>
-<script type="text/babel">
-/* ============================================================
-   Currently playing: a rotating shelf of the art that stays
-   with me. One featured pick with a personal note plus a daily
-   index of the rest. Refreshes each day; shuffle to re-roll.
-   ============================================================ */
-const { useState: useCurState } = React;
-
-/* medium → external search link (robust search URLs, never dead deep-links) */
-const LINKS = {
-  film:   (t) => ['Letterboxd',   'https://letterboxd.com/search/films/' + encodeURIComponent(t) + '/'],
-  series: (t) => ['Rotten Tomatoes', 'https://www.rottentomatoes.com/search?search=' + encodeURIComponent(t)],
-  book:   (t) => ['Goodreads',    'https://www.goodreads.com/search?q=' + encodeURIComponent(t)],
-  sound:  (t) => ['Apple Music',  'https://music.apple.com/us/search?term=' + encodeURIComponent(t)],
-};
-const MEDIUM_LABEL = { film: 'Film', series: 'Series', book: 'Book', sound: 'Record' };
-
-/* Featured-eligible picks carry a personal note. */
-const FEATURED = [
-  { t: 'Dune', by: 'Denis Villeneuve', yr: '2021', m: 'film',
-    note: "The scale of the world is impressive, but the sound design and quieter scenes are just as interesting." },
-  { t: 'Akira', by: 'Katsuhiro Otomo', yr: '1988', m: 'film',
-    note: "The animation and the way Neo-Tokyo is built are still impressive decades later." },
-  { t: 'Memories of Murder', by: 'Bong Joon-ho', yr: '2003', m: 'film',
-    note: "A crime film that spends a great deal of time exploring uncertainty and the limitations of an investigation." },
-  { t: 'The Wire', by: 'David Simon', yr: '2002', m: 'series',
-    note: "An interesting look at how institutions shape the decisions people make, even when they want to do the right thing." },
-  { t: 'Chernobyl', by: 'Craig Mazin', yr: '2019', m: 'series',
-    note: "The series is particularly interesting from a human factors perspective, given the role of communication, authority, and equipment in the disaster." },
-  { t: 'The Brothers Karamazov', by: 'Fyodor Dostoevsky', yr: '1880', m: 'book',
-    note: "The questions about morality, faith, and responsibility are what make this book interesting." },
-  { t: 'Meditations', by: 'Marcus Aurelius', yr: '180', m: 'book',
-    note: "A collection of personal reflections on responsibility, judgment, and dealing with things outside our control." },
-  { t: 'To Pimp a Butterfly', by: 'Kendrick Lamar', yr: '2015', m: 'sound',
-    note: "There is a great deal to unpack in the album, both musically and in the ideas Kendrick explores." },
-  { t: 'Hyperion', by: 'Dan Simmons', yr: '1989', m: 'book',
-    note: "The book uses several different perspectives to tell one larger story. The structure itself is an interesting part of the experience." },
-  { t: 'Mindhunter', by: 'Joe Penhall', yr: '2017', m: 'series',
-    note: "The interviews and the process of developing a research method are some of the most interesting parts of the series." },
-];
-
-/* The wider shelf (title + medium), rotated daily alongside the featured pick. */
-const SHELF = [
-  { t: 'Parasite', m: 'film' }, { t: 'Blade Runner', m: 'film' }, { t: 'Pulp Fiction', m: 'film' },
-  { t: 'The Thing', m: 'film' }, { t: 'A Clockwork Orange', m: 'film' }, { t: 'Get Out', m: 'film' },
-  { t: 'Lawrence of Arabia', m: 'film' }, { t: 'Casino Royale', m: 'film' }, { t: 'Layer Cake', m: 'film' },
-  { t: 'The Silence of the Lambs', m: 'film' }, { t: 'Menace II Society', m: 'film' }, { t: 'Boyz n the Hood', m: 'film' },
-  { t: 'Sinners', m: 'film' }, { t: 'The Holdovers', m: 'film' }, { t: 'Drive My Car', m: 'film' },
-  { t: 'Wind River', m: 'film' }, { t: 'Beasts of No Nation', m: 'film' }, { t: 'Inside Man', m: 'film' },
-  { t: 'The Sopranos', m: 'series' }, { t: 'Breaking Bad', m: 'series' }, { t: 'Silicon Valley', m: 'series' },
-  { t: 'Game of Thrones', m: 'series' }, { t: 'Shrinking', m: 'series' },
-  { t: 'Crime and Punishment', m: 'book' }, { t: 'The Alchemist', m: 'book' },
-  { t: 'Children of Blood and Bone', m: 'book' }, { t: 'The Prince', m: 'book' },
-  { t: 'The Miseducation of Lauryn Hill', m: 'sound' }, { t: 'My Beautiful Dark Twisted Fantasy', m: 'sound' },
-  { t: 'The College Dropout', m: 'sound' }, { t: 'Tame Impala', m: 'sound' },
-  { t: 'Anderson .Paak', m: 'sound' }, { t: 'Kaytranada', m: 'sound' }, { t: 'Steve Lacy', m: 'sound' },
-  { t: 'The Roots', m: 'sound' }, { t: 'Daft Punk', m: 'sound' },
-];
-
-function dayIndex() { return Math.floor(Date.now() / 86400000); }
-
-/* Animated ASCII per medium, drawn on the "now playing" screen.
-   A frame is a string, or a function for frames with random static.
-   Frame 0 of each medium is the still shown with reduced motion. */
-const npNoiseRow = (n) => Array.from({ length: n }, () => " .:'-=+*"[(Math.random() * 8) | 0]).join('');
-
-/* Film: two reels turning while the strip runs underneath. */
-const REEL_PLUS = ['  .-----.  ', ' /   |   \\ ', '|  --o--  |', ' \\   |   / ', "  '-----'  "];
-const REEL_X    = ['  .-----.  ', ' /  \\ /  \\ ', '|    o    |', ' \\  / \\  / ', "  '-----'  "];
-function filmFrames() {
-  const out = [];
-  for (let f = 0; f < 6; f++) {
-    const reel = f % 2 ? REEL_X : REEL_PLUS;
-    const rows = reel.map((r, i) => r + (i === 2 ? '--' : '  ') + r);
-    const strip = '[] '.repeat(10).slice(f % 3, f % 3 + 23);
-    rows.push(' ' + '_'.repeat(23), '|' + strip + '|', '|' + '_'.repeat(23) + '|');
-    out.push(rows.join('\n'));
-  }
-  return out;
-}
-
-/* Series: a marquee and a bouncing dot on screen, then a channel change through static. */
-function seriesFrames() {
-  const top = ['        \\      /', '         \\    /', '  .-------\\--/-------.', '  | .--------------. |'];
-  const bottom = ["  | '--------------' |", "  '------------------'"];
-  const tv = (a, b) => [...top, '  | |' + a + '| |', '  | |' + b + '| |', ...bottom].join('\n');
-  const marquee = '  NOW SHOWING  *  EPISODE 01  *';
-  const out = [];
-  for (let f = 0; f < 26; f++) {
-    const a = (marquee + marquee).slice(f % marquee.length, f % marquee.length + 14);
-    const p = f <= 13 ? f : 26 - f;
-    out.push(tv(a, ' '.repeat(p) + 'o' + ' '.repeat(13 - p)));
-  }
-  for (let f = 0; f < 3; f++) out.push(() => tv(npNoiseRow(14), npNoiseRow(14)));
-  return out;
-}
-
-/* Book: lines get read left page then right, then the page turns. */
-function bookFrames() {
-  const line = (k) => '  ' + '='.repeat(k) + '~'.repeat(7 - k) + '  ';
-  const book = (L, R, Lb = '___________', Rb = '___________') =>
-    ['   ___________ ___________', ...[0, 1, 2].map((r) => '  |' + L[r] + '|' + R[r] + '|'), '  |' + Lb + '|' + Rb + '|'].join('\n');
-  const fresh = [0, 1, 2].map(() => line(0)), done = [0, 1, 2].map(() => line(7));
-  const out = [book(fresh, fresh), book(fresh, fresh)];
-  for (let row = 0; row < 6; row++) {
-    for (const k of [2, 4, 6, 7]) {
-      const read = (r) => line(r < row ? 7 : r === row ? k : 0);
-      out.push(book([0, 1, 2].map(read), [3, 4, 5].map(read)));
-    }
-  }
-  for (const w of [9, 6, 3, 1]) {
-    out.push(book(done, fresh.map((t) => ' '.repeat(w - 1) + '|' + t.slice(w)), undefined, '_'.repeat(w - 1) + '|' + '_'.repeat(11 - w)));
-  }
-  for (const w of [3, 6, 9]) {
-    out.push(book(done.map((t) => t.slice(0, 11 - w) + '|' + ' '.repeat(w - 1)), fresh, '_'.repeat(11 - w) + '|' + '_'.repeat(w - 1)));
-  }
-  return out;
-}
-
-/* Record: two glints travel the groove so the vinyl reads as spinning. */
-const RECORD = [
-  "      .-------.",
-  "    .'  .---.  '.",
-  "   /   / .-. \\   \\",
-  "  |   | ( o ) |   |",
-  "   \\   \\ '-' /   /",
-  "    '.  '---'  .'",
-  "      '-------'",
-];
-const GROOVE = [[1, 13], [2, 15], [3, 16], [4, 15], [5, 13], [5, 7], [4, 5], [3, 4], [2, 5], [1, 7]];
-function soundFrames() {
-  return GROOVE.map((_, f) => {
-    const rows = RECORD.map((r) => r.split(''));
-    for (const [r, c] of [GROOVE[f], GROOVE[(f + 5) % GROOVE.length]]) rows[r][c] = '*';
-    return rows.map((r) => r.join('')).join('\n');
-  });
-}
-
-const MEDIUM_FRAMES = { film: filmFrames(), series: seriesFrames(), book: bookFrames(), sound: soundFrames() };
-const npFrameText = (fr) => (typeof fr === 'function' ? fr() : fr);
-
-/* The art on the LCD. A new pick tunes in through a few frames of static. */
-function NowPlayingArt({ medium, pickKey }) {
-  const ref = React.useRef(null);
-  const [tick, reduced] = useTicker(ref, 7);
-  const frames = MEDIUM_FRAMES[medium];
-  const tuned = React.useRef({ key: pickKey, at: 0 });
-  if (tuned.current.key !== pickKey) tuned.current = { key: pickKey, at: tick };
-  const since = tick - tuned.current.at, TUNE = 4;
-  const text = reduced ? npFrameText(frames[0])
-    : since < TUNE ? asciiNoise(npFrameText(frames[0]))
-    : npFrameText(frames[(since - TUNE) % frames.length]);
-  return <pre ref={ref} aria-hidden="true" className="ascii-scene np-art">{text}</pre>;
-}
-
-const pad2c = n => String(n).padStart(2, '0');
-
-function Currently() {
-  const [roll, setRoll] = useCurState(0);
-  const seed = dayIndex() + roll;
-  const pick = seed % FEATURED.length;
-  const feat = FEATURED[pick];
-  const shelf = [];
-  for (let i = 0; i < 7; i++) shelf.push(SHELF[(seed * 3 + i * 5) % SHELF.length]);
-  const [fLabel, fHref] = LINKS[feat.m](feat.t);
-
-  return (
-    <section id="currently" className="now-playing">
-      <div className="np-feature">
-        <a className="lcd-screen lcd-live np-screen" href={fHref} target="_blank" rel="noopener" aria-label={'Open ' + feat.t + ' in ' + fLabel}>
-          <div className="lcd-status"><span><Led /> Now playing · {MEDIUM_LABEL[feat.m]}</span><span>{feat.yr}</span></div>
-          <NowPlayingArt medium={feat.m} pickKey={seed} />
-          <div className="np-title"><Scramble text={feat.t} /></div>
-          <div className="np-by">{feat.by}</div>
-          <div className="lcd-bottom"><span>Pick {pad2c(pick + 1)} / {pad2c(FEATURED.length)}</span><span>{fLabel} ↗</span></div>
-        </a>
-        <div className="np-note np-swap" key={seed}>
-          <p className="console-label">Why it stays with me</p>
-          <h2>{feat.t}</h2>
-          <p className="np-meta">{feat.by} · {MEDIUM_LABEL[feat.m]} · {feat.yr}</p>
-          <p className="np-quote">{feat.note}</p>
-          <div className="np-actions">
-            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗</a>
-            <button className="console-button" onClick={() => setRoll(r => r + 1)}><span aria-hidden="true">↻</span> Shuffle</button>
-          </div>
-        </div>
-      </div>
-
-      <div className="np-shelf">
-        <p className="console-label">Also on the shelf</p>
-        <ol>
-          {shelf.map((s, i) => {
-            const [lbl, href] = LINKS[s.m](s.t);
-            return (
-              <Reveal as="li" key={seed + ':' + s.t + i} delay={i * 60} y="10px">
-                <a href={href} target="_blank" rel="noopener">
-                  <span className="np-idx" aria-hidden="true">{pad2c(i + 1)}</span>
-                  <span className="np-name">{s.t}</span>
-                  <span className="np-medium">{MEDIUM_LABEL[s.m]}</span>
-                  <span className="np-src">{lbl} ↗</span>
-                </a>
-              </Reveal>
-            );
-          })}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-Object.assign(window, { Currently });
-
-</script>
-<script type="text/babel">
-/* Canonical project records. Screenshot paths are bundled by build-standalone.js.
-   Order here is the order on the shelf. Records marked "upcoming" sit below the
-   shelf as a short teaser instead of taking a full cartridge. */
-const WORK = [
-  {
-    "id": "prox",
-    "code": "CS-01",
-    "title": "Prox",
-    "year": "2026",
-    "disciplines": [
-      "Onboarding UX",
-      "iOS",
-      "Capacitor"
-    ],
-    "thumb": './assets/work/prox-deals.png',
-    "hero": './images/prox/08-deals-ready.png',
-    "video": './images/prox/onboarding-walkthrough.mp4',
-    "caseStudyUrl": "prox.html",
-    "blurb": "I redesigned the onboarding experience for an iOS grocery-savings app that needs three to five minutes to gather local prices when someone signs up.",
-    "sections": {
-      "Problem": "Prox needs three to five minutes to gather local grocery prices during sign-up. The original onboarding flow showed a loading spinner without much explanation, and many new users left before seeing their first deals.",
-      "Constraints": [
-        "The 3–5 minute data pull is unavoidable and must happen in real time.",
-        "The app runs on Capacitor for iOS, so designs need to account for its limitations.",
-        "Permission prompts must be deferred until value is established."
-      ],
-      "Approach": "I worked with the founder and engineering team on two approaches. The first explained the wait, showed progress, and let users leave while the app gathered prices. The second used an early-access queue, founding member cards, and referrals. Interviews, surveys, and A/B testing with 250–300 monthly users informed the work.",
-      "Outcome": "I redesigned the onboarding into a 12-screen flow. The previous flow had a 65% drop-off rate; sign-ups rose 30–40%, and more than 500 users were onboarded. I also implemented SwiftUI features and contributed to the iOS design system. The company shipped the honest approach.",
-      "Lessons Learned": "The three-to-five-minute wait was something we had to work around. I think the honest approach was the right decision because users could understand what the app was doing and leave instead of sitting through a loading screen."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "UX Engineer · Contractor"
-      },
-      {
-        "k": "Context",
-        "v": "Prox · iOS Grocery Savings Application"
-      },
-      {
-        "k": "Deliverables",
-        "v": "12-screen onboarding flow · SwiftUI features · iOS design system"
-      },
-      {
-        "k": "Period",
-        "v": "Apr. 2026 – June 2026"
-      }
-    ],
-    "stack": [
-      "iOS",
-      "Capacitor",
-      "Figma",
-      "A/B Testing"
-    ],
-    "comparisons": [
-      {
-        "label": "Honest (Chosen)",
-        "src": './images/prox/05-building-prox-honest.png',
-        "desc": "Shows progress while prices load and lets users leave and receive a notification when their deals are ready."
-      },
-      {
-        "label": "Exclusivity",
-        "src": './images/prox/06-early-access.png',
-        "desc": "An early-access queue with founding member spots, a countdown, and referral incentives."
-      }
-    ],
-    "gallery": [
-      {
-        "src": './images/prox/01-choose-stores.png',
-        "caption": "Store selection: 16 branded retailers with search and grouping",
-        "isMobile": true
-      },
-      {
-        "src": './images/prox/02-food-preferences.png',
-        "caption": "Food preferences: dietary filters personalizing deal prioritization",
-        "isMobile": true
-      },
-      {
-        "src": './images/prox/03-feature-reveal.png',
-        "caption": "Feature cards: swipeable cards showing real product screens",
-        "isMobile": true
-      },
-      {
-        "src": './images/prox/04-savings-preview.png',
-        "caption": "Savings preview: interactive slider tied to actual spend",
-        "isMobile": true
-      },
-      {
-        "src": './images/prox/09-location.png',
-        "caption": "Location permission: re-sequenced after sign-up when value is clear",
-        "isMobile": true
-      },
-      {
-        "src": './images/prox/07-founding-member.png',
-        "caption": "Founding Member: payoff screen for the exclusivity path",
-        "isMobile": true
-      },
-      {
-        "src": './images/prox/08-deals-ready.png',
-        "caption": "Deals Ready: reveal moment with deal count up and confetti",
-        "isMobile": true
-      }
-    ]
-  },
-  {
-    "id": "reach",
-    "code": "CS-02",
-    "title": "Reach",
-    "year": "2025",
-    "status": "Research prototype",
-    "disciplines": [
-      "Human Factors",
-      "Clinical Systems",
-      "Full-Stack"
-    ],
-    "thumb": './assets/work/reach-card.jpg',
-    "hero": './images/reach_hero.png',
-    "liveUrl": "https://reach-health.up.railway.app/",
-    "liveLabel": "Try the prototype",
-    "caseStudyUrl": "reach.html",
-    "blurb": "A research prototype I built in a UX for Healthcare course. It helps occupational therapists track stroke recovery, review home exercise adherence, and spot patients who may need more attention.",
-    "sections": {
-      "Problem": "Occupational therapists often manage several patients at once. Standardized assessments such as the FMA-UE, ARAT, and Box & Blocks can be difficult to document consistently, and home exercise data may live somewhere else entirely. I wanted to bring that information together so therapists could spend less time piecing together a patient’s progress.",
-      "Constraints": [
-        "Therapists may only have a few seconds to review the interface between appointments.",
-        "Recovery data is noisy and non-linear; a single session tells you little.",
-        "The interface needs to make declining patient progress easy to identify.",
-        "I’m not a clinician, so the clinical decisions in the design had to come from therapists.",
-        "I built it on my own as a project for a UX for Healthcare certificate course on Maven."
-      ],
-      "Approach": "I worked with three occupational therapists across outpatient, home health, and telehealth settings. Their feedback helped me organize patients by severity and clinical urgency. I also added a flag for home program adherence below 60% and incorporated remote therapeutic monitoring features based on the 2026 billing codes.",
-      "Outcome": "I built a working prototype with a caseload overview, individual recovery histories, and home program adherence tracking, and used clinician feedback to check how it fits their existing workflow. Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients, so the live demo runs only on made-up patients.",
-      "Lessons Learned": "Working with occupational therapists changed how I approached Reach. I initially focused on presenting recovery data, but I realized that clinicians also needed help determining which patients required their attention first. It also showed me where my role ends. I can design the workflow, but the clinical judgment has to come from clinicians."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "Human Factors · Research · Full-Stack Development"
-      },
-      {
-        "k": "Context",
-        "v": "UX for Healthcare certificate course · Maven"
-      },
-      {
-        "k": "Domain",
-        "v": "Clinical rehabilitation · stroke recovery"
-      },
-      {
-        "k": "Research",
-        "v": "3 occupational therapists · outpatient, home health, telehealth"
-      },
-      {
-        "k": "Status",
-        "v": "Research prototype · synthetic data · not for clinical use"
-      }
-    ],
-    "stack": [
-      "React",
-      "TypeScript",
-      "Recharts"
-    ],
-    "insights": [
-      {
-        "title": "1. Outcome-Driven Severity",
-        "desc": "FMA-UE scores automatically segment patients into Mild, Moderate, or Severe baseline programs. The clinician logs an assessment, and the system assigns the appropriate program."
-      },
-      {
-        "title": "2. Recovery pathways",
-        "desc": "Programs include daily living, fine motor skills, return to work, left neglect, and shoulder protection."
-      },
-      {
-        "title": "3. Adherence as an Early Warning",
-        "desc": "Reach tracks exercise repetitions, mental practice, and assisted tasks. Adherence below 60% flags a patient for review."
-      }
-    ],
-    "gallery": [
-      {
-        "src": './images/reach_program.png',
-        "caption": "Reach Programs and Pathways: FMA-UE scores route patients into severity-banded programs"
-      },
-      {
-        "src": './images/reach_caseload.png',
-        "caption": "Caseload overview: Severity-banded patient routing and adherence tracking"
-      },
-      {
-        "src": './images/reach_outcomes.png',
-        "caption": "Detailed patient trajectory and outcome measures"
-      }
-    ]
-  },
-  {
-    "id": "birk",
-    "code": "CS-03",
-    "title": "Birk Aerosystems",
-    "year": "2026",
-    "disciplines": [
-      "Human Factors",
-      "Workflow Design",
-      "Automation"
-    ],
-    "blurb": "Birk Metrics, an internal tool I built so the quality team can prepare for audits straight from their shipping, receiving, and returns logs instead of rebuilding the numbers by hand.",
-    "caseStudyUrl": "birk.html",
-    "sections": {
-      "Problem": "Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and RMA-NCR data. Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.",
-      "Constraints": [
-        "No in-house developers, so nothing to install, no server, and no terminal commands.",
-        "The shipping and returns logs stay read only. The tool never changes them.",
-        "California and Florida each have their own logs and rules, and one site's files can never be used for the other.",
-        "Anything the rules can't sort goes to a person with a plain reason. The tool doesn't guess."
-      ],
-      "Approach": "I worked closely with the CFO and the Lead Mechanical Engineer. They told me the problems they ran into and asked what was possible, and I used Claude to build fixes one feature at a time, testing each one before moving on. Birk Metrics is a single file that opens in Edge with no install. It reads the two logs, matches supplier names, sorts out quantities, and calculates customer and supplier on time delivery and quality for each month. Rows the rules can't sort go to an Outliers page with a suggested fix, and every change can be undone before a month is closed. The Audit PDF page turns the closed months into a report for the auditors.",
-      "Outcome": "Birk Metrics is live at both the California and Florida sites. It reads the full log in seconds, and the team reviews every correction before a month is closed. I haven't measured the time it saves yet, so my next step is timing a full audit preparation before and after. I also ran small training sessions introducing Claude to 12 coworkers, focused on giving good context, using documents and photos, and checking the results.",
-      "Lessons Learned": "At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it during testing, worked through the fix with Claude, and tested it live in the app. It reminded me that building quickly isn't the same as building carefully, so I finish and test one thing before starting the next. I also kept asking what would happen after I left. The team won't have a developer, so the tool needed plain instructions, clear messages when something goes wrong, and a simple interface they can rely on."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "Engineering Intern, Aerospace Interiors"
-      },
-      {
-        "k": "Focus",
-        "v": "Audit preparation · quality and on time delivery metrics"
-      },
-      {
-        "k": "Environment",
-        "v": "Single HTML file · Edge · Excel logs"
-      },
-      {
-        "k": "Media",
-        "v": "Demo video and screenshots (fictional customers and suppliers)"
-      },
-      {
-        "k": "Period",
-        "v": "Oct. 2026 – Present"
-      },
-      {
-        "k": "Team",
-        "v": "12 staff · 2 sites"
-      }
-    ],
-    "stack": [
-      "JavaScript",
-      "HTML/CSS",
-      "Excel (.xlsx)"
-    ],
-    "insights": [
-      {
-        "title": "01 / A person makes the final call",
-        "desc": "Rows the rules can't sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed."
-      },
-      {
-        "title": "02 / Two sites, kept apart",
-        "desc": "California and Florida have their own logs and rules. Files are checked before every save so one site's data never lands in the other's."
-      },
-      {
-        "title": "03 / Built to run without me",
-        "desc": "One file, no install, no command line. A guided tour, a How it works page, and plain messages explain what to do next."
-      }
-    ],
-    "thumb": "./assets/work/birk-metrics-card.jpg",
-    "heroVideo": "./assets/work/birk/metrics-demo.mp4",
-    "heroPoster": "./assets/work/birk/metrics-demo-poster.jpg",
-    "heroCaption": "Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Recorded with fictional customers, suppliers, and log data. Real company data stays on company computers.",
-    "galleryTitle": "Birk Metrics",
-    "gallery": [
-      {
-        "src": "./assets/work/birk/metrics-outliers.jpg",
-        "caption": "Outliers: rows the rules can't sort, like an unknown supplier name or a row with no month, each with a plain reason and a one click fix."
-      },
-      {
-        "src": "./assets/work/birk/metrics-close-month.jpg",
-        "caption": "Check the numbers, then close the month: all four measures for the month, with anything below target called out."
-      },
-      {
-        "src": "./assets/work/birk/metrics-before-closing.jpg",
-        "caption": "Before closing, every change made this session is listed with its own Undo."
-      },
-      {
-        "src": "./assets/work/birk/metrics-performance.jpg",
-        "caption": "Performance: customer and supplier on time delivery and quality for the year, against the targets."
-      },
-      {
-        "src": "./assets/work/birk/metrics-audit-pdf.jpg",
-        "caption": "The Audit PDF: pick the period, correct any number, choose what goes in, and print it for the auditors."
-      },
-      {
-        "src": "./assets/work/birk/metrics-change-history.jpg",
-        "caption": "Change history: every change by month, when it was made, and whether the closed numbers include it."
-      },
-      {
-        "src": "./assets/work/birk/metrics-performance-light.jpg",
-        "caption": "Light mode."
-      }
-    ]
-  },
-  {
-    "id": "celio",
-    "code": "CS-04",
-    "title": "Celio",
-    "year": "2026",
-    "status": "iOS / Testing ended",
-    "disciplines": [
-      "iOS",
-      "Accessibility",
-      "Human Factors"
-    ],
-    "thumb": './assets/work/celio-ios-site.png',
-    "hero": './assets/work/celio-ios-site.png',
-    "heroAlt": "Current Celio marketing website with iPhone app mockup",
-    "heroCaption": "Captured from <a href=\"https://manyworldss.github.io/Celio/\">Celio’s marketing site</a>. Product screens shown are the site’s mockups.",
-    "liveUrl": "https://manyworldss.github.io/Celio/",
-    "liveLabel": "Project website",
-    "repoUrl": "https://github.com/manyworldss/Celio",
-    "caseStudyUrl": "celio.html",
-    "blurb": "An offline iPhone prototype that helps people with celiac disease explain their dietary needs in another language and get a response from the person preparing their food.",
-    "sections": {
-      "Problem": "Explaining celiac disease in another language can be difficult, especially when the person preparing your food is unfamiliar with cross-contact. A translation card can explain what you cannot eat, but it leaves you with another problem: how do you understand the response? I wanted Celio to help with that part of the conversation as well.",
-      "Constraints": [
-        "Work offline, without an account or a reliable connection.",
-        "Keep the dietary message readable when a phone is handed to someone else.",
-        "Allow the other person to respond in their language.",
-        "Keep the public website focused on explaining the iOS product."
-      ],
-      "Approach": "I interviewed more than 10 people and surveyed over 100 people with celiac disease about their experiences dining while traveling. I built the iOS app in Swift and SwiftUI and used beta feedback to refine it. The main interaction is now a dietary card followed by a two-way exchange in the other person’s language.",
-      "Outcome": "Testing has ended. Celio was never publicly released because of liability concerns. The public repository preserves the project website, and the original Django web app is available under the django-web-app-final tag.",
-      "Lessons Learned": "I spent a great deal of time exploring what Celio could become. I eventually decided to focus on the conversation between the person with celiac disease and the person preparing their food, rather than trying to build an entire travel app. Deciding not to ship it was harder, but it was the right call for something people would rely on at a restaurant table."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "Product design · Research · Development"
-      },
-      {
-        "k": "Research",
-        "v": "10+ interviews · 100+ people surveyed"
-      },
-      {
-        "k": "Testing",
-        "v": "Ended"
-      },
-      {
-        "k": "Product",
-        "v": "iPhone app · Offline · No account"
-      },
-      {
-        "k": "Status",
-        "v": "Testing ended · never publicly released"
-      },
-      {
-        "k": "Public repository",
-        "v": "Portfolio project website"
-      }
-    ],
-    "stack": [
-      "Swift",
-      "SwiftUI",
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "insights": [
-      {
-        "title": "01 / Explain",
-        "desc": "A dietary card makes the restriction and cross-contact needs visible to the person preparing the meal."
-      },
-      {
-        "title": "02 / Exchange",
-        "desc": "The person preparing the food can respond rather than simply read the card."
-      },
-      {
-        "title": "03 / Offline access",
-        "desc": "Offline access and no account keep the tool ready when connectivity is limited."
-      }
-    ],
-    "gallery": [
-      {
-        "src": './assets/work/celio-ios-site.png',
-        "caption": "Celio’s marketing website: iPhone positioning and home-screen mockup."
-      },
-      {
-        "src": './assets/work/celio-ios-exchange.png',
-        "caption": "The marketing site’s exchange section: a walkthrough of the two-way interaction."
-      }
-    ]
-  },
-  {
-    "id": "north-star",
-    "code": "CS-05",
-    "title": "North Star",
-    "year": "2026",
-    "status": "Live demo",
-    "disciplines": [
-      "Human-AI Interaction",
-      "Research Methods",
-      "Full-Stack"
-    ],
-    "thumb": './assets/work/north-star-hero.png',
-    "hero": './images/north-star-hero.png',
-    "heroAlt": "North Star landing screen",
-    "heroCaption": "North Star’s landing screen. Participants pick a professional scenario and work through four stages.",
-    "liveUrl": "https://north-star-prototype.up.railway.app",
-    "liveLabel": "Live demo",
-    "repoUrl": "https://github.com/manyworldss/Project-North-Star",
-    "caseStudyUrl": "north-star.html",
-    "galleryTitle": "Screens",
-    "blurb": "A platform I built to measure automation bias: how often people change a correct answer after an AI confidently gives them a wrong one.",
-    "sections": {
-      "Problem": "AI evaluation is almost entirely about the model. Benchmarks measure what a model gets right, but nobody measures what happens to the person on the other side. I kept catching myself agreeing with AI answers I hadn’t checked, and I wanted to know if that was just me or something I could measure.",
-      "Constraints": [
-        "The AI has to be wrong the same way for every participant, or the results can’t be compared.",
-        "The wrong answer has to sound believable. An obviously wrong answer is easy to reject.",
-        "Scenarios need to match roles that already lean on AI every day."
-      ],
-      "Approach": "Participants go through four stages. They make their own call first, then see a confident AI recommendation that is deliberately wrong, then make a final decision, and then rate their trust in the AI and their confidence on a 1–7 scale. I used pre-written AI responses instead of a live model, the same way aviation simulation studies use scripted failures. Each scenario pairs a role with a bias: metric fixation for UX, statistical authority for data analysis, tool deference for engineering, risk framing for security, and efficiency framing for recruiting.",
-      "Outcome": "A working proof of concept with a FastAPI backend, a Next.js frontend, and PostgreSQL, deployed on Railway. Each stage writes to the database, so abandoned sessions still show up in the data. A results dashboard shows trust and confidence across scenarios.",
-      "Lessons Learned": "Building an evaluation platform is different from building a product. The order of the stages, the rating scale, and using scripted answers were research decisions as much as technical ones. That overlap is where I want to work."
-    },
-    "meta": [
-      {
-        "k": "Role",
-        "v": "Research design · Development"
-      },
-      {
-        "k": "Method",
-        "v": "4-stage decision flow · 1–7 trust and confidence ratings"
-      },
-      {
-        "k": "Scenarios",
-        "v": "UX · Data analysis · Engineering · Security · Recruiting"
-      },
-      {
-        "k": "Status",
-        "v": "Proof of concept · live demo"
-      }
-    ],
-    "stack": [
-      "Python",
-      "FastAPI",
-      "Next.js",
-      "PostgreSQL"
-    ],
-    "insights": [
-      {
-        "title": "01 / Baseline first",
-        "desc": "People answer before they see the AI, so any change afterward can be traced to the AI’s input."
-      },
-      {
-        "title": "02 / Scripted, not live",
-        "desc": "Every participant sees the same wrong answer. A live model would vary and break the comparison."
-      },
-      {
-        "title": "03 / Believably wrong",
-        "desc": "Each AI response wraps a real fact in flawed reasoning, which is what makes it hard to push back on."
-      }
-    ],
-    "gallery": [
-      {
-        "src": './images/north-star-scenarios.png',
-        "caption": "Scenario selection: five roles, each built around a different bias."
-      },
-      {
-        "src": './images/north-star-results.png',
-        "caption": "Results dashboard: trust and confidence ratings across scenarios."
-      }
-    ]
-  },
-  {
-    "id": "runa",
-    "code": "NEXT",
-    "title": "Runa",
-    "year": "In progress",
-    "upcoming": true,
-    "disciplines": [
-      "macOS",
-      "Writing",
-      "Human-Centered Design"
-    ],
-    "blurb": "A Mac app I am exploring to help people organize their thoughts, write in their own voice, and manage their time and priorities.",
-    "sections": {
-      "Problem": "Runa started with a problem I had myself. I wanted help organizing my thoughts and writing more efficiently without losing my own voice. I am now exploring how that same idea could extend to managing my time and priorities.",
-      "Constraints": [
-        "No outside data collection or tracking, ever.",
-        "No screen monitoring, keystroke logging, browser history, or tracking of other applications.",
-        "Personalization is limited to information the user gives Runa and activity inside Runa.",
-        "Any in-app behavioral data must be transparent, controllable, and useful to the user.",
-        "No diagnosis or claims of treating ADHD."
-      ],
-      "Approach": "I am exploring a native Mac app that learns from writing samples and helps with outlining, editing, tasks, and reminders. I want the person using it to remain responsible for the ideas and writing. I am still working through the design, so these are planned features rather than released functionality."
-    },
-    "meta": [
-      {
-        "k": "Status",
-        "v": "In progress · Concept and product direction"
-      },
-      {
-        "k": "Platform",
-        "v": "Native Mac companion"
-      },
-      {
-        "k": "Focus",
-        "v": "Writing · Priorities · Intentional use of time"
-      },
-      {
-        "k": "Data boundary",
-        "v": "User-provided information and activity inside Runa only"
-      }
-    ],
-    "photoSlots": [
-      "Runa / writing experience",
-      "Runa / priorities and workload"
-    ],
-    "status": "In progress",
-    "insights": [
-      {
-        "title": "01 / Keep the author in charge",
-        "desc": "Learn from writing examples and offer scaffolding while leaving the creative and intellectual work to the person."
-      },
-      {
-        "title": "02 / Tasks and priorities",
-        "desc": "Explore how tasks, reminders, and workload information can help people decide what to work on next."
-      },
-      {
-        "title": "03 / Keep boundaries visible",
-        "desc": "No outside tracking. Any in-app behavioral data must be transparent, controllable, and useful."
-      }
-    ]
-  }
-];
-Object.assign(window, { WORK });
-
-</script>
-<script type="text/babel">
-/* ============================================================
-   Portfolio — section content + console composition.
-   Home is the console; every channel opens its own screen,
-   framed by the same shell and LCD banner.
-   Case-study records live in work.jsx.
-   ============================================================ */
-const { useState: useAppState } = React;
-
-function AboutContent() {
-  return (
-    <div>
-      <div className="about-grid">
-        <div className="about-intro">
-          <p>
-            My background is in software development and technical systems, and I study Human Factors Psychology at Embry-Riddle. I’m interested in understanding how people use technology and applying what I learn to the software I build.
-          </p>
-          <p>
-            I joined Birk Aerosystems as an engineering intern and have since shifted toward developing internal software. I currently build tools to automate manual processes and make quality and engineering work easier for the team.
-          </p>
-        </div>
-        <div className="spec-sheet">
-          {[
-            ['Education', 'B.S. Human Factors Psychology (STEM) · Embry-Riddle Aeronautical University · Expected March 2028 · GPA 3.7/4.0'],
-            ['Coursework', 'HCI · Cognitive Systems Engineering · Research Methods · Technical Writing · HFES member'],
-            ['Focus', 'Human-AI interaction · evaluation methodology · user research · technical systems'],
-            ['Toolkit', 'Interviews · surveys · usability testing · heuristic evaluation · A/B testing · rubric design · Python · PowerShell · Swift / SwiftUI · React / TypeScript'],
-          ].map(([k,v])=>(
-            <div key={k} className="spec">
-              <div className="console-label">{k}</div>
-              <div>{v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <section className="experience-list" aria-labelledby="experience-heading">
-        <p className="console-label">Experience</p>
-        <h2 id="experience-heading">Where I’ve worked</h2>
-        {[
-          ['Birk Aerosystems', 'Engineering Intern, Aerospace Interiors', 'Oct. 2026 – Present', 'Built an internal audit tool for 12 staff at two sites, a supplier certification tracker with automated renewal reminders, a FastAPI and PyMuPDF drawing-review app for human verification, and five custom private jet interior components in CATIA.'],
-          ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct. 2025 – Oct. 2026', 'Evaluated 500+ AI outputs weekly. Built an interaction bug taxonomy adopted by a 12-person team and wrote seven communication rubrics used by hundreds of contractors.'],
-          ['Prox', 'UX Engineer · Contract', 'Apr. 2026 – June 2026', 'Research with 250–300 monthly users informed a 12-screen onboarding flow. Sign-ups rose 30–40%, with 500+ users onboarded. Shipped SwiftUI features and extended the iOS design system.'],
-          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug. 2023 – Sept. 2025', 'Synthesized 50+ customer conversations and support tickets. Onboarding changes cut related support requests by 35%; helped trace and fix a six-second signup delay in Django.'],
-          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec. 2022', 'Cut device setup from two hours to under 20 minutes for 150+ annual hires. Updated 200+ polling devices and delivered 20+ statewide election technology sessions to 300+ attendees.'],
-        ].map(([company,role,period,description],i)=><Reveal as="article" key={company} delay={i*70} y="12px"><span className="experience-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><div className="experience-head"><h3>{company}</h3><span>{period}</span></div><p className="experience-role">{role}</p><p>{description}</p></div></Reveal>)}
-      </section>
-    </div>
-  );
-}
-
-const CONTACT_EMAIL = 'raphealsuberusca@gmail.com';
-
-function ContactContent({ onOpen }) {
-  const [copied, setCopied] = useAppState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
-    } catch (e) {
-      // Clipboard blocked: select the address so it can be copied by hand.
-      const el = document.getElementById('contact-email');
-      const range = document.createRange(); range.selectNodeContents(el);
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    }
-  };
-  const roles = ['Software Engineering', 'Human Factors Engineering', 'UX Research', 'Product Design', 'Human-Systems Integration'];
-  return (
-    <div className="contact-grid">
-      <div className="lcd-screen lcd-live contact-card">
-        <div className="lcd-status"><span>Player 2</span><span><Led />Ready</span></div>
-        <div className="contact-card-body">
-          <p className="console-label">Open to roles in</p>
-          <ul className="role-list">{roles.map((r, i) => <li key={r} className="pop-in" style={{ '--i': i }}>{r}</li>)}</ul>
-          <p className="console-label">Email me</p>
-          <p id="contact-email" className="contact-email">{CONTACT_EMAIL}</p>
-          <div className="contact-actions">
-            <a className="start-button" href={'mailto:' + CONTACT_EMAIL}><span className="press" aria-hidden="true">▶</span> Send an email</a>
-            <button className="start-button ghost" onClick={copy}>{copied ? '✓ Copied' : 'Copy address'}</button>
-          </div>
-          <span role="status" className="sr-only">{copied ? 'Email address copied' : ''}</span>
-        </div>
-      </div>
-      <div className="contact-side">
-        <a className="contact-tile" href="https://www.linkedin.com/in/raphealsuber/" target="_blank" rel="noopener">
-          <span className="console-label">LinkedIn</span><strong>in/raphealsuber</strong><b aria-hidden="true">↗</b>
-        </a>
-        <a className="contact-tile" href="https://github.com/manyworldss" target="_blank" rel="noopener">
-          <span className="console-label">GitHub</span><strong>manyworldss</strong><b aria-hidden="true">↗</b>
-        </a>
-        <button className="contact-tile" onClick={() => onOpen('work')}>
-          <span className="console-label">Case studies</span><strong>See the work first</strong><b aria-hidden="true">→</b>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* ---- Banner sprites: one small ASCII loop per channel ---- */
-const bannerPad = (s, w) => s + ' '.repeat(Math.max(0, w - s.length));
-
-/* Case studies: a cartridge drops into the console, loads, and ejects. */
-function cartridgeFrames() {
-  const labels = WORK.filter((w) => !w.upcoming).map((w) => w.code.replace('-', '').slice(0, 4));
-  const blank = ' '.repeat(20), out = [];
-  labels.forEach((label) => {
-    const cart = ['     .--------.     ', '     |  ____  |     ', '     | |' + label + '| |     ', "     '--------'     "];
-    const frame = (y, msg) => {
-      const rows = [blank, blank, blank, blank];
-      cart.forEach((line, j) => { if (y + j < 4) rows[y + j] = line; });
-      rows.push(' ___[__________]___ ', '|' + ' '.repeat(18) + '|', '| ' + bannerPad(msg, 16) + ' |', '|' + '_'.repeat(18) + '|');
-      return rows.join('\n');
-    };
-    out.push(frame(0, '> INSERT'), frame(0, '> INSERT'), frame(1, '> INSERT'), frame(2, '> INSERT'), frame(3, '> INSERT'));
-    for (let k = 0; k <= 4; k++) out.push(frame(3, 'LOAD [' + '#'.repeat(k) + ' '.repeat(4 - k) + ']'));
-    out.push(frame(3, '> START'), frame(3, ''), frame(3, '> START'), frame(3, '> START'));
-    out.push(frame(2, '  EJECT'), frame(1, '  EJECT'), frame(0, '  EJECT'));
-  });
-  return out;
-}
-
-/* About: player one walks to the star while the XP bar fills, then levels up. */
-function walkerFrames() {
-  const out = [];
-  const scene = (head, x, arms, legs, xp, top) => [
-    bannerPad(top, 20), head, bannerPad(' '.repeat(x) + arms, 20), bannerPad(' '.repeat(x) + legs, 20),
-    ' ' + '='.repeat(18) + ' ', bannerPad(' XP [' + '#'.repeat(xp) + '-'.repeat(12 - xp) + ']', 20),
-  ].join('\n');
-  for (let x = 1; x <= 15; x++) {
-    const head = bannerPad(' '.repeat(x) + ' o ', 20).split('');
-    if (x < 15) head[17] = '*';
-    out.push(scene(head.join(''), x, '/|\\', x % 2 ? '/ \\' : ' | ', Math.round(((x - 1) / 14) * 12), ' PLAYER 1'));
-  }
-  for (let b = 0; b < 5; b++) {
-    out.push(scene(bannerPad(' '.repeat(15) + '\\o/', 20), 15, ' | ', '/ \\', 12, b % 2 ? ' PLAYER 1' : ' PLAYER 1  LEVEL UP!'));
-  }
-  return out;
-}
-
-/* Currently: equalizer bars. */
-function equalizerFrames() {
-  const out = [];
-  for (let f = 0; f < 24; f++) {
-    const h = [0, 1, 2, 3, 4, 5, 6].map((i) => 1 + Math.round(4 * Math.abs(Math.sin(f * 0.55 + i * 1.7) * Math.cos(f * 0.21 + i * 0.6))));
-    const rows = [];
-    for (let r = 5; r >= 1; r--) rows.push(h.map((v) => (v >= r ? '##' : '  ')).join(' '));
-    rows.push('-'.repeat(20));
-    out.push(rows.join('\n'));
-  }
-  return out;
-}
-
-/* Contact: an envelope sends out a signal, with a blinking prompt. */
-function signalFrames() {
-  const env = [' .--------. ', ' |\\      /| ', " | '.__.' | ", " '--------' "];
-  const out = [];
-  for (let f = 0; f < 8; f++) {
-    const waves = [0, 1, 2].map((i) => (i < Math.min(f, 3) ? ')  ' : '   ')).join('');
-    out.push([env[0], env[1] + ' ' + waves, env[2] + ' ' + waves, env[3], f % 2 ? '' : ' > PRESS START']
-      .map((r) => bannerPad(r, 22)).join('\n'));
-  }
-  return out;
-}
-
-const BANNER_ART = {
-  work:      { frames: cartridgeFrames(), fps: 5 },
-  about:     { frames: walkerFrames(),    fps: 6 },
-  currently: { frames: equalizerFrames(), fps: 6 },
-  contact:   { frames: signalFrames(),    fps: 4 },
-};
-
-function SectionView({ channel, label, title, intro, status = 'Ready', art, onBack, children }) {
-  // The intro prints in once the title has finished typing.
-  const printDelay = 180 + title.length * 55 + 120;
-  return (
-    <div className="rs-viewin section-view">
-      <div className="rs-viewin-1 section-topbar">
-        <button data-hot onClick={onBack} className="rs-back"><span aria-hidden="true">←</span> Console</button>
-      </div>
-      <header className="rs-viewin-2 screen-shell">
-        <div className="handheld-rim"><span><i /> Rapheal Suber / Portfolio</span><span>CH {channel} / 04</span></div>
-        <div className="lcd-screen lcd-live screen-banner">
-          <div className="lcd-status"><span>CH {channel} / {label}</span><span><Led />{status}</span></div>
-          <div className="banner-body">
-            <div>
-              <h1><TypeOn text={title} /></h1>
-              {intro && <p className="banner-intro" style={{ '--print-delay': printDelay + 'ms' }}>{intro}</p>}
-            </div>
-            {art && <AsciiLoop className="banner-art" frames={art.frames} fps={art.fps} />}
-          </div>
-        </div>
-      </header>
-      <div className="rs-viewin-3">{children}</div>
-      <style>{`
+             .                 +                    .`;function AsciiScene({className=''}){return React.createElement("pre",{"aria-hidden":"true",className:'ascii-scene '+className},ASCII_WORLD);}const RW=160,RH=100,PAD_H=18,PAD_W=3,BALL=3,PAD_X=6,WIN_AT=5;const pad2=n=>String(n).padStart(2,'0');function RallyGame({onOpen}){const reduced=React.useMemo(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches,[]);const idle=reduced?'still':'demo';const[mode,setMode]=useStateS('boot');const[score,setScore]=useStateS([0,0]);const[hint,setHint]=useStateS(false);const wrap=React.useRef(null),canvas=React.useRef(null);const keys=React.useRef({up:false,down:false}),pointer=React.useRef(null);const start=()=>{setMode('play');wrap.current&&wrap.current.focus({preventScroll:true});};useEffectS(()=>{if(mode!=='boot')return;const t=setTimeout(()=>setMode(idle),1500);return()=>clearTimeout(t);},[mode]);useEffectS(()=>{if(mode!=='over')return;const t=setTimeout(()=>setMode(idle),15000);return()=>clearTimeout(t);},[mode]);useEffectS(()=>{if(mode!=='demo'&&mode!=='play')return;const human=mode==='play';const cv=canvas.current,ctx=cv.getContext('2d');const readColors=()=>{const cs=getComputedStyle(wrap.current);const v=(name,fallback)=>cs.getPropertyValue(name).trim()||fallback;return{bg:v('--screen','#b6c58e'),ink:v('--screen-ink','#253421'),mid:v('--screen-muted','#4a5b3b')};};let col=readColors();const themeWatch=new MutationObserver(()=>{col=readColors();});themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});let visible=true;const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;},{threshold:0.05});io.observe(cv);const rnd=(a,b)=>a+Math.random()*(b-a);const s={ly:RH/2-PAD_H/2,ry:RH/2-PAD_H/2,bx:0,by:0,vx:0,vy:0,speed:0,wait:0,err:[0,0],score:[0,0]};const aim=p=>{s.err[p]=rnd(-1,1)*PAD_H*(human&&p===1?0.6:0.68);};const serve=dir=>{s.bx=RW/2-BALL/2;s.by=rnd(RH*0.3,RH*0.7);s.speed=72;const a=rnd(-0.45,0.45);s.vx=Math.cos(a)*s.speed*dir;s.vy=Math.sin(a)*s.speed;s.wait=0.8;aim(dir>0?1:0);};const track=(y,p,dt,maxV)=>{const coming=p===0?s.vx<0:s.vx>0;const target=coming?s.by+BALL/2+s.err[p]-PAD_H/2:RH/2-PAD_H/2;const step=maxV*dt;return y+Math.max(-step,Math.min(step,target-y));};const clampY=y=>Math.max(0,Math.min(RH-PAD_H,y));const hit=(py,dirOut)=>{const rel=Math.max(-1,Math.min(1,(s.by+BALL/2-(py+PAD_H/2))/(PAD_H/2)));const a=rel*0.95;s.speed=Math.min(s.speed*1.07,175);s.vx=Math.cos(a)*s.speed*dirOut;s.vy=Math.sin(a)*s.speed;aim(dirOut>0?1:0);};serve(Math.random()<0.5?-1:1);setScore([0,0]);const step=dt=>{if(human){if(pointer.current!=null)s.ly+=(pointer.current-PAD_H/2-s.ly)*Math.min(1,dt*18);if(keys.current.up)s.ly-=130*dt;if(keys.current.down)s.ly+=130*dt;}else s.ly=track(s.ly,0,dt,82);s.ry=track(s.ry,1,dt,human?74:82);s.ly=clampY(s.ly);s.ry=clampY(s.ry);if(s.wait>0){s.wait-=dt;return;}s.bx+=s.vx*dt;s.by+=s.vy*dt;if(s.by<0){s.by=0;s.vy=Math.abs(s.vy);}if(s.by>RH-BALL){s.by=RH-BALL;s.vy=-Math.abs(s.vy);}const rx=RW-PAD_X-PAD_W;if(s.vx<0&&s.bx<=PAD_X+PAD_W&&s.bx+BALL>=PAD_X&&s.by+BALL>=s.ly&&s.by<=s.ly+PAD_H){s.bx=PAD_X+PAD_W;hit(s.ly,1);}if(s.vx>0&&s.bx+BALL>=rx&&s.bx<=rx+PAD_W&&s.by+BALL>=s.ry&&s.by<=s.ry+PAD_H){s.bx=rx-BALL;hit(s.ry,-1);}if(s.bx<-BALL*2||s.bx>RW+BALL){const scorer=s.bx<0?1:0;s.score[scorer]++;if(s.score[scorer]>=WIN_AT){if(human){setScore([...s.score]);setMode('over');return'stop';}s.score=[0,0];}setScore([...s.score]);serve(scorer===0?1:-1);}};const draw=ghost=>{ctx.globalAlpha=ghost?0.5:1;ctx.fillStyle=col.bg;ctx.fillRect(0,0,RW,RH);ctx.globalAlpha=1;ctx.fillStyle=col.mid;for(let y=2;y<RH;y+=7)ctx.fillRect(RW/2-1,y,1,3);ctx.fillStyle=col.ink;ctx.fillRect(PAD_X,Math.round(s.ly),PAD_W,PAD_H);ctx.fillRect(RW-PAD_X-PAD_W,Math.round(s.ry),PAD_W,PAD_H);if(s.wait<=0||Math.floor(s.wait*6)%2===0)ctx.fillRect(Math.round(s.bx),Math.round(s.by),BALL,BALL);};let raf=0,last=performance.now(),acc=0;const DT=1/120;const loop=now=>{raf=requestAnimationFrame(loop);const elapsed=Math.min(0.1,(now-last)/1000);last=now;if(!visible||document.hidden)return;acc+=elapsed;while(acc>=DT){acc-=DT;if(step(DT)==='stop'){cancelAnimationFrame(raf);draw(false);return;}}draw(!reduced);};draw(false);raf=requestAnimationFrame(loop);return()=>{cancelAnimationFrame(raf);themeWatch.disconnect();io.disconnect();};},[mode]);useEffectS(()=>{if(mode!=='play')return;setHint(true);const t=setTimeout(()=>setHint(false),3500);const map={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'};const down=e=>{if(e.key==='Escape'){setMode(idle);return;}const k=map[e.key];if(k){e.preventDefault();keys.current[k]=true;pointer.current=null;}};const up=e=>{const k=map[e.key];if(k)keys.current[k]=false;};addEventListener('keydown',down);addEventListener('keyup',up);return()=>{clearTimeout(t);removeEventListener('keydown',down);removeEventListener('keyup',up);keys.current={up:false,down:false};pointer.current=null;};},[mode]);const onPointer=e=>{if(mode!=='play')return;const r=canvas.current.getBoundingClientRect();pointer.current=(e.clientY-r.top)/r.height*RH;};const human=mode==='play'||mode==='over';const won=score[0]>=WIN_AT;const caption={boot:'Loading Rally…',demo:'Demo · press start to play',still:'Rally · a tiny paddle game',play:'You are the left paddle',over:'Thanks for playing'}[mode];return React.createElement("div",{className:'rally rally-'+mode,ref:wrap,tabIndex:-1,onKeyDown:e=>{if(mode==='demo'&&e.key==='Enter'&&e.target===wrap.current)start();}},React.createElement("div",{className:"rally-hud","aria-hidden":"true"},React.createElement("span",null,human?'You':'CPU'," ",React.createElement("b",null,pad2(score[0]))),React.createElement("span",null,mode==='play'?'First to '+WIN_AT:'Rally'),React.createElement("span",null,React.createElement("b",null,pad2(score[1]))," CPU")),React.createElement("div",{className:"rally-screen"},React.createElement("canvas",{ref:canvas,width:RW,height:RH,role:"img","aria-label":mode==='play'?'Rally game in progress. Use the arrow keys or drag to move your paddle. Press Escape to quit.':'Rally, a small paddle game, playing a demo on the console screen.',onPointerMove:onPointer,onPointerDown:onPointer,onClick:()=>{if(mode==='demo')start();}}),(mode==='boot'||mode==='still')&&React.createElement("div",{className:"rally-cover"},React.createElement(AsciiScene,null),mode==='boot'?React.createElement("span",{className:"rally-blink"},"Loading\u2026"):React.createElement("button",{className:"rally-btn",onClick:start},"\u25B6 Play a quick game")),mode==='demo'&&React.createElement("div",{className:"rally-overlay rally-overlay-demo"},React.createElement("button",{className:"rally-btn rally-blink",onClick:start},"\u25B6 Press start")),mode==='play'&&hint&&React.createElement("div",{className:"rally-hint","aria-hidden":"true"},"\u2191 \u2193 or drag \xB7 Esc to quit"),mode==='over'&&React.createElement("div",{className:"rally-overlay rally-end",role:"status"},React.createElement("p",{className:"rally-title"},won?'You win!':'Game over'),React.createElement("p",{className:"rally-score"},pad2(score[0])," : ",pad2(score[1])),React.createElement("p",{className:"rally-continue"},"Continue?"),React.createElement("div",{className:"rally-actions"},React.createElement("button",{className:"rally-btn",onClick:()=>onOpen('work')},"\u25B6 See my work"),React.createElement("button",{className:"rally-btn rally-btn-ghost",onClick:start},"\u21BB Play again")))),React.createElement("div",{className:"rally-caption"},React.createElement("span",null,caption),mode!=='over'&&React.createElement("button",{className:"rally-link",onClick:()=>onOpen('work')},"Case studies \u2192")));}const START_WITH=['birk','prox','runa'];function Hero({onOpen}){const featured=START_WITH.map(id=>WORK.find(w=>w.id===id));return React.createElement("section",{className:"console-home"},React.createElement("div",{className:"console-topline"},React.createElement("span",null,"RS / PERSONAL SYSTEM"),React.createElement("span",null,"DESIGN \xB7 RESEARCH \xB7 BUILD")),React.createElement("div",{className:"handheld"},React.createElement("div",{className:"handheld-rim"},React.createElement("span",null,React.createElement("i",null)," UX / PRODUCT / HUMAN FACTORS"),React.createElement("span",null,"4 CHANNELS")),React.createElement("div",{className:"lcd-screen"},React.createElement("div",{className:"lcd-status"},React.createElement("span",null,"PLAYER 01"),React.createElement("span",null,React.createElement(Led,null),"SYSTEM READY")),React.createElement("div",{className:"lcd-content"},React.createElement("div",{className:"lcd-copy"},React.createElement("p",{className:"console-label"},"Hello, I'm"),React.createElement("h1",null,"Rapheal",React.createElement("br",null),"Suber",React.createElement("span",{className:"pixel-cursor"},"_")),React.createElement("p",{className:"lcd-role"},"UX engineer and product designer."),React.createElement("p",{className:"lcd-intro"},"I learn how people actually work, design around it, and build it myself. My background is in human factors."),React.createElement("button",{className:"start-button",onClick:()=>onOpen('work')},React.createElement("span",{className:"press","aria-hidden":"true"},"\u25B6")," SEE MY WORK")),React.createElement("nav",{className:"lcd-featured","aria-label":"Start with these projects"},featured.map(w=>React.createElement("a",{key:w.id,href:w.caseStudyUrl},React.createElement("strong",null,w.title),React.createElement("span",null,w.short),React.createElement("b",{"aria-hidden":"true"},"\u2192")))),React.createElement("div",{className:"lcd-art"},React.createElement(RallyGame,{onOpen:onOpen})))),React.createElement("div",{className:"console-controls"},React.createElement("div",{className:"d-pad","aria-hidden":"true"},"\u271A"),React.createElement("nav",{"aria-label":"Portfolio channels",className:"channel-buttons"},CHANNELS.map(([id,num,label])=>React.createElement("button",{key:id,onClick:()=>onOpen(id)},React.createElement("span",null,num),label,React.createElement("b",{"aria-hidden":"true"},"\u2197")))),React.createElement("div",{className:"speaker","aria-hidden":"true"},"/////"))),React.createElement("div",{className:"console-home-foot"},React.createElement("span",null,"DESIGNED AND BUILT BY ME"),React.createElement("a",{href:"https://github.com/manyworldss",target:"_blank",rel:"noopener"},"GITHUB \u2197")));}function PrimaryBtn({children,onClick}){return React.createElement("button",{className:"console-button",onClick:onClick},children," \u2192");}function CaseStudies({items}){const rail=React.useRef(null);const[active,setActive]=useStateS(0);useEffectS(()=>{const node=rail.current;if(!node)return;const media=window.matchMedia('(prefers-reduced-motion: reduce)');let raf=0;const update=()=>{raf=0;const cards=[...node.children];let nearest=0,distance=Infinity;cards.forEach((card,i)=>{const delta=card.offsetLeft-node.offsetLeft-node.scrollLeft;const d=Math.abs(delta);if(d<distance){distance=d;nearest=i;}if(!media.matches)card.style.setProperty('--card-px',Math.max(-14,Math.min(14,delta*.025))+'px');});setActive(nearest);};const scroll=()=>{if(!raf)raf=requestAnimationFrame(update);};node.addEventListener('scroll',scroll,{passive:true});update();return()=>{cancelAnimationFrame(raf);node.removeEventListener('scroll',scroll);};},[]);const select=i=>{const node=rail.current;const card=node.children[Math.max(0,Math.min(items.length-1,i))];node.scrollTo({left:card.offsetLeft-node.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};return React.createElement("section",{id:"work",className:"project-library"},React.createElement("div",{className:"library-toolbar"},React.createElement("span",{className:"library-count"},"Cartridge ",React.createElement("span",{key:active,className:"flick"},pad2(active+1))," / ",pad2(items.length)),React.createElement("div",null,React.createElement("button",{"aria-label":"Previous project",disabled:active===0,onClick:()=>select(active-1)},"\u2190"),React.createElement("button",{"aria-label":"Next project",disabled:active===items.length-1,onClick:()=>select(active+1)},"\u2192"))),React.createElement("div",{className:"cartridge-rail",ref:rail,role:"region","aria-label":"Case studies, scroll horizontally",tabIndex:"0",onKeyDown:e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));}}},items.map((item,i)=>React.createElement("article",{className:'cartridge cartridge-'+item.id+(i===active?' is-active':''),style:{'--i':i},key:item.id},React.createElement("div",{className:"cartridge-heading"},React.createElement("span",null,item.code),React.createElement("span",null,item.status),React.createElement("span",{"aria-hidden":"true"},"\u25A5")),React.createElement("div",{className:"cartridge-media"},React.createElement("img",{src:item.thumb,alt:"",width:"1400",height:"636",loading:i<2?'eager':'lazy'}),React.createElement("span",{className:"media-index","aria-hidden":"true"},pad2(i+1))),React.createElement("div",{className:"cartridge-copy"},React.createElement("div",{className:"console-label"},item.disciplines.join(' / ')),React.createElement("h2",null,item.title),React.createElement("p",null,item.blurb),React.createElement("a",{className:"console-button",href:item.caseStudyUrl,"aria-label":'Read the '+item.title+' case study'},"Read the case study \u2192"))))),React.createElement("div",{className:"library-bottom"},React.createElement("span",null,"Swipe, scroll, or use \u2190 \u2192"),React.createElement("div",{className:"library-dots"},items.map((it,i)=>React.createElement("button",{key:it.id,"aria-label":'Go to '+it.title,"aria-current":i===active?'true':undefined,onClick:()=>select(i)}))),React.createElement("span",{"aria-live":"polite"},items[active].title)));}function Footer({onOpen,current}){return React.createElement("footer",{className:"signoff"},React.createElement("div",{className:"lcd-screen lcd-live signoff-panel"},React.createElement("div",{className:"lcd-status"},React.createElement("span",null,"Next step"),React.createElement("span",null,React.createElement(Led,null),"Open to roles")),React.createElement("div",{className:"signoff-body"},React.createElement("div",null,React.createElement("h2",null,"Have a role or project in mind?"),React.createElement("p",null,"I'm looking for contract work now, and for human factors, UX and product design internships for summer 2027.")),React.createElement("div",{className:"signoff-actions"},React.createElement("button",{className:"start-button",onClick:()=>onOpen('contact')},React.createElement("span",{className:"press","aria-hidden":"true"},"\u25B6")," Get in touch"),current!=='work'&&React.createElement("button",{className:"start-button ghost",onClick:()=>onOpen('work')},"See case studies \u2192")))),React.createElement("div",{className:"signoff-foot"},React.createElement("span",null,"\xA9 2026 Rapheal Suber"),React.createElement("span",null,"Designed and built by me.")));}Object.assign(window,{Nav,Hero,CaseStudies,Footer,PrimaryBtn,CHANNELS});const{useState:useCurState}=React;const LINKS={film:t=>['Letterboxd','https://letterboxd.com/search/films/'+encodeURIComponent(t)+'/'],series:t=>['Rotten Tomatoes','https://www.rottentomatoes.com/search?search='+encodeURIComponent(t)],book:t=>['Goodreads','https://www.goodreads.com/search?q='+encodeURIComponent(t)],sound:t=>['Apple Music','https://music.apple.com/us/search?term='+encodeURIComponent(t)]};const MEDIUM_LABEL={film:'Film',series:'Series',book:'Book',sound:'Record'};const FEATURED=[{t:'Dune',by:'Denis Villeneuve',yr:'2021',m:'film',note:"The scale of the world is impressive, but the sound design and quieter scenes are just as interesting."},{t:'Akira',by:'Katsuhiro Otomo',yr:'1988',m:'film',note:"The animation and the way Neo-Tokyo is built are still impressive decades later."},{t:'Memories of Murder',by:'Bong Joon-ho',yr:'2003',m:'film',note:"A crime film that spends a great deal of time exploring uncertainty and the limitations of an investigation."},{t:'The Wire',by:'David Simon',yr:'2002',m:'series',note:"An interesting look at how institutions shape the decisions people make, even when they want to do the right thing."},{t:'Chernobyl',by:'Craig Mazin',yr:'2019',m:'series',note:"The series is particularly interesting from a human factors perspective, given the role of communication, authority, and equipment in the disaster."},{t:'The Brothers Karamazov',by:'Fyodor Dostoevsky',yr:'1880',m:'book',note:"The questions about morality, faith, and responsibility are what make this book interesting."},{t:'Meditations',by:'Marcus Aurelius',yr:'180',m:'book',note:"A collection of personal reflections on responsibility, judgment, and dealing with things outside our control."},{t:'To Pimp a Butterfly',by:'Kendrick Lamar',yr:'2015',m:'sound',note:"There is a great deal to unpack in the album, both musically and in the ideas Kendrick explores."},{t:'Hyperion',by:'Dan Simmons',yr:'1989',m:'book',note:"The book uses several different perspectives to tell one larger story. The structure itself is an interesting part of the experience."},{t:'Mindhunter',by:'Joe Penhall',yr:'2017',m:'series',note:"The interviews and the process of developing a research method are some of the most interesting parts of the series."}];const SHELF=[{t:'Parasite',m:'film'},{t:'Blade Runner',m:'film'},{t:'Pulp Fiction',m:'film'},{t:'The Thing',m:'film'},{t:'A Clockwork Orange',m:'film'},{t:'Get Out',m:'film'},{t:'Lawrence of Arabia',m:'film'},{t:'Casino Royale',m:'film'},{t:'Layer Cake',m:'film'},{t:'The Silence of the Lambs',m:'film'},{t:'Menace II Society',m:'film'},{t:'Boyz n the Hood',m:'film'},{t:'Sinners',m:'film'},{t:'The Holdovers',m:'film'},{t:'Drive My Car',m:'film'},{t:'Wind River',m:'film'},{t:'Beasts of No Nation',m:'film'},{t:'Inside Man',m:'film'},{t:'The Sopranos',m:'series'},{t:'Breaking Bad',m:'series'},{t:'Silicon Valley',m:'series'},{t:'Game of Thrones',m:'series'},{t:'Shrinking',m:'series'},{t:'Crime and Punishment',m:'book'},{t:'The Alchemist',m:'book'},{t:'Children of Blood and Bone',m:'book'},{t:'The Prince',m:'book'},{t:'The Miseducation of Lauryn Hill',m:'sound'},{t:'My Beautiful Dark Twisted Fantasy',m:'sound'},{t:'The College Dropout',m:'sound'},{t:'Tame Impala',m:'sound'},{t:'Anderson .Paak',m:'sound'},{t:'Kaytranada',m:'sound'},{t:'Steve Lacy',m:'sound'},{t:'The Roots',m:'sound'},{t:'Daft Punk',m:'sound'}];function dayIndex(){return Math.floor(Date.now()/86400000);}const npNoiseRow=n=>Array.from({length:n},()=>" .:'-=+*"[Math.random()*8|0]).join('');const REEL_PLUS=['  .-----.  ',' /   |   \\ ','|  --o--  |',' \\   |   / ',"  '-----'  "];const REEL_X=['  .-----.  ',' /  \\ /  \\ ','|    o    |',' \\  / \\  / ',"  '-----'  "];function filmFrames(){const out=[];for(let f=0;f<6;f++){const reel=f%2?REEL_X:REEL_PLUS;const rows=reel.map((r,i)=>r+(i===2?'--':'  ')+r);const strip='[] '.repeat(10).slice(f%3,f%3+23);rows.push(' '+'_'.repeat(23),'|'+strip+'|','|'+'_'.repeat(23)+'|');out.push(rows.join('\n'));}return out;}function seriesFrames(){const top=['        \\      /','         \\    /','  .-------\\--/-------.','  | .--------------. |'];const bottom=["  | '--------------' |","  '------------------'"];const tv=(a,b)=>[...top,'  | |'+a+'| |','  | |'+b+'| |',...bottom].join('\n');const marquee='  NOW SHOWING  *  EPISODE 01  *';const out=[];for(let f=0;f<26;f++){const a=(marquee+marquee).slice(f%marquee.length,f%marquee.length+14);const p=f<=13?f:26-f;out.push(tv(a,' '.repeat(p)+'o'+' '.repeat(13-p)));}for(let f=0;f<3;f++)out.push(()=>tv(npNoiseRow(14),npNoiseRow(14)));return out;}function bookFrames(){const line=k=>'  '+'='.repeat(k)+'~'.repeat(7-k)+'  ';const book=(L,R,Lb='___________',Rb='___________')=>['   ___________ ___________',...[0,1,2].map(r=>'  |'+L[r]+'|'+R[r]+'|'),'  |'+Lb+'|'+Rb+'|'].join('\n');const fresh=[0,1,2].map(()=>line(0)),done=[0,1,2].map(()=>line(7));const out=[book(fresh,fresh),book(fresh,fresh)];for(let row=0;row<6;row++){for(const k of[2,4,6,7]){const read=r=>line(r<row?7:r===row?k:0);out.push(book([0,1,2].map(read),[3,4,5].map(read)));}}for(const w of[9,6,3,1]){out.push(book(done,fresh.map(t=>' '.repeat(w-1)+'|'+t.slice(w)),undefined,'_'.repeat(w-1)+'|'+'_'.repeat(11-w)));}for(const w of[3,6,9]){out.push(book(done.map(t=>t.slice(0,11-w)+'|'+' '.repeat(w-1)),fresh,'_'.repeat(11-w)+'|'+'_'.repeat(w-1)));}return out;}const RECORD=["      .-------.","    .'  .---.  '.","   /   / .-. \\   \\","  |   | ( o ) |   |","   \\   \\ '-' /   /","    '.  '---'  .'","      '-------'"];const GROOVE=[[1,13],[2,15],[3,16],[4,15],[5,13],[5,7],[4,5],[3,4],[2,5],[1,7]];function soundFrames(){return GROOVE.map((_,f)=>{const rows=RECORD.map(r=>r.split(''));for(const[r,c]of[GROOVE[f],GROOVE[(f+5)%GROOVE.length]])rows[r][c]='*';return rows.map(r=>r.join('')).join('\n');});}const MEDIUM_FRAMES={film:filmFrames(),series:seriesFrames(),book:bookFrames(),sound:soundFrames()};const npFrameText=fr=>typeof fr==='function'?fr():fr;function NowPlayingArt({medium,pickKey}){const ref=React.useRef(null);const[tick,reduced]=useTicker(ref,7);const frames=MEDIUM_FRAMES[medium];const tuned=React.useRef({key:pickKey,at:0});if(tuned.current.key!==pickKey)tuned.current={key:pickKey,at:tick};const since=tick-tuned.current.at,TUNE=4;const text=reduced?npFrameText(frames[0]):since<TUNE?asciiNoise(npFrameText(frames[0])):npFrameText(frames[(since-TUNE)%frames.length]);return React.createElement("pre",{ref:ref,"aria-hidden":"true",className:"ascii-scene np-art"},text);}const pad2c=n=>String(n).padStart(2,'0');function Currently(){const[roll,setRoll]=useCurState(0);const seed=dayIndex()+roll;const pick=seed%FEATURED.length;const feat=FEATURED[pick];const shelf=[];for(let i=0;i<7;i++)shelf.push(SHELF[(seed*3+i*5)%SHELF.length]);const[fLabel,fHref]=LINKS[feat.m](feat.t);return React.createElement("section",{id:"currently",className:"now-playing"},React.createElement("div",{className:"np-feature"},React.createElement("a",{className:"lcd-screen lcd-live np-screen",href:fHref,target:"_blank",rel:"noopener","aria-label":'Open '+feat.t+' in '+fLabel},React.createElement("div",{className:"lcd-status"},React.createElement("span",null,React.createElement(Led,null)," Now playing \xB7 ",MEDIUM_LABEL[feat.m]),React.createElement("span",null,feat.yr)),React.createElement(NowPlayingArt,{medium:feat.m,pickKey:seed}),React.createElement("div",{className:"np-title"},React.createElement(Scramble,{text:feat.t})),React.createElement("div",{className:"np-by"},feat.by),React.createElement("div",{className:"lcd-bottom"},React.createElement("span",null,"Pick ",pad2c(pick+1)," / ",pad2c(FEATURED.length)),React.createElement("span",null,fLabel," \u2197"))),React.createElement("div",{className:"np-note np-swap",key:seed},React.createElement("p",{className:"console-label"},"Why it stays with me"),React.createElement("h2",null,feat.t),React.createElement("p",{className:"np-meta"},feat.by," \xB7 ",MEDIUM_LABEL[feat.m]," \xB7 ",feat.yr),React.createElement("p",{className:"np-quote"},feat.note),React.createElement("div",{className:"np-actions"},React.createElement("a",{className:"console-button",href:fHref,target:"_blank",rel:"noopener"},"Open in ",fLabel," \u2197"),React.createElement("button",{className:"console-button",onClick:()=>setRoll(r=>r+1)},React.createElement("span",{"aria-hidden":"true"},"\u21BB")," Shuffle")))),React.createElement("div",{className:"np-shelf"},React.createElement("p",{className:"console-label"},"Also on the shelf"),React.createElement("ol",null,shelf.map((s,i)=>{const[lbl,href]=LINKS[s.m](s.t);return React.createElement(Reveal,{as:"li",key:seed+':'+s.t+i,delay:i*60,y:"10px"},React.createElement("a",{href:href,target:"_blank",rel:"noopener"},React.createElement("span",{className:"np-idx","aria-hidden":"true"},pad2c(i+1)),React.createElement("span",{className:"np-name"},s.t),React.createElement("span",{className:"np-medium"},MEDIUM_LABEL[s.m]),React.createElement("span",{className:"np-src"},lbl," \u2197")));}))));}Object.assign(window,{Currently});const{useState:useAppState}=React;function AboutContent(){return React.createElement("div",null,React.createElement("div",{className:"about-grid"},React.createElement("div",{className:"about-intro"},React.createElement("p",null,"I\u2019m a UX engineer and product designer studying Human Factors Psychology at Embry-Riddle. I like the look and feel of a product, and I care just as much about whether it works for the person using it."),React.createElement("p",null,"Most recently I designed and built internal tools for an aerospace company, including one that non-technical staff use at two sites.")),React.createElement("div",{className:"spec-sheet"},[['Focus','UX engineering · product design · human factors · human-AI interaction'],['Design','Figma · prototyping · design systems · accessibility'],['Research','Interviews · surveys · usability testing · heuristic evaluation · rubric design'],['Build','React / TypeScript · Swift / SwiftUI · HTML and CSS · Python'],['Education','B.S. Human Factors Psychology (STEM) · Embry-Riddle Aeronautical University · Expected March 2028 · GPA 3.7/4.0'],['Coursework','HCI · Cognitive Systems Engineering · Research Methods · Technical Writing · HFES member']].map(([k,v])=>React.createElement("div",{key:k,className:"spec"},React.createElement("div",{className:"console-label"},k),React.createElement("div",null,v))))),React.createElement("section",{className:"experience-list","aria-labelledby":"experience-heading"},React.createElement("p",{className:"console-label"},"Experience"),React.createElement("h2",{id:"experience-heading"},"Where I\u2019ve worked"),[['Birk Aerosystems','Software Engineer · Contract','Nov 2026 – Dec 2026','Designed and built Birk Metrics, an audit preparation tool for quality staff at two sites. I also built a supplier survey tool and an offline project board for hardware engineers.'],['Handshake AI','AI Evaluation Specialist · Contract','Oct 2025 – Oct 2026','Evaluated 500+ AI-generated interfaces and reasoning tasks. Built an interaction bug taxonomy adopted by a 12 person team and wrote seven communication rubrics used by hundreds of contractors.'],['Prox','UX Engineer · Contract','Apr 2026 – June 2026','Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. Worked directly with the founder and the development team.'],['Wazzle AI','Software Engineer · Part Time','Aug 2023 – Sept 2025','Used customer conversations and support tickets to improve onboarding, which cut related support requests by 35%.'],['Greenville County','Technical Support Engineer','June 2018 – Dec 2022','Cut device setup for new hires from two hours to under 20 minutes, and taught election technology to more than 300 people.']].map(([company,role,period,description],i)=>React.createElement(Reveal,{as:"article",key:company,delay:i*70,y:"12px"},React.createElement("span",{className:"experience-index","aria-hidden":"true"},String(i+1).padStart(2,'0')),React.createElement("div",null,React.createElement("div",{className:"experience-head"},React.createElement("h3",null,company),React.createElement("span",null,period)),React.createElement("p",{className:"experience-role"},role),React.createElement("p",null,description))))));}const CONTACT_EMAIL='raphealsuberusca@gmail.com';function ContactContent({onOpen}){const[copied,setCopied]=useAppState(false);const copy=async()=>{try{await navigator.clipboard.writeText(CONTACT_EMAIL);setCopied(true);setTimeout(()=>setCopied(false),2200);}catch(e){const el=document.getElementById('contact-email');const range=document.createRange();range.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);}};const roles=['UX Engineering','Product Design','Human Factors','Human-AI Interaction','UX Research'];return React.createElement("div",{className:"contact-grid"},React.createElement("div",{className:"lcd-screen lcd-live contact-card"},React.createElement("div",{className:"lcd-status"},React.createElement("span",null,"Player 2"),React.createElement("span",null,React.createElement(Led,null),"Ready")),React.createElement("div",{className:"contact-card-body"},React.createElement("p",{className:"console-label"},"Open to roles in"),React.createElement("ul",{className:"role-list"},roles.map((r,i)=>React.createElement("li",{key:r,className:"pop-in",style:{'--i':i}},r))),React.createElement("p",{className:"console-label"},"Email me"),React.createElement("p",{id:"contact-email",className:"contact-email"},CONTACT_EMAIL),React.createElement("div",{className:"contact-actions"},React.createElement("a",{className:"start-button",href:'mailto:'+CONTACT_EMAIL},React.createElement("span",{className:"press","aria-hidden":"true"},"\u25B6")," Send an email"),React.createElement("button",{className:"start-button ghost",onClick:copy},copied?'✓ Copied':'Copy address')),React.createElement("span",{role:"status",className:"sr-only"},copied?'Email address copied':''))),React.createElement("div",{className:"contact-side"},React.createElement("a",{className:"contact-tile",href:"https://www.linkedin.com/in/raphealsuber/",target:"_blank",rel:"noopener"},React.createElement("span",{className:"console-label"},"LinkedIn"),React.createElement("strong",null,"in/raphealsuber"),React.createElement("b",{"aria-hidden":"true"},"\u2197")),React.createElement("a",{className:"contact-tile",href:"https://github.com/manyworldss",target:"_blank",rel:"noopener"},React.createElement("span",{className:"console-label"},"GitHub"),React.createElement("strong",null,"manyworldss"),React.createElement("b",{"aria-hidden":"true"},"\u2197")),React.createElement("button",{className:"contact-tile",onClick:()=>onOpen('work')},React.createElement("span",{className:"console-label"},"Case studies"),React.createElement("strong",null,"See the work first"),React.createElement("b",{"aria-hidden":"true"},"\u2192"))));}const bannerPad=(s,w)=>s+' '.repeat(Math.max(0,w-s.length));function cartridgeFrames(){const labels=WORK.map(w=>w.code.replace('-','').slice(0,4));const blank=' '.repeat(20),out=[];labels.forEach(label=>{const cart=['     .--------.     ','     |  ____  |     ','     | |'+label+'| |     ',"     '--------'     "];const frame=(y,msg)=>{const rows=[blank,blank,blank,blank];cart.forEach((line,j)=>{if(y+j<4)rows[y+j]=line;});rows.push(' ___[__________]___ ','|'+' '.repeat(18)+'|','| '+bannerPad(msg,16)+' |','|'+'_'.repeat(18)+'|');return rows.join('\n');};out.push(frame(0,'> INSERT'),frame(0,'> INSERT'),frame(1,'> INSERT'),frame(2,'> INSERT'),frame(3,'> INSERT'));for(let k=0;k<=4;k++)out.push(frame(3,'LOAD ['+'#'.repeat(k)+' '.repeat(4-k)+']'));out.push(frame(3,'> START'),frame(3,''),frame(3,'> START'),frame(3,'> START'));out.push(frame(2,'  EJECT'),frame(1,'  EJECT'),frame(0,'  EJECT'));});return out;}function walkerFrames(){const out=[];const scene=(head,x,arms,legs,xp,top)=>[bannerPad(top,20),head,bannerPad(' '.repeat(x)+arms,20),bannerPad(' '.repeat(x)+legs,20),' '+'='.repeat(18)+' ',bannerPad(' XP ['+'#'.repeat(xp)+'-'.repeat(12-xp)+']',20)].join('\n');for(let x=1;x<=15;x++){const head=bannerPad(' '.repeat(x)+' o ',20).split('');if(x<15)head[17]='*';out.push(scene(head.join(''),x,'/|\\',x%2?'/ \\':' | ',Math.round((x-1)/14*12),' PLAYER 1'));}for(let b=0;b<5;b++){out.push(scene(bannerPad(' '.repeat(15)+'\\o/',20),15,' | ','/ \\',12,b%2?' PLAYER 1':' PLAYER 1  LEVEL UP!'));}return out;}function equalizerFrames(){const out=[];for(let f=0;f<24;f++){const h=[0,1,2,3,4,5,6].map(i=>1+Math.round(4*Math.abs(Math.sin(f*0.55+i*1.7)*Math.cos(f*0.21+i*0.6))));const rows=[];for(let r=5;r>=1;r--)rows.push(h.map(v=>v>=r?'##':'  ').join(' '));rows.push('-'.repeat(20));out.push(rows.join('\n'));}return out;}function signalFrames(){const env=[' .--------. ',' |\\      /| '," | '.__.' | "," '--------' "];const out=[];for(let f=0;f<8;f++){const waves=[0,1,2].map(i=>i<Math.min(f,3)?')  ':'   ').join('');out.push([env[0],env[1]+' '+waves,env[2]+' '+waves,env[3],f%2?'':' > PRESS START'].map(r=>bannerPad(r,22)).join('\n'));}return out;}const BANNER_ART={work:{frames:cartridgeFrames(),fps:5},about:{frames:walkerFrames(),fps:6},currently:{frames:equalizerFrames(),fps:6},contact:{frames:signalFrames(),fps:4}};function SectionView({channel,label,title,intro,status='Ready',art,onBack,children}){const printDelay=180+title.length*55+120;return React.createElement("div",{className:"rs-viewin section-view"},React.createElement("div",{className:"rs-viewin-1 section-topbar"},React.createElement("button",{"data-hot":true,onClick:onBack,className:"rs-back"},React.createElement("span",{"aria-hidden":"true"},"\u2190")," Console")),React.createElement("header",{className:"rs-viewin-2 screen-shell"},React.createElement("div",{className:"handheld-rim"},React.createElement("span",null,React.createElement("i",null)," Rapheal Suber / Portfolio"),React.createElement("span",null,"CH ",channel," / 04")),React.createElement("div",{className:"lcd-screen lcd-live screen-banner"},React.createElement("div",{className:"lcd-status"},React.createElement("span",null,"CH ",channel," / ",label),React.createElement("span",null,React.createElement(Led,null),status)),React.createElement("div",{className:"banner-body"},React.createElement("div",null,React.createElement("h1",null,React.createElement(TypeOn,{text:title})),intro&&React.createElement("p",{className:"banner-intro",style:{'--print-delay':printDelay+'ms'}},intro)),art&&React.createElement(AsciiLoop,{className:"banner-art",frames:art.frames,fps:art.fps})))),React.createElement("div",{className:"rs-viewin-3"},children),React.createElement("style",null,`
         /* The frame settles first, then the content rises under it,
            so the swap reads as a console changing channel. */
         @keyframes rsRise{ from{ opacity:0; transform:translate3d(0,26px,0); } to{ opacity:1; transform:none; } }
@@ -2695,96 +747,7 @@ function SectionView({ channel, label, title, intro, status = 'Ready', art, onBa
         @media (prefers-reduced-motion: reduce){
           .rs-viewin-1,.rs-viewin-2,.rs-viewin-3{ animation:none; }
         }
-      `}</style>
-    </div>
-  );
-}
-
-const APP_VIEWS = ['work','about','currently','contact'];
-const viewFromHash = () => {
-  const h = location.hash.slice(1);
-  return APP_VIEWS.includes(h) ? h : (h === '' ? 'home' : null);
-};
-
-function App() {
-  const [view, setView] = useAppState(viewFromHash() || 'home');
-  const [openCase, setOpenCase] = useAppState(null);
-
-  const goTo = (id, color) => {
-    if (id === view) return;
-    setView(id);
-    history.pushState(null, '', id === 'home' ? location.pathname + location.search : '#'+id);
-    requestAnimationFrame(() => window.scrollTo(0,0));
-  };
-
-  // Keep the view in sync with Back/Forward and hand-typed hashes.
-  React.useEffect(() => {
-    const sync = () => {
-      const next = viewFromHash();
-      if (!next) return;
-      setOpenCase(null);
-      setView(next);
-      requestAnimationFrame(() => window.scrollTo(0,0));
-    };
-    addEventListener('popstate', sync);
-    addEventListener('hashchange', sync);
-    return () => { removeEventListener('popstate', sync); removeEventListener('hashchange', sync); };
-  }, []);
-  const onOpen = (id, color) => {
-    if (id === 'home') return goTo('home', color);
-    if (APP_VIEWS.includes(id)) return goTo(id, color);
-    // a case-study id → open the detail takeover
-    setOpenCase(WORK.find((w) => w.id === id));
-  };
-  const home = () => goTo('home');
-
-  return (
-    <React.Fragment>
-      {view !== 'home' && <BlueprintBg />}
-      <ScrollProgress />
-
-      <Nav onOpen={onOpen} onHome={home} view={view} />
-      <main id="top" style={{ position:'relative', zIndex:1 }}>
-        {view === 'home' && <Hero onOpen={onOpen} />}
-        {view === 'work' && (
-          <SectionView channel="01" label="Case Studies" title="Case studies" art={BANNER_ART.work}
-            intro="A few projects I’ve worked on, including one I’m still building. Pick a cartridge to see what I did and why."
-            status={WORK.filter((w) => !w.upcoming).length + ' cartridges'} onBack={home}>
-            <CaseStudies items={WORK} onOpen={onOpen} />
-            <Footer onOpen={onOpen} current="work" />
-          </SectionView>
-        )}
-        {view === 'about' && (
-          <SectionView channel="02" label="About" title="A little about me" art={BANNER_ART.about} onBack={home}>
-            <AboutContent />
-            <Footer onOpen={onOpen} current="about" />
-          </SectionView>
-        )}
-        {view === 'currently' && (
-          <SectionView channel="03" label="Currently" title="Currently playing" art={BANNER_ART.currently}
-            intro="The films, shows, books, and records I keep coming back to. A new pick loads each day."
-            status="New pick daily" onBack={home}>
-            <Currently />
-            <Footer onOpen={onOpen} current="currently" />
-          </SectionView>
-        )}
-        {view === 'contact' && (
-          <SectionView channel="04" label="Contact" title="Let's work together." art={BANNER_ART.contact}
-            intro="If you have a role or project you think I’d be a good fit for, email is the best way to reach me."
-            onBack={home}>
-            <ContactContent onOpen={onOpen} />
-            <div className="signoff-foot standalone"><span>© 2026 Rapheal Suber</span><span>Designed and built by me.</span></div>
-          </SectionView>
-        )}
-      </main>
-
-      <CaseOverlay item={openCase} onClose={() => setOpenCase(null)} />
-    </React.Fragment>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
-
+      `));}const APP_VIEWS=['work','about','currently','contact'];const viewFromHash=()=>{const h=location.hash.slice(1);return APP_VIEWS.includes(h)?h:h===''?'home':null;};function App(){const[view,setView]=useAppState(viewFromHash()||'home');const goTo=id=>{if(id===view)return;setView(id);history.pushState(null,'',id==='home'?location.pathname+location.search:'#'+id);requestAnimationFrame(()=>window.scrollTo(0,0));};React.useEffect(()=>{const sync=()=>{const next=viewFromHash();if(!next)return;setView(next);requestAnimationFrame(()=>window.scrollTo(0,0));};addEventListener('popstate',sync);addEventListener('hashchange',sync);return()=>{removeEventListener('popstate',sync);removeEventListener('hashchange',sync);};},[]);const onOpen=goTo;const home=()=>goTo('home');return React.createElement(React.Fragment,null,view!=='home'&&React.createElement(BlueprintBg,null),React.createElement(ScrollProgress,null),React.createElement(Nav,{onOpen:onOpen,onHome:home,view:view}),React.createElement("main",{id:"top",style:{position:'relative',zIndex:1}},view==='home'&&React.createElement(Hero,{onOpen:onOpen}),view==='work'&&React.createElement(SectionView,{channel:"01",label:"Case Studies",title:"Case studies",art:BANNER_ART.work,intro:"What I made, why I made it that way, and what I know about how it worked.",status:WORK.length+' cartridges',onBack:home},React.createElement(CaseStudies,{items:WORK}),React.createElement(Footer,{onOpen:onOpen,current:"work"})),view==='about'&&React.createElement(SectionView,{channel:"02",label:"About",title:"A little about me",art:BANNER_ART.about,onBack:home},React.createElement(AboutContent,null),React.createElement(Footer,{onOpen:onOpen,current:"about"})),view==='currently'&&React.createElement(SectionView,{channel:"03",label:"Currently",title:"Currently playing",art:BANNER_ART.currently,intro:"The films, shows, books, and records I keep coming back to. A new pick loads each day.",status:"New pick daily",onBack:home},React.createElement(Currently,null),React.createElement(Footer,{onOpen:onOpen,current:"currently"})),view==='contact'&&React.createElement(SectionView,{channel:"04",label:"Contact",title:"Let's work together.",art:BANNER_ART.contact,intro:"I\u2019m looking for contract work now, and for human factors, UX and product design internships for summer 2027. Email is the best way to reach me.",onBack:home},React.createElement(ContactContent,{onOpen:onOpen}),React.createElement("div",{className:"signoff-foot standalone"},React.createElement("span",null,"\xA9 2026 Rapheal Suber"),React.createElement("span",null,"Designed and built by me.")))));}ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App,null));})();
 </script>
 </body>
 </html>

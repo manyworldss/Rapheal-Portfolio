@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-build",
+  "private": true,
+  "description": "Build tools only. This lives in scripts/ so the site root stays a plain static folder for Railway.",
+  "scripts": {
+    "build": "node build-standalone.js"
+  },
+  "devDependencies": {
+    "@babel/standalone": "7.29.0"
+  }
+}

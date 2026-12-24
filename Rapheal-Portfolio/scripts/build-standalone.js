@@ -1,94 +1,74 @@
 /* ============================================================
    build-standalone.js
-   Bundles the multi-file ui_kits/portfolio source into:
-   1) index.html (Root) — ultra-fast, lightweight (<100KB) with
-      direct relative paths to assets for peak Chrome performance.
-   2) export/portfolio/index.html — standalone offline bundle with
-      inlined base64 images and correct relative media paths.
+   Builds the whole site from ui_kits/portfolio and tokens:
+   1) index.html: the home page. JSX is compiled here, so visitors
+      don't download a compiler or depend on a third party script host.
+   2) export/portfolio/index.html: the same page with its shelf images inlined.
+   3) The six case study pages (see build-project-pages.js).
+   4) Rapheal-Portfolio/: a copy of everything the pages use.
 
-   Run:  node scripts/build-standalone.js
+   First time:  npm install --prefix scripts
+   Build:       node scripts/build-standalone.js
    ============================================================ */
 const fs = require('fs');
 const path = require('path');
+const Babel = require('@babel/standalone');
+const { loadWork, buildPages, asset, SITE } = require('./build-project-pages.js');
 const root = path.resolve(__dirname, '..');
 const R = f => fs.readFileSync(path.join(root, f), 'utf8');
 
-// ---- CSS: combine tokens + base ----
-let css = ['tokens/colors.css','tokens/typography.css','tokens/spacing.css','tokens/motion.css','tokens/base.css','tokens/console.css']
-  .map(R).join('\n\n');
+const TITLE = 'Rapheal Suber: UX Engineer and Product Designer';
+const DESCRIPTION = 'Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.';
 
-// Clean up any loose @import statements in tokens and place the single Google Font import cleanly at the top
-css = css.replace(/@import\s+url\([^)]+\);/g, '');
-const fontImport = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');`;
-css = fontImport + '\n\n' + css;
+// ---- CSS: combine tokens + base, with one font import at the top ----
+const css = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');\n\n`
+  + ['colors', 'typography', 'spacing', 'motion', 'base', 'console'].map(n => R(`tokens/${n}.css`)).join('\n\n')
+      .replace(/@import\s+url\([^)]+\);/g, '');
 
-// ---- JSX source (the canonical ui_kits/portfolio copies) ----
-const helpers   = R('ui_kits/portfolio/helpers.jsx');
-const sections  = R('ui_kits/portfolio/sections.jsx');
-const overlays  = R('ui_kits/portfolio/overlays.jsx');
-const currently = R('ui_kits/portfolio/currently.jsx');
-const rawWork   = R('ui_kits/portfolio/work.jsx');
-const app       = R('ui_kits/portfolio/app.jsx');
+// ---- The home page only needs the shelf fields, not the full case studies ----
+const work = loadWork();
+const shelf = mapThumb => work.map(({ id, code, title, status, disciplines, short, blurb, thumb, caseStudyUrl }) =>
+  ({ id, code, title, status, disciplines, short, blurb, thumb: mapThumb(asset(thumb)), caseStudyUrl }));
 
-// ---- 1. Fast Work for root index.html (clean relative paths) ----
-let fastWork = rawWork
-  .replace(/['"]\.\.\/\.\.\/Rapheal-Portfolio\/images\/([^'"]+)['"]/g, "'./images/$1'")
-  .replace(/['"]\.\.\/\.\.\/assets\/work\/([^'"]+)['"]/g, "'./assets/work/$1'");
+// ---- JSX: compile every source file together, in one scope ----
+const sources = ['helpers', 'sections', 'currently', 'app'].map(n => R(`ui_kits/portfolio/${n}.jsx`));
+const compile = records => Babel.transform(
+  `(() => {\nconst WORK = ${JSON.stringify(records)};\nwindow.WORK = WORK;\n${sources.join('\n')}\n})();`,
+  { presets: ['react'], compact: true, comments: false }).code;
 
-// ---- 2. Inlined Work for standalone export/portfolio/index.html ----
-let standaloneWork = rawWork.replace(/['"](\.\.\/\.\.\/(?:assets\/work|Rapheal-Portfolio\/images)\/[^'"]+\.(?:png|jpg|jpeg|webp))['"]/g, (match, imgPath) => {
-  const cleanPath = imgPath.replace('../../', '');
-  const absPath = path.join(root, cleanPath);
-  if (fs.existsSync(absPath)) {
-    const ext = path.extname(cleanPath).slice(1).toLowerCase();
-    const mime = ext === 'jpg' ? 'jpeg' : ext;
-    const b64 = fs.readFileSync(absPath).toString('base64');
-    return `'data:image/${mime};base64,${b64}'`;
+function makeHtml(records, up) {
+  const code = compile(records);
+  for (const [n, s] of [['script', code], ['css', css]]) {
+    if (/<\/(script|style)/i.test(s)) throw new Error('closing tag found in ' + n);
   }
-  return match;
-});
-standaloneWork = standaloneWork.replace(/"caseStudyUrl": "([^"]+)"/g, '"caseStudyUrl": "../../$1"');
-standaloneWork = standaloneWork.replace(/['"]\.\.\/\.\.\/Rapheal-Portfolio\/images\/prox\/onboarding-walkthrough\.mp4['"]/g, "'../../images/prox/onboarding-walkthrough.mp4'");
-
-// Guard: nothing inlined may contain a script-closing sequence
-for (const [n, s] of [['helpers',helpers],['sections',sections],['overlays',overlays],['currently',currently],['work',fastWork],['app',app],['css',css]]) {
-  if (/<\/script/i.test(s)) throw new Error('closing-script sequence found in ' + n);
-}
-
-const S = code => '<script type="text/babel">\n' + code + '\n</script>';
-
-const CDN = [
-  '<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>',
-  '<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>',
-  '<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>',
-].join('\n');
-
-const makeHtml = (workCode, isStandalone = false) => `<!-- @dsCard group="Portfolio" viewport="1440x900" name="Portfolio — Home" subtitle="Human Factors · UX Systems & Research" -->
+  return `<!-- @dsCard group="Portfolio" viewport="1440x900" name="Portfolio: Home" subtitle="UX engineering · Product design · Human factors" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rapheal Suber — Human Factors &amp; UX Systems</title>
-<meta name="description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
+<title>${TITLE}</title>
+<meta name="description" content="${DESCRIPTION}">
 <meta name="theme-color" content="#141814">
-<link rel="icon" href="${isStandalone ? '../../' : ''}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 
-<!-- Open Graph / Social Sharing -->
+<!-- Social sharing -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rapheal Suber — Human Factors &amp; UX Systems">
-<meta property="og:description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
-<meta property="og:site_name" content="Rapheal Suber Portfolio">
-
-<!-- Twitter Card -->
+<meta property="og:site_name" content="Rapheal Suber">
+<meta property="og:title" content="${TITLE}">
+<meta property="og:description" content="${DESCRIPTION}">
+<meta property="og:url" content="${SITE}">
+<meta property="og:image" content="${SITE}assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${TITLE}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rapheal Suber — Human Factors &amp; UX Systems">
-<meta name="twitter:description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
+<meta name="twitter:title" content="${TITLE}">
+<meta name="twitter:description" content="${DESCRIPTION}">
+<meta name="twitter:image" content="${SITE}assets/og/home.jpg">
 
-<!-- Performance Preconnects -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://unpkg.com" crossorigin>
 
 <script>
   (function(){ var t; try { t = localStorage.getItem('rs-theme'); } catch(e){}
@@ -102,35 +82,40 @@ html, body { background: var(--bg); }
 </head>
 <body>
 <div id="root"></div>
-${CDN}
-${S(helpers)}
-${S(sections)}
-${S(overlays)}
-${S(currently)}
-${S(workCode)}
-${S(app)}
+<noscript><main style="max-width:60ch;margin:60px auto;padding:0 24px"><h1>Rapheal Suber</h1><p>UX engineer and product designer.</p><ul>${records.map(w => `<li><a href="${w.caseStudyUrl}">${w.title}</a>: ${w.short}</li>`).join('')}</ul></main></noscript>
+<script src="${up}js/vendor/react.production.min.js"></script>
+<script src="${up}js/vendor/react-dom.production.min.js"></script>
+<script>
+${code}
+</script>
 </body>
 </html>
 `;
+}
 
-const rootHtml = makeHtml(fastWork, false);
-const standaloneHtml = makeHtml(standaloneWork, true);
-
+const inline = rel => `data:image/${path.extname(rel).slice(1)};base64,${fs.readFileSync(path.join(root, rel)).toString('base64')}`;
+const home = makeHtml(shelf(rel => rel), '');
+const standalone = makeHtml(shelf(inline).map(w => ({ ...w, caseStudyUrl: '../../' + w.caseStudyUrl })), '../../');
 fs.mkdirSync(path.join(root, 'export/portfolio'), { recursive: true });
-fs.writeFileSync(path.join(root, 'export/portfolio/index.html'), standaloneHtml);
-fs.writeFileSync(path.join(root, 'index.html'), rootHtml);
-if (fs.existsSync(path.join(root, 'Rapheal-Portfolio'))) {
-  fs.writeFileSync(path.join(root, 'Rapheal-Portfolio/index.html'), rootHtml);
-}
+fs.writeFileSync(path.join(root, 'index.html'), home);
+fs.writeFileSync(path.join(root, 'export/portfolio/index.html'), standalone);
+const pages = buildPages();
+console.log(`wrote index.html (${(home.length / 1024).toFixed(0)} KB), export/portfolio/index.html, ${pages.join(', ')}`);
 
-console.log('wrote optimized index.html — ' + (rootHtml.length/1024).toFixed(1) + ' KB (super fast payload)');
-console.log('wrote export/portfolio/index.html — ' + (standaloneHtml.length/1024).toFixed(1) + ' KB (standalone bundle)');
-
-// Keep the legacy nested entry point in sync with the canonical sources.
-require('./build-project-pages.js');
-const mirrors = ['ui_kits/portfolio/app.jsx','ui_kits/portfolio/helpers.jsx','ui_kits/portfolio/sections.jsx','ui_kits/portfolio/overlays.jsx','ui_kits/portfolio/currently.jsx','ui_kits/portfolio/index.html','ui_kits/portfolio/work.jsx','tokens/console.css','styles.css','css/global.css','css/project-console.css','js/project-console.js','scripts/build-standalone.js','scripts/build-project-pages.js','reach.html','prox.html','celio.html','birk.html','north-star.html','runa.html','favicon.svg','assets/work/celio-ios-site.png','assets/work/celio-ios-exchange.png','export/portfolio/index.html'];
-for(const file of mirrors) {
- const target=path.join(root,'Rapheal-Portfolio',file);
- fs.mkdirSync(path.dirname(target),{recursive:true});
- fs.copyFileSync(path.join(root,file),target);
+// ---- Keep the nested copy complete: pages, sources, and every file the pages point to ----
+const used = new Set(['index.html', ...pages, 'export/portfolio/index.html', 'favicon.svg', 'styles.css', 'css/global.css', 'css/project-console.css',
+  'js/project-console.js', 'js/vendor/react.production.min.js', 'js/vendor/react-dom.production.min.js',
+  'scripts/build-standalone.js', 'scripts/build-project-pages.js', 'scripts/package.json',
+  ...['colors', 'typography', 'spacing', 'motion', 'base', 'console'].map(n => `tokens/${n}.css`),
+  ...['app', 'helpers', 'sections', 'currently', 'work'].map(n => `ui_kits/portfolio/${n}.jsx`), 'ui_kits/portfolio/index.html']);
+const missing = [];
+for (const file of ['index.html', ...pages]) {
+  for (const [, ref] of R(file).matchAll(/["'(](?:https:\/\/rapheals\.up\.railway\.app\/)?(assets\/[\w./-]+\.\w+)["')]/g)) used.add(ref);
 }
+for (const file of used) {
+  const from = path.join(root, file), to = path.join(root, 'Rapheal-Portfolio', file);
+  if (!fs.existsSync(from)) { missing.push(file); continue; }
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+}
+if (missing.length) { console.error('MISSING FILES:\n  ' + missing.join('\n  ')); process.exitCode = 1; }

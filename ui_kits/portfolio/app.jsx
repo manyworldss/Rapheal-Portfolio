@@ -12,18 +12,20 @@ function AboutContent() {
       <div className="about-grid">
         <div className="about-intro">
           <p>
-            My background is in software development and technical systems, and I study Human Factors Psychology at Embry-Riddle. I’m interested in understanding how people use technology and applying what I learn to the software I build.
+            I’m a UX engineer and product designer studying Human Factors Psychology at Embry-Riddle. I like the look and feel of a product, and I care just as much about whether it works for the person using it.
           </p>
           <p>
-            I joined Birk Aerosystems as an engineering intern and have since shifted toward developing internal software. I currently build tools to automate manual processes and make quality and engineering work easier for the team.
+            Most recently I designed and built internal tools for an aerospace company, including one that non-technical staff use at two sites.
           </p>
         </div>
         <div className="spec-sheet">
           {[
+            ['Focus', 'UX engineering · product design · human factors · human-AI interaction'],
+            ['Design', 'Figma · prototyping · design systems · accessibility'],
+            ['Research', 'Interviews · surveys · usability testing · heuristic evaluation · rubric design'],
+            ['Build', 'React / TypeScript · Swift / SwiftUI · HTML and CSS · Python'],
             ['Education', 'B.S. Human Factors Psychology (STEM) · Embry-Riddle Aeronautical University · Expected March 2028 · GPA 3.7/4.0'],
             ['Coursework', 'HCI · Cognitive Systems Engineering · Research Methods · Technical Writing · HFES member'],
-            ['Focus', 'Human-AI interaction · evaluation methodology · user research · technical systems'],
-            ['Toolkit', 'Interviews · surveys · usability testing · heuristic evaluation · A/B testing · rubric design · Python · PowerShell · Swift / SwiftUI · React / TypeScript'],
           ].map(([k,v])=>(
             <div key={k} className="spec">
               <div className="console-label">{k}</div>
@@ -36,11 +38,11 @@ function AboutContent() {
         <p className="console-label">Experience</p>
         <h2 id="experience-heading">Where I’ve worked</h2>
         {[
-          ['Birk Aerosystems', 'Engineering Intern, Aerospace Interiors', 'Oct. 2026 – Present', 'Built an internal audit tool for 12 staff at two sites, a supplier certification tracker with automated renewal reminders, a FastAPI and PyMuPDF drawing-review app for human verification, and five custom private jet interior components in CATIA.'],
-          ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct. 2025 – Oct. 2026', 'Evaluated 500+ AI outputs weekly. Built an interaction bug taxonomy adopted by a 12-person team and wrote seven communication rubrics used by hundreds of contractors.'],
-          ['Prox', 'UX Engineer · Contract', 'Apr. 2026 – June 2026', 'Research with 250–300 monthly users informed a 12-screen onboarding flow. Sign-ups rose 30–40%, with 500+ users onboarded. Shipped SwiftUI features and extended the iOS design system.'],
-          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug. 2023 – Sept. 2025', 'Synthesized 50+ customer conversations and support tickets. Onboarding changes cut related support requests by 35%; helped trace and fix a six-second signup delay in Django.'],
-          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec. 2022', 'Cut device setup from two hours to under 20 minutes for 150+ annual hires. Updated 200+ polling devices and delivered 20+ statewide election technology sessions to 300+ attendees.'],
+          ['Birk Aerosystems', 'Software Engineer · Contract', 'Nov 2026 – Dec 2026', 'Designed and built Birk Metrics, an audit preparation tool for quality staff at two sites. I also built a supplier survey tool and an offline project board for hardware engineers.'],
+          ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct 2025 – Oct 2026', 'Evaluated 500+ AI-generated interfaces and reasoning tasks. Built an interaction bug taxonomy adopted by a 12 person team and wrote seven communication rubrics used by hundreds of contractors.'],
+          ['Prox', 'UX Engineer · Contract', 'Apr 2026 – June 2026', 'Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. Worked directly with the founder and the development team.'],
+          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Used customer conversations and support tickets to improve onboarding, which cut related support requests by 35%.'],
+          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Cut device setup for new hires from two hours to under 20 minutes, and taught election technology to more than 300 people.'],
         ].map(([company,role,period,description],i)=><Reveal as="article" key={company} delay={i*70} y="12px"><span className="experience-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><div className="experience-head"><h3>{company}</h3><span>{period}</span></div><p className="experience-role">{role}</p><p>{description}</p></div></Reveal>)}
       </section>
     </div>
@@ -63,7 +65,7 @@ function ContactContent({ onOpen }) {
       const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
     }
   };
-  const roles = ['Software Engineering', 'Human Factors Engineering', 'UX Research', 'Product Design', 'Human-Systems Integration'];
+  const roles = ['UX Engineering', 'Product Design', 'Human Factors', 'Human-AI Interaction', 'UX Research'];
   return (
     <div className="contact-grid">
       <div className="lcd-screen lcd-live contact-card">
@@ -100,7 +102,7 @@ const bannerPad = (s, w) => s + ' '.repeat(Math.max(0, w - s.length));
 
 /* Case studies: a cartridge drops into the console, loads, and ejects. */
 function cartridgeFrames() {
-  const labels = WORK.filter((w) => !w.upcoming).map((w) => w.code.replace('-', '').slice(0, 4));
+  const labels = WORK.map((w) => w.code.replace('-', '').slice(0, 4));
   const blank = ' '.repeat(20), out = [];
   labels.forEach((label) => {
     const cart = ['     .--------.     ', '     |  ____  |     ', '     | |' + label + '| |     ', "     '--------'     "];
@@ -214,9 +216,8 @@ const viewFromHash = () => {
 
 function App() {
   const [view, setView] = useAppState(viewFromHash() || 'home');
-  const [openCase, setOpenCase] = useAppState(null);
 
-  const goTo = (id, color) => {
+  const goTo = (id) => {
     if (id === view) return;
     setView(id);
     history.pushState(null, '', id === 'home' ? location.pathname + location.search : '#'+id);
@@ -228,7 +229,6 @@ function App() {
     const sync = () => {
       const next = viewFromHash();
       if (!next) return;
-      setOpenCase(null);
       setView(next);
       requestAnimationFrame(() => window.scrollTo(0,0));
     };
@@ -236,12 +236,7 @@ function App() {
     addEventListener('hashchange', sync);
     return () => { removeEventListener('popstate', sync); removeEventListener('hashchange', sync); };
   }, []);
-  const onOpen = (id, color) => {
-    if (id === 'home') return goTo('home', color);
-    if (APP_VIEWS.includes(id)) return goTo(id, color);
-    // a case-study id → open the detail takeover
-    setOpenCase(WORK.find((w) => w.id === id));
-  };
+  const onOpen = goTo;
   const home = () => goTo('home');
 
   return (
@@ -254,9 +249,9 @@ function App() {
         {view === 'home' && <Hero onOpen={onOpen} />}
         {view === 'work' && (
           <SectionView channel="01" label="Case Studies" title="Case studies" art={BANNER_ART.work}
-            intro="A few projects I’ve worked on, including one I’m still building. Pick a cartridge to see what I did and why."
-            status={WORK.filter((w) => !w.upcoming).length + ' cartridges'} onBack={home}>
-            <CaseStudies items={WORK} onOpen={onOpen} />
+            intro="What I made, why I made it that way, and what I know about how it worked."
+            status={WORK.length + ' cartridges'} onBack={home}>
+            <CaseStudies items={WORK} />
             <Footer onOpen={onOpen} current="work" />
           </SectionView>
         )}
@@ -276,15 +271,13 @@ function App() {
         )}
         {view === 'contact' && (
           <SectionView channel="04" label="Contact" title="Let's work together." art={BANNER_ART.contact}
-            intro="If you have a role or project you think I’d be a good fit for, email is the best way to reach me."
+            intro="I’m looking for contract work now, and for human factors, UX and product design internships for summer 2027. Email is the best way to reach me."
             onBack={home}>
             <ContactContent onOpen={onOpen} />
             <div className="signoff-foot standalone"><span>© 2026 Rapheal Suber</span><span>Designed and built by me.</span></div>
           </SectionView>
         )}
       </main>
-
-      <CaseOverlay item={openCase} onClose={() => setOpenCase(null)} />
     </React.Fragment>
   );
 }

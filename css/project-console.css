@@ -1,1 +1,95 @@
-.article-nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:16px;padding:20px clamp(18px,5vw,70px);background:var(--bg);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:11px}.article-nav button{border:1px solid var(--border-strong);padding:6px 10px}.project-article{max-width:1120px;margin:auto;padding:60px clamp(20px,5vw,60px) 70px}.article-heading h1{font-size:clamp(48px,8vw,96px);line-height:1.1;letter-spacing:-.06em;font-weight:500;margin:20px 0}.article-lede{font-size:clamp(18px,2vw,23px);max-width:65ch;line-height:1.65;color:var(--text-muted)}.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 45px}.article-hero{overflow:hidden;border:1px solid var(--border-strong);margin-bottom:35px}.article-hero img{width:100%}figcaption{padding:14px 0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)}.article-hero figcaption{padding:14px}.article-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;padding:25px 0 40px}.article-meta>div{border-top:1px solid var(--border);padding-top:12px}dt{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}dd{font-size:15px}.article-chapters{counter-reset:chapter}.article-chapters section{border-top:1px solid var(--border);padding:35px 0;max-width:76ch}.article-chapters h2,.project-article section>h2{font-size:30px;letter-spacing:-.03em;font-weight:500;margin:12px 0 18px}.article-chapters p,.article-chapters li{font-size:17px;line-height:1.8;color:var(--text)}.article-chapters ul{padding-left:20px}.article-chapters li{margin-bottom:10px}.article-gallery{margin:40px 0}.article-gallery figure{margin-bottom:30px}.article-gallery img{border:1px solid var(--border);width:100%}.project-article footer{border-top:1px solid var(--border);padding-top:30px}@media(max-width:600px){.article-nav{font-size:10px;align-items:center}.article-nav>span{display:none}.project-article{padding-top:35px}.article-meta{grid-template-columns:1fr}.article-chapters p,.article-chapters li{font-size:16px}}
+/* Case study pages. One template for all six, built by scripts/build-project-pages.js. */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;background:var(--accent);color:var(--bg);font-family:var(--font-mono);font-size:13px}
+.skip-link:focus{top:12px}
+.article-nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,70px);background:var(--bg);border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:13px}
+.article-nav a{padding:6px 0}
+.article-nav button{border:1px solid var(--border-strong);padding:8px 12px;min-height:36px}
+.article-nav button:hover{border-color:var(--accent)}
+.project-article{max-width:1120px;margin:auto;padding:60px clamp(20px,5vw,60px) 70px}
+.project-article [id]{scroll-margin-top:80px}
+
+.article-heading h1{font-size:clamp(44px,8vw,96px);line-height:1.05;letter-spacing:-.04em;font-weight:500;margin:20px 0;text-transform:none;text-wrap:balance}
+.article-lede{font-size:clamp(18px,2vw,23px);max-width:58ch;line-height:1.6;color:var(--text-muted);text-wrap:pretty}
+.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.article-heading{margin-bottom:45px}
+
+figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-muted);max-width:68ch;text-wrap:pretty}
+.article-hero{overflow:hidden;border:1px solid var(--border-strong);margin-bottom:35px}
+.article-hero img,.article-hero video{width:100%;height:auto;display:block}
+.article-hero figcaption{padding:16px 18px 18px;border-top:1px solid var(--border)}
+
+.article-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 28px;padding:20px 0 45px}
+.article-meta>div{border-top:1px solid var(--border);padding-top:12px}
+dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+dd{font-size:16px;line-height:1.5}
+
+.article-chapters>section{border-top:1px solid var(--border);padding:40px 0 48px}
+.chapter-text{max-width:70ch}
+.article-chapters .console-label{font-size:12px;color:var(--text-muted)}
+.article-chapters h2{font-size:clamp(26px,3vw,32px);letter-spacing:-.03em;line-height:1.2;font-weight:500;margin:10px 0 18px;text-transform:none;text-wrap:balance}
+.article-chapters .chapter-text p,.article-chapters li{font-size:17px;line-height:1.75;color:var(--text);text-wrap:pretty}
+.article-chapters .chapter-text p+p,.article-chapters ul+p,.article-chapters p+ul{margin-top:16px}
+.article-chapters ul{padding-left:20px;list-style:square}
+.article-chapters li{margin-bottom:10px;padding-left:4px}
+.article-chapters li::marker{color:var(--accent)}
+.chapter-note{margin-top:26px;font-size:15px;color:var(--text-muted)}
+
+/* Decisions: a plain ruled list, so the titles can be scanned on their own. */
+.decisions{margin-top:26px;max-width:880px}
+.decisions>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:6px 32px;padding:20px 0;border-top:1px solid var(--border)}
+.decisions>div:last-child{border-bottom:1px solid var(--border)}
+.decisions h3{font-size:19px;line-height:1.35;letter-spacing:-.01em;font-weight:500;color:var(--text-strong);text-transform:none;text-wrap:balance}
+.decisions p{font-size:16px;line-height:1.65;color:var(--text)}
+
+/* Phone screens. The screenshots have transparent corners; this is the case around them. */
+.phones{display:flex;flex-wrap:wrap;gap:40px clamp(28px,6vw,80px);margin-top:38px}
+.phone-figure{flex:0 1 360px;min-width:min(100%,290px);margin:0}
+.phone{display:block;padding:9px;background:#0b0d0b;border:1px solid var(--border-strong);border-radius:54px;overflow:hidden}
+.phone img,.phone video{display:block;width:100%;height:auto;border-radius:45px}
+.phone-figure figcaption{padding:18px 4px 0}
+.phone-figure strong{display:block;font-size:18px;font-weight:500;line-height:1.35;color:var(--text-strong);margin-bottom:4px}
+.phone-hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 56px;margin-bottom:45px;padding:clamp(24px,4vw,48px);background:var(--bg-inset);border:1px solid var(--border-strong)}
+.phone-hero .phone{width:min(100%,340px);flex:none}
+.phone-hero video{aspect-ratio:544/1084;background:#0b0d0b;object-fit:cover}
+.phone-hero figcaption{flex:0 1 32ch;padding:0;font-size:16px}
+.phones+.decisions{margin-top:40px}
+[data-project="runa"] .phone{border-color:#8f7fc0}
+
+.has-side-phone .phone-figure{flex-basis:320px}
+@media(min-width:900px){
+  .has-side-phone{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;column-gap:clamp(48px,8vw,110px)}
+  .has-side-phone>.phones{grid-column:2;grid-row:1/3;margin:0}
+  .has-side-phone .decisions>div{grid-template-columns:1fr}
+}
+
+.article-gallery{margin-top:38px}
+.screen-figure{margin:0 0 40px}
+.screen-figure:last-child{margin-bottom:0}
+.screen-figure img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+.screen-figure.is-narrow{max-width:640px}
+.zoom{cursor:zoom-in}
+.zoom:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
+
+.article-stack{border-top:1px solid var(--border);padding:26px 0;font-size:16px;color:var(--text-muted)}
+.article-stack .console-label{display:inline;font-size:12px;color:var(--accent);margin-right:14px}
+.project-article footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:30px}
+.project-article .console-button{display:inline-flex;align-items:center;text-decoration:none}
+
+.lightbox{margin:auto;max-width:min(96vw,1500px);max-height:96dvh;padding:14px;border:1px solid var(--border-strong);background:var(--bg-raised);color:var(--text)}
+.lightbox::backdrop{background:#080b08e6}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;justify-items:center}
+.lightbox .console-button{justify-self:end}
+.lightbox-scroll{overflow:auto;max-width:100%;min-height:0}
+.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 170px)}
+.lightbox p{margin:0;max-width:70ch;font-size:15px;line-height:1.5}
+
+@media(max-width:700px){
+  .article-nav>span{display:none}
+  .project-article{padding-top:35px}
+  .decisions>div{grid-template-columns:1fr}
+  .article-chapters .chapter-text p,.article-chapters li{font-size:16px}
+  .phones{justify-content:center}
+  /* On a phone, let wide screenshots open full size so they can be panned. */
+  .lightbox:not(.is-phone) img{max-width:none;max-height:none;width:1100px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

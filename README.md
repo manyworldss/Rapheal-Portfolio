@@ -1,6 +1,8 @@
-# Rapheal Suber — Portfolio
+# Rapheal Suber: Portfolio
 
-A personal portfolio for human factors, UX research, and software development. The console-inspired home opens a horizontal, keyboard-accessible project library: Prox, Reach, Birk Aerosystems, Celio, and North Star, with upcoming Runa as a short teaser under the shelf.
+My portfolio site. I'm a UX engineer and product designer with a background in human factors. The home page looks like a handheld game console, and each project is a cartridge on the shelf.
+
+Projects, in order: Birk Metrics, Prox, Runa, Reach, North Star, and Celio.
 
 ## Preview
 
@@ -8,28 +10,47 @@ A personal portfolio for human factors, UX research, and software development. T
 python3 -m http.server 4173
 ```
 
-Open http://localhost:4173. The homepage loads React and Babel from a CDN, so its first load requires an internet connection.
+Open http://localhost:4173. The page runs from local files. Only the fonts come from Google.
 
 ## Edit and build
 
-Canonical homepage components and project records live in `ui_kits/portfolio/`. Theme and console styles live in `tokens/`. Run:
+Install the one build tool the first time:
+
+```sh
+npm install --prefix scripts
+```
+
+Then, after any change:
 
 ```sh
 node scripts/build-standalone.js
 ```
 
-This rebuilds the root homepage, the standalone homepage export, the Celio/Birk/North Star/Runa article pages, and the legacy nested entry point. Edit source components rather than the generated HTML. Prox and Reach retain their existing full articles.
+Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, `export/portfolio/index.html`, and the copy in `Rapheal-Portfolio/`. It stops with a list if a page points to a file that isn't there.
 
-- `ui_kits/portfolio/work.jsx`: project copy, metadata, image paths, and photo slots.
-- `ui_kits/portfolio/sections.jsx`: console home and horizontal cartridge library.
-- `tokens/console.css`: light/dark palette, responsive console styling, reduced-motion rules.
-- `scripts/build-project-pages.js`: current project articles generated from the same records.
-- `assets/work/celio-ios-*.png`: captures of the current Celio GitHub Pages marketing site, including its illustrative phone mockups.
+- `ui_kits/portfolio/work.jsx`: every project, in shelf order. The home page, the shelf, and the case study pages all read from it, so a fact only has to change in one place.
+- `ui_kits/portfolio/sections.jsx`: the home screen, the shelf, the game, and the footer.
+- `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
+- `scripts/build-project-pages.js`: the case study template.
+- `css/project-console.css` and `js/project-console.js`: case study styles, the theme switch, and the larger view for screenshots.
+- `tokens/`: colors, type, and console styles.
+- `scripts/build-standalone.js`: page title, description, and social tags.
 
-## Adding Birk photos or Runa details
+`package.json` lives in `scripts/` on purpose. The root has to stay a plain static folder for Railway.
 
-Birk's `photoSlots` are labeled placeholders, not sample client imagery. Add approved files under `assets/work/`, set `thumb` / `hero`, and replace the placeholders with `gallery` entries (`src` and `caption`) in `work.jsx`. Update Runa's upcoming record when its details are ready, then rebuild. Records with `"upcoming": true` show as a teaser below the shelf; remove that flag to give a project its own cartridge.
+## Adding a project
+
+Add a record to `work.jsx`, a 1400 × 636 shelf image in `assets/work/cards/`, and a 1200 × 630 social image in `assets/og/` named after the project's `id`. Then build.
+
+## Images
+
+- Birk Metrics: every customer, supplier, and row is fictional. Never add real company data.
+- Prox: captured from the prototype in `demo/`, running with sample data.
+- Runa: the app with a made up calendar, from an earlier build.
+- Reach: the live prototype, with synthetic patients.
+- North Star: the live prototype, with a sample answer.
+- Celio: the app mockups from the project website.
 
 ## Interaction
 
-The project library supports touch swipes, a native horizontal scrollbar, previous/next controls, project indicators, and left/right arrow keys while the rail is focused. Parallax is disabled for reduced motion. Case-study dialogs close with Escape, trap keyboard focus, and restore focus to the opener. The light/dark choice persists locally.
+The shelf works with touch, a trackpad, the previous and next controls, and the arrow keys. Screenshots open larger in a dialog that closes with Escape. The theme choice is remembered. Motion is off when the system asks for reduced motion.

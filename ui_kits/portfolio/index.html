@@ -1,11 +1,11 @@
-<!-- @dsCard group="Portfolio" viewport="1440x900" name="Portfolio — Home" subtitle="Human Factors · UX Systems & Research — console hero + case-study takeovers" -->
+<!-- @dsCard group="Portfolio" viewport="1440x900" name="Portfolio: Home" subtitle="UX engineering · Product design · Human factors" -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rapheal Suber — Human Factors &amp; UX Systems</title>
-<meta name="description" content="Rapheal Suber’s portfolio. Software development, human factors, UX research, and product design.">
+<title>Rapheal Suber: UX Engineer and Product Designer</title>
+<meta name="description" content="Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.">
 <script>
   (function(){ var t; try { t = localStorage.getItem('rs-theme'); } catch(e){}
     document.documentElement.dataset.theme = (t === 'light') ? 'light' : 'dark'; })();
@@ -30,9 +30,9 @@
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script type="text/babel" src="helpers.jsx"></script>
 <script type="text/babel" src="sections.jsx"></script>
-<script type="text/babel" src="overlays.jsx"></script>
 <script type="text/babel" src="currently.jsx"></script>
 <script type="text/babel" src="work.jsx"></script>
+<script type="text/babel">WORK.forEach(w => { w.caseStudyUrl = '../../' + w.caseStudyUrl; });</script>
 <script type="text/babel" src="app.jsx"></script>
 </body>
 </html>

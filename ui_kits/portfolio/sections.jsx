@@ -283,18 +283,22 @@ function RallyGame({ onOpen }) {
   );
 }
 
+/* Three projects one click from the home screen. */
+const START_WITH = ['birk', 'prox', 'runa'];
+
 function Hero({ onOpen }) {
+  const featured = START_WITH.map(id => WORK.find(w => w.id === id));
   return <section className="console-home">
-    <div className="console-topline"><span>RS / PERSONAL SYSTEM</span><span>DESIGN · RESEARCH · DEVELOPMENT</span></div>
+    <div className="console-topline"><span>RS / PERSONAL SYSTEM</span><span>DESIGN · RESEARCH · BUILD</span></div>
     <div className="handheld">
-      <div className="handheld-rim"><span><i /> HUMAN FACTORS / INTERACTIVE PORTFOLIO</span><span>01 — 04</span></div>
+      <div className="handheld-rim"><span><i /> UX / PRODUCT / HUMAN FACTORS</span><span>4 CHANNELS</span></div>
       <div className="lcd-screen">
         <div className="lcd-status"><span>PLAYER 01</span><span><Led />SYSTEM READY</span></div>
         <div className="lcd-content">
-          <div className="lcd-copy"><p className="console-label">Hello, I'm</p><h1>Rapheal<br/>Suber<span className="pixel-cursor">_</span></h1><p className="lcd-role">Human factors.<br/>Human-centered software.</p><p className="lcd-intro">I study human factors and build software. I’m interested in how people use technology and how we can make it easier to use.</p><button className="start-button" onClick={()=>onOpen('work')}><span className="press" aria-hidden="true">▶</span> EXPLORE MY WORK</button></div>
+          <div className="lcd-copy"><p className="console-label">Hello, I'm</p><h1>Rapheal<br/>Suber<span className="pixel-cursor">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">I learn how people actually work, design around it, and build it myself. My background is in human factors.</p><button className="start-button" onClick={()=>onOpen('work')}><span className="press" aria-hidden="true">▶</span> SEE MY WORK</button></div>
+          <nav className="lcd-featured" aria-label="Start with these projects">{featured.map(w=><a key={w.id} href={w.caseStudyUrl}><strong>{w.title}</strong><span>{w.short}</span><b aria-hidden="true">→</b></a>)}</nav>
           <div className="lcd-art"><RallyGame onOpen={onOpen} /></div>
         </div>
-        <div className="lcd-bottom"><span>SELECT A CHANNEL TO BEGIN</span><span>© 2026 RS</span></div>
       </div>
       <div className="console-controls"><div className="d-pad" aria-hidden="true">✚</div><nav aria-label="Portfolio channels" className="channel-buttons">{CHANNELS.map(([id,num,label])=><button key={id} onClick={()=>onOpen(id)}><span>{num}</span>{label}<b aria-hidden="true">↗</b></button>)}</nav><div className="speaker" aria-hidden="true">/////</div></div>
     </div>
@@ -304,12 +308,7 @@ function Hero({ onOpen }) {
 
 function PrimaryBtn({ children, onClick }) { return <button className="console-button" onClick={onClick}>{children} →</button>; }
 
-const CARTRIDGE_STATUS = { reach:'Research prototype', celio:'iOS / Closed beta', birk:'Internal tools', prox:'Client project' };
-
-function CaseStudies({ items: all, onOpen }) {
-  // Finished work goes on the shelf; anything still upcoming gets a short teaser below it.
-  const items = all.filter(w => !w.upcoming);
-  const next = all.find(w => w.upcoming);
+function CaseStudies({ items }) {
   const rail = React.useRef(null);
   const [active,setActive] = useStateS(0);
   useEffectS(() => {
@@ -337,17 +336,12 @@ function CaseStudies({ items: all, onOpen }) {
     <div className="library-toolbar"><span className="library-count">Cartridge <span key={active} className="flick">{pad2(active+1)}</span> / {pad2(items.length)}</span><div><button aria-label="Previous project" disabled={active===0} onClick={()=>select(active-1)}>←</button><button aria-label="Next project" disabled={active===items.length-1} onClick={()=>select(active+1)}>→</button></div></div>
     <div className="cartridge-rail" ref={rail} role="region" aria-label="Case studies, scroll horizontally" tabIndex="0" onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));}}}>
       {items.map((item,i)=><article className={'cartridge cartridge-'+item.id+(i===active?' is-active':'')} style={{'--i':i}} key={item.id}>
-        <div className="cartridge-heading"><span>{item.code}</span><span>{item.status || CARTRIDGE_STATUS[item.id] || 'Case study'}</span><span aria-hidden="true">▥</span></div>
-        <div className="cartridge-media">{item.thumb?<img src={item.thumb} alt={item.title+' project preview'} loading={i<2?'eager':'lazy'}/>:<div className="media-placeholder"><AsciiScene/><span>{item.upcoming?'NEXT CARTRIDGE / RUNA':'BIRK / PHOTO ARCHIVE'}<br/><small>{item.upcoming?'Concept in progress / visuals to come':'Screenshots to be added'}</small></span></div>}<span className="media-index" aria-hidden="true">{pad2(i+1)}</span></div>
-        <div className="cartridge-copy"><div className="console-label">{item.disciplines.join(' / ')}</div><h2>{item.title}</h2><p>{item.blurb}</p><button className="console-button" onClick={()=>onOpen(item.id)}>{item.upcoming?'Explore the concept':'Open case study'} →</button></div>
+        <div className="cartridge-heading"><span>{item.code}</span><span>{item.status}</span><span aria-hidden="true">▥</span></div>
+        <div className="cartridge-media"><img src={item.thumb} alt="" width="1400" height="636" loading={i<2?'eager':'lazy'}/><span className="media-index" aria-hidden="true">{pad2(i+1)}</span></div>
+        <div className="cartridge-copy"><div className="console-label">{item.disciplines.join(' / ')}</div><h2>{item.title}</h2><p>{item.blurb}</p><a className="console-button" href={item.caseStudyUrl} aria-label={'Read the '+item.title+' case study'}>Read the case study →</a></div>
       </article>)}
     </div>
     <div className="library-bottom"><span>Swipe, scroll, or use ← →</span><div className="library-dots">{items.map((it,i)=><button key={it.id} aria-label={'Go to '+it.title} aria-current={i===active?'true':undefined} onClick={()=>select(i)}/>)}</div><span aria-live="polite">{items[active].title}</span></div>
-    {next && <aside className="next-cartridge" aria-label="In progress">
-      <span className="console-label">In progress<AsciiLoop as="span" className="inline-loop" fps={4} frames={['[    ]','[#   ]','[##  ]','[### ]','[####]','[####]']} /></span>
-      <p><strong>{next.title}.</strong> {next.blurb}</p>
-      <button className="console-button" onClick={()=>onOpen(next.id)}>Read the concept →</button>
-    </aside>}
   </section>;
 }
 
@@ -360,7 +354,7 @@ function Footer({ onOpen, current }) {
         <div className="signoff-body">
           <div>
             <h2>Have a role or project in mind?</h2>
-            <p>I'm open to software engineering, human factors, UX research, and product design roles. Feel free to reach out if you think we’d be a good fit.</p>
+            <p>I'm looking for contract work now, and for human factors, UX and product design internships for summer 2027.</p>
           </div>
           <div className="signoff-actions">
             <button className="start-button" onClick={()=>onOpen('contact')}><span className="press" aria-hidden="true">▶</span> Get in touch</button>
