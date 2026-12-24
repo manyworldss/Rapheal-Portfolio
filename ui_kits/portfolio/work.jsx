@@ -29,7 +29,7 @@ const WORK = [
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
       { k: 'Period', v: 'Nov 2026 – Dec 2026' },
       { k: 'Used by', v: 'Quality staff in California and Florida' },
-      { k: 'My part', v: 'Talking with the team, design, build, and testing' },
+      { k: 'My part', v: 'Interviews, surveys, design, build, and testing' },
       { k: 'Media', v: 'Fictional customers and suppliers throughout' },
     ],
     chapters: [
@@ -52,7 +52,7 @@ const WORK = [
       {
         title: 'Approach',
         body: [
-          'I worked closely with the CFO and the Lead Mechanical Engineer. They told me the problems they ran into and asked what was possible. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
+          'I interviewed and surveyed the staff who would use it, and worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
           'Birk Metrics is a single file that opens in Edge. It reads the two logs, matches supplier names, sorts out quantities, and works out customer and supplier delivery and quality for each month. When the months are closed, the Audit PDF page turns them into a report for the auditors.',
         ],
       },
@@ -61,7 +61,7 @@ const WORK = [
         decisions: [
           { title: 'A person makes the final call', desc: 'Rows the rules can’t sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed.' },
           { title: 'Two sites, kept apart', desc: 'Files are checked before every save, so one site’s data never lands in the other’s.' },
-          { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a How it works page, and plain messages explain what to do next.' },
+          { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a manager guide, and plain messages explain what to do next.' },
         ],
         screens: [
           { src: '../../assets/work/birk/metrics-outliers.jpg', alt: 'The Monthly update page in Birk Metrics. Files are loaded, months are picked, and the third step asks a person about a supplier name the tool doesn’t know.', caption: 'Sorting the outliers. The tool doesn’t know this supplier name, so it says so, suggests a fix, and waits for someone to choose.' },
@@ -106,14 +106,15 @@ const WORK = [
       { k: 'Company', v: 'Prox, a grocery savings app' },
       { k: 'Period', v: 'Apr 2026 – June 2026' },
       { k: 'Worked with', v: 'The founder and the development team' },
-      { k: 'Result', v: '28 screens down to 12, shipped' },
+      { k: 'Research', v: 'User surveys' },
+      { k: 'Result', v: '28 screens down to 12, and sign ups up 30 to 40%' },
     ],
     chapters: [
       {
         title: 'A long wait behind a spinner',
         body: [
           'When someone signs up for Prox, the app gathers live prices from the stores near them. That takes three to five minutes. The original flow put a spinner on the screen and left people there.',
-          'If you’ve never used an app before, a spinner with no explanation looks broken. You have no reason to trust it yet.',
+          'If you’ve never used an app before, a spinner with no explanation looks broken. You have no reason to trust it yet. That onboarding had a 65% drop off.',
         ],
       },
       {
@@ -125,7 +126,7 @@ const WORK = [
       },
       {
         title: 'Two ways to handle it',
-        body: ['I designed two approaches to the same wait, and we built both so the team could make an informed choice.'],
+        body: ['We surveyed users, and I designed two approaches to the same wait. We built both so the team could make an informed choice.'],
         phones: [
           { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent complete, a checklist of four stores with two finished, and a button to get a notification when deals are ready.', label: 'Tell the truth (shipped)', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
           { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. Number 107, with a progress bar and an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
@@ -148,7 +149,7 @@ const WORK = [
             'The location request moved to after you make an account, when it’s clear why the app needs it.',
             'Setup ends on your deals, so the first thing you see after waiting is what you waited for.',
           ],
-          'The founder reported that sign ups went up after the redesign. I’m leaving the numbers out until I’ve confirmed that Prox is fine with me sharing them.',
+          'After the redesign, the founder reported sign ups up 30 to 40%, with more than 500 users onboarded. I also shipped SwiftUI features for the iPhone app and added to its design system.',
         ],
         phones: [
           { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Three picked stores sit in a group at the top, with more options and a search field.', caption: 'Store selection. Most people shop at three or four stores, so it had to be quick to scan.' },
@@ -163,7 +164,7 @@ const WORK = [
         ],
       },
     ],
-    stack: ['Figma', 'React prototype', 'Capacitor for iOS'],
+    stack: ['Figma', 'React prototype', 'SwiftUI', 'Capacitor'],
   },
 
   {
@@ -174,11 +175,12 @@ const WORK = [
     disciplines: ['Product Design', 'Human Factors', 'SwiftUI'],
     thumb: '../../assets/work/cards/runa.webp',
     caseStudyUrl: 'runa.html',
+    repoUrl: 'https://github.com/manyworldss/Runa-OS',
     short: 'My iPhone app, now in TestFlight',
     blurb: 'An iPhone app that helps you remember what you’d forget, and finds time to do it. I lead the idea, the research, and the design, and I build it with Claude.',
     meta: [
       { k: 'Role', v: 'Idea, research, design, and build' },
-      { k: 'Status', v: 'In TestFlight, not on the App Store yet' },
+      { k: 'Status', v: 'In TestFlight with 10 testers' },
       { k: 'Platform', v: 'iPhone first, with a Mac version' },
       { k: 'Privacy', v: 'No account, no ads, no tracking' },
     ],
@@ -220,9 +222,24 @@ const WORK = [
         ],
       },
       {
+        title: 'What testers changed',
+        body: ['Ten people are testing Runa in TestFlight. Here are two things that changed because of their feedback.'],
+        decisions: [
+          { title: 'A spoken list stays a list', desc: 'On older iPhones, people used the keyboard’s microphone, and everything they said arrived as one line. If one thing had a time, the whole list became a single appointment. Now Runa notices the list and splits it.' },
+          { title: 'You can pick your own time', desc: 'Right after you add something, Runa offers the free times it found. Now you can also set the exact day and time yourself.' },
+        ],
+      },
+      {
+        title: 'Where AI fits',
+        body: [
+          'Runa’s times and numbers come from plain rules. On iPhones that support it, Apple’s on device model helps with small reading jobs, like a to-do the rules didn’t understand. Anything it touched is marked, and you can fix it in one tap.',
+          'I’m still experimenting with what else on device AI can do well. Whatever it ends up doing, the same rule applies: Runa suggests, and you decide.',
+        ],
+      },
+      {
         title: 'What I don’t know yet',
         body: [
-          'Runa is still in testing. The changes on this page came from using it myself, and I don’t have findings from other testers to share yet. I’ll add them here when I do.',
+          'Ten people is enough to show me what’s confusing. I don’t know yet if they’ll still be using Runa in a few months, or if it helps them get more done.',
           'The screens above are real, with a made up calendar. They’re from an earlier build, and the app has changed since.',
         ],
       },

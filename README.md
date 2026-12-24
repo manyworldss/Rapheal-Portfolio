@@ -26,7 +26,7 @@ Then, after any change:
 node scripts/build-standalone.js
 ```
 
-Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, `export/portfolio/index.html`, and the copy in `Rapheal-Portfolio/`. It stops with a list if a page points to a file that isn't there.
+Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, and the redirects in `Rapheal-Portfolio/` that keep old links working. It stops with a list if a page points to a file that isn't there.
 
 - `ui_kits/portfolio/work.jsx`: every project, in shelf order. The home page, the shelf, and the case study pages all read from it, so a fact only has to change in one place.
 - `ui_kits/portfolio/sections.jsx`: the home screen, the shelf, the game, and the footer.
@@ -37,6 +37,8 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 - `scripts/build-standalone.js`: page title, description, and social tags.
 
 `package.json` lives in `scripts/` on purpose. The root has to stay a plain static folder for Railway.
+
+`assets/Rapheal-Suber-Resume.pdf` is the resume linked from home, About, and Contact. Replace the file to update it.
 
 ## Adding a project
 

@@ -302,7 +302,7 @@ function Hero({ onOpen }) {
       </div>
       <div className="console-controls"><div className="d-pad" aria-hidden="true">✚</div><nav aria-label="Portfolio channels" className="channel-buttons">{CHANNELS.map(([id,num,label])=><button key={id} onClick={()=>onOpen(id)}><span>{num}</span>{label}<b aria-hidden="true">↗</b></button>)}</nav><div className="speaker" aria-hidden="true">/////</div></div>
     </div>
-    <div className="console-home-foot"><span>DESIGNED AND BUILT BY ME</span><a href="https://github.com/manyworldss" target="_blank" rel="noopener">GITHUB ↗</a></div>
+    <div className="console-home-foot"><span>DESIGNED AND BUILT BY ME</span><nav aria-label="Elsewhere"><a href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">RESUME ↗</a><a href="https://github.com/manyworldss" target="_blank" rel="noopener">GITHUB ↗</a></nav></div>
   </section>;
 }
 

@@ -17,13 +17,14 @@ function AboutContent() {
           <p>
             Most recently I designed and built internal tools for an aerospace company, including one that non-technical staff use at two sites.
           </p>
+          <a className="console-button about-resume" href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">Read my resume (PDF) ↗</a>
         </div>
         <div className="spec-sheet">
           {[
             ['Focus', 'UX engineering · product design · human factors · human-AI interaction'],
-            ['Design', 'Figma · prototyping · design systems · accessibility'],
+            ['Design', 'Figma · prototyping · interaction design · design systems · accessibility'],
             ['Research', 'Interviews · surveys · usability testing · heuristic evaluation · rubric design'],
-            ['Build', 'React / TypeScript · Swift / SwiftUI · HTML and CSS · Python'],
+            ['Build', 'SwiftUI · React · TypeScript · HTML and CSS · Python · Claude Code · Cursor'],
             ['Education', 'B.S. Human Factors Psychology (STEM) · Embry-Riddle Aeronautical University · Expected March 2028 · GPA 3.7/4.0'],
             ['Coursework', 'HCI · Cognitive Systems Engineering · Research Methods · Technical Writing · HFES member'],
           ].map(([k,v])=>(
@@ -38,11 +39,11 @@ function AboutContent() {
         <p className="console-label">Experience</p>
         <h2 id="experience-heading">Where I’ve worked</h2>
         {[
-          ['Birk Aerosystems', 'Software Engineer · Contract', 'Nov 2026 – Dec 2026', 'Designed and built Birk Metrics, an audit preparation tool for quality staff at two sites. I also built a supplier survey tool and an offline project board for hardware engineers.'],
-          ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct 2025 – Oct 2026', 'Evaluated 500+ AI-generated interfaces and reasoning tasks. Built an interaction bug taxonomy adopted by a 12 person team and wrote seven communication rubrics used by hundreds of contractors.'],
-          ['Prox', 'UX Engineer · Contract', 'Apr 2026 – June 2026', 'Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. Worked directly with the founder and the development team.'],
-          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Used customer conversations and support tickets to improve onboarding, which cut related support requests by 35%.'],
-          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Cut device setup for new hires from two hours to under 20 minutes, and taught election technology to more than 300 people.'],
+          ['Birk Aerosystems', 'Software Engineer · Contract', 'Nov 2026 – Dec 2026', 'Interviewed and surveyed staff, then designed and built Birk Metrics, an audit preparation tool used at two sites. I also built a supplier survey tool and an offline project board for hardware engineers.'],
+          ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct 2025 – Oct 2026', 'Evaluated 500+ AI-generated interfaces and reasoning tasks. Built a taxonomy of interface and interaction defects that a 12 person team adopted, and wrote seven rubrics, used by hundreds of contractors, for how a coding agent talks to developers.'],
+          ['Prox', 'UX Engineer · Contract', 'Apr 2026 – June 2026', 'Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. The founder reported sign ups up 30 to 40%. I also shipped SwiftUI features for the iPhone app.'],
+          ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Turned survey, email, and in app feedback into onboarding fixes that cut related support requests by 35%. Shipped three features across UX and frontend.'],
+          ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Trained election officials and poll workers, and presented election technology in more than 20 sessions to over 300 people. Cut device setup for new hires from two hours to under 20 minutes.'],
         ].map(([company,role,period,description],i)=><Reveal as="article" key={company} delay={i*70} y="12px"><span className="experience-index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><div className="experience-head"><h3>{company}</h3><span>{period}</span></div><p className="experience-role">{role}</p><p>{description}</p></div></Reveal>)}
       </section>
     </div>
@@ -89,9 +90,9 @@ function ContactContent({ onOpen }) {
         <a className="contact-tile" href="https://github.com/manyworldss" target="_blank" rel="noopener">
           <span className="console-label">GitHub</span><strong>manyworldss</strong><b aria-hidden="true">↗</b>
         </a>
-        <button className="contact-tile" onClick={() => onOpen('work')}>
-          <span className="console-label">Case studies</span><strong>See the work first</strong><b aria-hidden="true">→</b>
-        </button>
+        <a className="contact-tile" href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">
+          <span className="console-label">Resume</span><strong>Read the PDF</strong><b aria-hidden="true">↗</b>
+        </a>
       </div>
     </div>
   );
