@@ -41,7 +41,7 @@ const WORK = [
       {
         title: 'Problem',
         body: [
-          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data. The reporting was done in Excel and shared by about 30 people. Audit prep took an estimated 90 to 120 team hours a week.',
+          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data. They did it in Excel files shared by about 30 people, and audit prep took an estimated 90 to 120 team hours a week.',
           'Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.',
         ],
       },
@@ -57,7 +57,7 @@ const WORK = [
       {
         title: 'Approach',
         body: [
-          'I interviewed and surveyed the staff who would use it, and worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
+          'I interviewed and surveyed the staff who would use it to learn where the process broke down, then designed the tool around those problems. I worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
           'Birk Metrics is a single file that opens in Edge. It reads the two logs, matches supplier names, sorts out quantities, and works out customer and supplier delivery and quality for each month. When the months are closed, the Audit PDF page turns them into a report for the auditors.',
         ],
       },
@@ -78,7 +78,7 @@ const WORK = [
       {
         title: 'Outcome',
         body: [
-          'Birk Metrics went live at both the California and Florida sites and replaced the Excel reporting. Audit prep went from an estimated 90 to 120 team hours a week to a couple of hours.',
+          'Birk Metrics replaced the shared Excel files, and staff run it themselves at both the California and Florida sites. Audit prep went from an estimated 90 to 120 team hours a week to a couple of hours.',
           'It reads a full log in seconds, and the team reviews every correction before a month is closed. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
         ],
       },
