@@ -101,26 +101,6 @@ function ContactContent({ onOpen }) {
 /* ---- Banner sprites: one small ASCII loop per channel ---- */
 const bannerPad = (s, w) => s + ' '.repeat(Math.max(0, w - s.length));
 
-/* Case studies: a cartridge drops into the console, loads, and ejects. */
-function cartridgeFrames() {
-  const labels = WORK.map((w) => w.code.replace('-', '').slice(0, 4));
-  const blank = ' '.repeat(20), out = [];
-  labels.forEach((label) => {
-    const cart = ['     .--------.     ', '     |  ____  |     ', '     | |' + label + '| |     ', "     '--------'     "];
-    const frame = (y, msg) => {
-      const rows = [blank, blank, blank, blank];
-      cart.forEach((line, j) => { if (y + j < 4) rows[y + j] = line; });
-      rows.push(' ___[__________]___ ', '|' + ' '.repeat(18) + '|', '| ' + bannerPad(msg, 16) + ' |', '|' + '_'.repeat(18) + '|');
-      return rows.join('\n');
-    };
-    out.push(frame(0, '> INSERT'), frame(0, '> INSERT'), frame(1, '> INSERT'), frame(2, '> INSERT'), frame(3, '> INSERT'));
-    for (let k = 0; k <= 4; k++) out.push(frame(3, 'LOAD [' + '#'.repeat(k) + ' '.repeat(4 - k) + ']'));
-    out.push(frame(3, '> START'), frame(3, ''), frame(3, '> START'), frame(3, '> START'));
-    out.push(frame(2, '  EJECT'), frame(1, '  EJECT'), frame(0, '  EJECT'));
-  });
-  return out;
-}
-
 /* About: player one walks to the star while the XP bar fills, then levels up. */
 function walkerFrames() {
   const out = [];
@@ -165,21 +145,24 @@ function signalFrames() {
 }
 
 const BANNER_ART = {
-  work:      { frames: cartridgeFrames(), fps: 5 },
   about:     { frames: walkerFrames(),    fps: 6 },
   currently: { frames: equalizerFrames(), fps: 6 },
   contact:   { frames: signalFrames(),    fps: 4 },
 };
 
-function SectionView({ channel, label, title, intro, status = 'Ready', art, onBack, children }) {
+/* `plain` skips the console frame for views that bring their own console. */
+function SectionView({ channel, label, title, intro, status = 'Ready', art, plain, onBack, children }) {
   // The intro prints in once the title has finished typing.
   const printDelay = 180 + title.length * 55 + 120;
   return (
-    <div className="rs-viewin section-view">
+    <div className={'rs-viewin section-view' + (plain ? ' is-plain' : '')}>
       <div className="rs-viewin-1 section-topbar">
         <button data-hot onClick={onBack} className="rs-back"><span aria-hidden="true">←</span> Console</button>
       </div>
-      <header className="rs-viewin-2 screen-shell">
+      {plain ? <header className="rs-viewin-2 plain-head">
+        <h1><TypeOn text={title} /></h1>
+        <p>{intro}</p>
+      </header> : <header className="rs-viewin-2 screen-shell">
         <div className="handheld-rim"><span><i /> Rapheal Suber / Portfolio</span><span>CH {channel} / 04</span></div>
         <div className="lcd-screen lcd-live screen-banner">
           <div className="lcd-status"><span>CH {channel} / {label}</span><span><Led />{status}</span></div>
@@ -191,7 +174,7 @@ function SectionView({ channel, label, title, intro, status = 'Ready', art, onBa
             {art && <AsciiLoop className="banner-art" frames={art.frames} fps={art.fps} />}
           </div>
         </div>
-      </header>
+      </header>}
       <div className="rs-viewin-3">{children}</div>
       <style>{`
         /* The frame settles first, then the content rises under it,
@@ -249,9 +232,8 @@ function App() {
       <main id="top" style={{ position:'relative', zIndex:1 }}>
         {view === 'home' && <Hero onOpen={onOpen} />}
         {view === 'work' && (
-          <SectionView channel="01" label="Case Studies" title="Case studies" art={BANNER_ART.work}
-            intro="What I made, why I made it that way, and what I know about how it worked."
-            status={WORK.length + ' cartridges'} onBack={home}>
+          <SectionView title="Case studies" plain onBack={home}
+            intro="What I made, why I made it that way, and what I know about how it worked.">
             <CaseStudies items={WORK} />
             <Footer onOpen={onOpen} current="work" />
           </SectionView>

@@ -57,7 +57,7 @@ function ScrollProgress() {
     return () => removeEventListener('scroll', onScroll);
   }, []);
   return <div ref={ref} aria-hidden="true" style={{ position:'fixed', top:0, left:0, right:0, height:2, zIndex:900,
-    transformOrigin:'0 50%', transform:'scaleX(0)', background:'var(--accent)',
+    transformOrigin:'0 50%', transform:'scaleX(0)', background:'var(--signal-line)',
     transition:'transform 0.1s linear' }} />;
 }
 

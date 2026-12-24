@@ -33,3 +33,6 @@ document.getElementById('theme-toggle')?.addEventListener('click', () => {
     scroll.scrollTo(0, 0);
   }));
 })();
+
+// "All projects" goes back to this cartridge still loaded.
+try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().replace('.html', '')); } catch {}

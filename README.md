@@ -1,6 +1,6 @@
 # Rapheal Suber: Portfolio
 
-My portfolio site. I'm a UX engineer and product designer with a background in human factors. The home page looks like a handheld game console, and each project is a cartridge on the shelf.
+My portfolio site. I'm a UX engineer and product designer with a background in human factors. The home page looks like a handheld game console, and each case study is a cartridge you push into it.
 
 Projects, in order: Birk Metrics, Prox, Runa, Reach, North Star, and Celio.
 
@@ -28,8 +28,9 @@ node scripts/build-standalone.js
 
 Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, and the redirects in `Rapheal-Portfolio/` that keep old links working. It stops with a list if a page points to a file that isn't there.
 
-- `ui_kits/portfolio/work.jsx`: every project, in shelf order. The home page, the shelf, and the case study pages all read from it, so a fact only has to change in one place.
-- `ui_kits/portfolio/sections.jsx`: the home screen, the shelf, the game, and the footer.
+- `ui_kits/portfolio/work.jsx`: every project, in cartridge order. The home page, the cartridge dock, and the case study pages all read from it, so a fact only has to change in one place.
+- `ui_kits/portfolio/sections.jsx`: the home screen, the cartridge dock, the game, and the footer.
+- `ui_kits/portfolio/currently.jsx`: the daily pick and the shelf of films, series, books, and records.
 - `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
 - `scripts/build-project-pages.js`: the case study template.
 - `css/project-console.css` and `js/project-console.js`: case study styles, the theme switch, and the larger view for screenshots.
@@ -42,7 +43,7 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 
 ## Adding a project
 
-Add a record to `work.jsx`, a 1400 × 636 shelf image in `assets/work/cards/`, and a 1200 × 630 social image in `assets/og/` named after the project's `id`. Then build.
+Add a record to `work.jsx`, a 1400 × 636 cartridge image in `assets/work/cards/`, and a 1200 × 630 social image in `assets/og/` named after the project's `id`. Then build.
 
 ## Images
 
@@ -55,4 +56,4 @@ Add a record to `work.jsx`, a 1400 × 636 shelf image in `assets/work/cards/`, a
 
 ## Interaction
 
-The shelf works with touch, a trackpad, the previous and next controls, and the arrow keys. Screenshots open larger in a dialog that closes with Escape. The theme choice is remembered. Motion is off when the system asks for reduced motion.
+The cartridge dock works with touch, a mouse, and the arrow keys. Press a loaded cartridge again to open its case study. Screenshots open larger in a dialog that closes with Escape. The theme choice is remembered. Motion is off when the system asks for reduced motion.

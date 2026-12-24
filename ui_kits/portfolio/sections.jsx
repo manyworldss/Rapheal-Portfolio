@@ -40,7 +40,7 @@ function Nav({ onOpen, onHome, view }) {
           <button data-hot onClick={onHome} aria-label="Back to the console" style={{ display:'inline-flex', alignItems:'center', gap:'0.65rem',
             fontFamily:'var(--font-display)', fontSize:'0.95rem', fontWeight:'var(--fw-semibold)', letterSpacing:'-0.01em',
             color:'var(--text-strong)', flexShrink:0 }}>
-            <span style={{ width:8, height:8, background:'var(--accent)' }} />
+            <span style={{ width:8, height:8, background:'var(--signal-line)' }} />
             <span>Rapheal Suber</span>
           </button>
         ) : <span />}
@@ -57,7 +57,7 @@ function NavLink({ label, active, onClick }) {
   return (
     <button data-hot onClick={onClick} onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)} aria-current={active ? 'page' : undefined}
       style={{ fontSize:'var(--text-sm)', color: (h || active) ? 'var(--text-strong)' : 'var(--text-muted)',
-        textDecoration: active ? 'underline' : 'none', textDecorationColor:'var(--accent)', textUnderlineOffset:'6px', textDecorationThickness:'2px',
+        textDecoration: active ? 'underline' : 'none', textDecorationColor:'var(--signal-line)', textUnderlineOffset:'6px', textDecorationThickness:'2px',
         transition:'color var(--dur-2) var(--ease-soft)' }}>{label}</button>
   );
 }
@@ -308,40 +308,66 @@ function Hero({ onOpen }) {
 
 function PrimaryBtn({ children, onClick }) { return <button className="console-button" onClick={onClick}>{children} →</button>; }
 
+/* Case studies are cartridges standing in a six slot console. Pushing one down
+   loads it on the screen. Pressing the loaded one again opens it. */
+const LAST_CART = 'rs-cart';
 function CaseStudies({ items }) {
-  const rail = React.useRef(null);
-  const [active,setActive] = useStateS(0);
-  useEffectS(() => {
-    const node = rail.current;
-    if (!node) return;
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let raf=0;
-    const update=()=>{
-      raf=0;
-      const cards=[...node.children];
-      let nearest=0, distance=Infinity;
-      cards.forEach((card,i)=>{const delta=card.offsetLeft-node.offsetLeft-node.scrollLeft;const d=Math.abs(delta);if(d<distance){distance=d;nearest=i;}if(!media.matches)card.style.setProperty('--card-px',Math.max(-14,Math.min(14,delta*.025))+'px');});
-      setActive(nearest);
-    };
-    const scroll=()=>{if(!raf)raf=requestAnimationFrame(update);};
-    node.addEventListener('scroll',scroll,{passive:true});update();
-    return()=>{cancelAnimationFrame(raf);node.removeEventListener('scroll',scroll);};
-  },[]);
-  const select = i => {
-    const node=rail.current;
-    const card=node.children[Math.max(0,Math.min(items.length-1,i))];
-    node.scrollTo({left:card.offsetLeft-node.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  const [active, setActive] = useStateS(() => {
+    let id = null;
+    try { id = sessionStorage.getItem(LAST_CART); } catch (e) {}
+    return Math.max(0, items.findIndex((it) => it.id === id));
+  });
+  const carts = React.useRef([]);
+  const item = items[active];
+  const load = (i, focus) => {
+    setActive(i);
+    try { sessionStorage.setItem(LAST_CART, items[i].id); } catch (e) {}
+    if (focus) carts.current[i].focus();
   };
-  return <section id="work" className="project-library">
-    <div className="library-toolbar"><span className="library-count">Cartridge <span key={active} className="flick">{pad2(active+1)}</span> / {pad2(items.length)}</span><div><button aria-label="Previous project" disabled={active===0} onClick={()=>select(active-1)}>←</button><button aria-label="Next project" disabled={active===items.length-1} onClick={()=>select(active+1)}>→</button></div></div>
-    <div className="cartridge-rail" ref={rail} role="region" aria-label="Case studies, scroll horizontally" tabIndex="0" onKeyDown={e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(active+(e.key==='ArrowRight'?1:-1));}}}>
-      {items.map((item,i)=><article className={'cartridge cartridge-'+item.id+(i===active?' is-active':'')} style={{'--i':i}} key={item.id}>
-        <div className="cartridge-heading"><span>{item.code}</span><span>{item.status}</span><span aria-hidden="true">▥</span></div>
-        <div className="cartridge-media"><img src={item.thumb} alt="" width="1400" height="636" loading={i<2?'eager':'lazy'}/><span className="media-index" aria-hidden="true">{pad2(i+1)}</span></div>
-        <div className="cartridge-copy"><div className="console-label">{item.disciplines.join(' / ')}</div><h2>{item.title}</h2><p>{item.blurb}</p><a className="console-button" href={item.caseStudyUrl} aria-label={'Read the '+item.title+' case study'}>Read the case study →</a></div>
-      </article>)}
+  const onKey = (e) => {
+    const last = items.length - 1;
+    const to = { ArrowRight: active === last ? 0 : active + 1, ArrowLeft: active === 0 ? last : active - 1, Home: 0, End: last }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    load(to, true);
+  };
+  return <section className="dock">
+    <div className="dock-slots" role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
+      {items.map((it, i) => <div className={'slot' + (i === active ? ' is-loaded' : '')} style={{ '--i': i }} role="presentation" key={it.id}>
+        <div className="slot-well" role="presentation">
+          <button type="button" role="tab" id={'cart-' + it.id} ref={(el) => { carts.current[i] = el; }} className="cart"
+            aria-selected={i === active} aria-controls="dock-screen" tabIndex={i === active ? 0 : -1}
+            onClick={() => { if (i === active) location.href = it.caseStudyUrl; else load(i); }}>
+            <span className="cart-grip" aria-hidden="true" />
+            <span className="cart-label">
+              <span className="cart-code">{it.code}</span>
+              <strong>{it.title}</strong>
+              <img src={it.thumb} alt="" width="1400" height="636" />
+            </span>
+            <span className="cart-arrow" aria-hidden="true">▼</span>
+            <span className="cart-pins" aria-hidden="true" />
+            {i === active && <span className="sr-only">, loaded. Press again to open the case study.</span>}
+          </button>
+        </div>
+        <span className="slot-led" aria-hidden="true" />
+      </div>)}
     </div>
-    <div className="library-bottom"><span>Swipe, scroll, or use ← →</span><div className="library-dots">{items.map((it,i)=><button key={it.id} aria-label={'Go to '+it.title} aria-current={i===active?'true':undefined} onClick={()=>select(i)}/>)}</div><span aria-live="polite">{items[active].title}</span></div>
+    <div className="handheld dock-console">
+      <div className="handheld-rim"><span><i /> Slot {pad2(active + 1)} / {pad2(items.length)}</span><span className="dock-hint">Push a cartridge in, then press start</span></div>
+      <div className="lcd-screen lcd-live dock-screen" id="dock-screen" role="tabpanel" aria-labelledby={'cart-' + item.id}>
+        <div className="lcd-status"><span>{item.code} / {item.status}</span><span><Led />Loaded</span></div>
+        <div className="dock-body" key={item.id}>
+          <div className="dock-copy">
+            <h2>{item.title}</h2>
+            <p className="dock-tags">{item.disciplines.join(' / ')}</p>
+            <p>{item.blurb}</p>
+            <a className="start-button" href={item.caseStudyUrl} aria-label={'Read the ' + item.title + ' case study'}><span className="press" aria-hidden="true">▶</span> Read the case study</a>
+          </div>
+          <a className="dock-art" href={item.caseStudyUrl} tabIndex="-1" aria-hidden="true"><img src={item.thumb} alt="" width="1400" height="636" /></a>
+          <div className="dock-load" aria-hidden="true"><span>Loading {item.title}</span><i /></div>
+        </div>
+      </div>
+    </div>
   </section>;
 }
 
