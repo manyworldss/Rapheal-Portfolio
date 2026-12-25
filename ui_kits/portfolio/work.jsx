@@ -4,12 +4,21 @@
    the shelf. `scripts/build-project-pages.js` turns `chapters` into the six
    case study pages, so every page shares one template and one set of facts.
 
-   Chapter fields:
+   Chapter fields. The last four are drawn in the order you list them:
      title      the heading
      body       paragraphs (strings) and lists (arrays of strings)
      decisions  [{ title, desc }]
-     phones     [{ src, alt, label?, caption }]  phone screens, side by side
+     phones     [{ src, alt, label?, caption }]  phone screens, side by side.
+                A film has { video, poster, still? } instead of src. `still` is
+                the frame shown when motion is off. `island: true` draws the
+                camera cutout if the picture doesn't have one.
      screens    [{ src, alt, caption, narrow? }] wider screenshots
+     results    { title, of, rows: [{ k, v, best? }], note }  how many each one
+                got right, out of the same set
+
+   The picture at the top is one of hero, heroVideo, heroPhones, or heroScene.
+   heroScene is one picture for light and one for dark, each with a `small`
+   version for phones.
 
    Links at the top of a page:
      tryUrl     something to use, shown as the yellow button (label: tryLabel)
@@ -28,20 +37,20 @@ const WORK = [
     blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
     heroVideo: '../../assets/work/birk/metrics-demo.mp4',
     heroPoster: '../../assets/work/birk/metrics-demo-poster.jpg',
-    heroCaption: 'Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Recorded with fictional customers, suppliers, and log data. Real company data stays on company computers.',
+    heroCaption: 'Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Every customer, supplier, and log row on this page is fictional. Real company data stays on company computers.',
     meta: [
       { k: 'Role', v: 'Software Engineer (Contract)' },
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
       { k: 'Period', v: 'Nov 2026 – Dec 2026' },
       { k: 'Used by', v: 'Quality staff in California and Florida' },
       { k: 'My part', v: 'Interviews, surveys, design, build, and testing' },
-      { k: 'Media', v: 'Fictional customers and suppliers throughout' },
+      { k: 'Result', v: 'Audit prep cut from an estimated 90 to 120 team hours a week to a couple of hours' },
     ],
     chapters: [
       {
         title: 'Problem',
         body: [
-          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data.',
+          'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data. They did it in Excel files shared by about 30 people, and audit prep took an estimated 90 to 120 team hours a week.',
           'Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.',
         ],
       },
@@ -57,7 +66,7 @@ const WORK = [
       {
         title: 'Approach',
         body: [
-          'I interviewed and surveyed the staff who would use it, and worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
+          'I interviewed and surveyed the staff who would use it to learn where the process broke down, then designed the tool around those problems. I worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
           'Birk Metrics is a single file that opens in Edge. It reads the two logs, matches supplier names, sorts out quantities, and works out customer and supplier delivery and quality for each month. When the months are closed, the Audit PDF page turns them into a report for the auditors.',
         ],
       },
@@ -78,8 +87,8 @@ const WORK = [
       {
         title: 'Outcome',
         body: [
-          'Birk Metrics went live at both the California and Florida sites. It reads a full log in seconds, and the team reviews every correction before a month is closed.',
-          'I haven’t measured how much time it saves, so I can’t give you a number for that. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
+          'Birk Metrics replaced the shared Excel files, and staff run it themselves at both the California and Florida sites. Audit prep went from an estimated 90 to 120 team hours a week to a couple of hours.',
+          'It reads a full log in seconds, and the team reviews every correction before a month is closed. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
         ],
       },
       {
@@ -194,73 +203,107 @@ const WORK = [
     meta: [
       { k: 'Role', v: 'Idea, research, design, and build' },
       { k: 'Status', v: 'In TestFlight with 10 testers' },
-      { k: 'Platform', v: 'iPhone first, with a Mac version' },
+      { k: 'Platform', v: 'iPhone' },
       { k: 'Privacy', v: 'No account, no ads, no tracking' },
     ],
-    heroPhones: [
-      { src: '../../assets/work/runa/voice.webp', island: true, alt: 'Runa listening. Three to-dos it heard are listed: essay due Friday, groceries tomorrow, call the bank.' },
-      { src: '../../assets/work/runa/runway.webp', island: true, alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days.' },
+    heroScene: [
+      { mode: 'light', src: '../../assets/work/runa/hero-day.webp', small: '../../assets/work/runa/hero-day-phone.webp' },
+      { mode: 'dark', src: '../../assets/work/runa/hero-night.webp', small: '../../assets/work/runa/hero-night-phone.webp' },
     ],
-    heroCaption: 'Say a list out loud and Runa splits it into separate to-dos. Runway drafts a time for each one. These are real screens from an earlier build, with a made up calendar.',
+    heroAlt: 'Runa on three iPhones. In the middle, Today says Maya’s birthday is on Saturday and asks: got a gift yet? On the left, the week, with Friday the heavy day. On the right, a list said out loud, sorted into three to-dos.',
+    heroCaption: 'Runa spots the heavy day, brings up the gift before the birthday, and turns what you say into a list. These are real screens from the app, with a made up week.',
     chapters: [
       {
         title: 'Why I’m making it',
         body: [
-          'A calendar shows what’s booked. It doesn’t show the essay, the groceries, or the call you keep putting off, so a day can look open and still be too full. A to-do list has the opposite problem. It knows everything you have to do and has no idea when you’ll have time.',
-          'Runa puts the two together. You tell it what you need to do, and it finds a time that fits around what’s already there.',
+          'A calendar shows where you have to be. It doesn’t show the gift, the groceries, or the call you keep putting off, so a day can look open and still be too full. A to-do list has the opposite problem. It shows everything you have to do and has no idea when you’ll have time.',
+          'Runa puts the two together. If Maya’s birthday is on Saturday, it asks if you’ve got a gift yet and finds a time that’s free. A trip brings up packing, and an interview brings up time to prepare.',
+        ],
+      },
+      {
+        title: 'The research behind it',
+        body: ['Runa is also my research project in human factors. I log every decision and what it rests on: a study, feedback, my own life, or a guess.'],
+        phones: [
+          { video: '../../assets/work/runa/plan.mp4', poster: '../../assets/work/runa/plan-poster.webp', alt: 'A film of Runa. Today asks about a gift for Maya’s birthday, and one tap gives it a time. Then Week opens, and four more to-dos each get a time.', label: 'From a birthday to a plan', caption: 'One tap gives the gift a time. Then Runa lays out the rest of the list. The waits are cut short.' },
+        ],
+        decisions: [
+          { title: 'It brings up what you’d forget', desc: 'People use the things around them to remember for them, like a note on the door (Risko and Gilbert, 2016).' },
+          { title: 'It gives every to-do a time', desc: 'Deciding when you’ll do something makes you much more likely to do it (Gollwitzer, 1999).' },
+          { title: 'It waits for your tap', desc: 'People stop checking a helper that’s usually right (Parasuraman and Manzey, 2010).' },
+          { title: 'It says which day is heavy', desc: 'Work feels heavy when the time you need gets close to the time you have (Hendy, Liao, and Milgram, 1997).' },
+          { title: 'It gives “Not now” somewhere to go', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own step.' },
+          { title: 'It stays quiet', desc: 'Interruptions cost attention (Adamczyk and Bailey, 2004). Notifications are few and optional, with no streaks and no badges.' },
         ],
       },
       {
         title: 'Runa suggests, you decide',
+        body: ['Runa finds a time for every open to-do and lays them out across your week. It’s only a draft, and nothing goes on your calendar until you tap.'],
+        phones: [
+          { src: '../../assets/work/runa/week-heavy.webp', alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is.', label: 'The heavy day, early', caption: 'Your to-dos count along with your calendar.' },
+          { src: '../../assets/work/runa/runway-draft.webp', alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'A draft until you tap', caption: 'The x takes one off, and the note says nothing is on your calendar yet.' },
+          { src: '../../assets/work/runa/not-now.webp', alt: 'The choices under Not now in Runa: Just 30 minutes, Another time, Ask me tomorrow, and I’m good, drop it.', label: '“Not now” is fine', caption: '“I’m good, drop it” covers both already did it and not doing it, so nobody has to explain.' },
+        ],
+      },
+      {
+        title: 'The AI reads, and code checks it',
         body: [
-          'Runway takes everything on your list and drafts a time for each thing. You can take one off or add them all, and move any of them later. Nothing goes on your calendar until you tap.',
-          'When software rearranges your week for you, you stop knowing why it looks the way it does. Research on automation has found this for years: when a system acts on its own, people lose track of what’s going on (Endsley and Kiris, 1995), and how much a system does by itself is a design choice you make for each step (Parasuraman, Sheridan, and Wickens, 2000). So Runa does the arranging and leaves the decision to you.',
+          'You can say your whole list out loud and Runa sorts it on your phone. Plain rules did that at first, and on 30 made up lists they got 8 right.',
+          'Now Apple’s AI, the one that runs on the phone, reads what you said, and code takes out anything you didn’t say. You still check the list before it’s added, and you can tap a name to fix it.',
         ],
         phones: [
-          { src: '../../assets/work/runa/runway.webp', island: true, alt: 'Runa’s Week screen with a Runway draft: five to-dos placed over four days, a button to add all five, and a note that nothing is on your calendar yet.', label: 'A draft you can change', caption: 'Five to-dos over four days. Each one has an x to take it off, and the note at the bottom says nothing is on your calendar yet.' },
+          { video: '../../assets/work/runa/say.mp4', poster: '../../assets/work/runa/say-poster.webp', still: '../../assets/work/runa/say-still.webp', alt: 'A film of Runa listening. Each to-do shows up as it’s said, then Runa says it got three things, and one tap adds them all.', label: 'Say the whole list', caption: 'Each to-do it understands becomes a star. Then you check the list and add it.' },
+        ],
+        results: {
+          title: '30 new lists, sorted three ways',
+          of: 30,
+          rows: [
+            { k: 'Rules alone', v: 16 },
+            { k: 'AI alone', v: 5 },
+            { k: 'Both together', v: 25, best: true },
+          ],
+          note: 'A list only counted if you’d leave every line as it is. The rules had learned from earlier mistakes by then.',
+        },
+        decisions: [
+          { title: 'Neither one is good alone', desc: 'The AI understands how people talk, but it makes things up. Code can’t follow a ramble, but it can always tell if you said a word.' },
+          { title: 'Examples end up in the answer', desc: 'The first instructions had three sample lists, and “do laundry” showed up for people who never said it. A small model needs the rule, not a sample.' },
+          { title: 'AI can add, but it can’t overrule', desc: 'It read “Team standup” as a deadline, so three ordinary days said heavy. People stop listening to a warning that’s often wrong (Breznitz, 1984), so now the plain meaning of a title wins.' },
         ],
       },
       {
-        title: 'I tested it on a real week of mine',
+        title: 'It looks like an old almanac',
         body: [
-          'I gave Runway one of my own weeks: full time work, six assignments, groceries, and a trip. It gave my research paper two of the five hours it needed.',
-          'That told me big work needed to be split up. Now a large to-do gets several shorter sittings on different days, and that week is one of the app’s automatic tests, so it can’t break again without me knowing.',
+          'An almanac is the book people opened each year to see what was coming and when to do things. That’s close to what Runa does, so I picked that look over three others: one ink on one paper, with an engraved picture.',
+          'The sun or moon climbs as your next thing gets close. Old calendars printed the important days in red, and Runa’s second color marks the day on your soonest to-do. All five themes pass the contrast checks, day and night.',
+        ],
+        screens: [
+          { src: '../../assets/work/runa/themes.webp', alt: 'Runa’s Today screen in five themes, by day on top and by night below. Each theme has its own colors and its own engraved picture.', caption: 'Nightfall, High Tide, Seedtime, Harvest, and New Moon. Day is on top and night is below.' },
         ],
       },
       {
-        title: 'What I took out',
-        body: ['Using Runa myself showed me that two things had to go.'],
+        title: 'What changed once people used it',
+        body: ['The first three came from living with Runa myself. The last two came from testers.'],
         phones: [
-          { src: '../../assets/work/runa/today.webp', island: true, alt: 'An earlier Today screen in Runa, with a large arc showing the day and the words Hold and slide to read.', label: 'Before', caption: 'An earlier Today screen. The big arc in the middle is gone from the iPhone now.' },
+          { src: '../../assets/work/runa/before.webp', island: true, alt: 'An earlier Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'Before', caption: 'You slid your finger along the arc to read your day.' },
+          { src: '../../assets/work/runa/now.webp', alt: 'Today in Runa now. The top card suggests groceries at 7 PM, and the day’s events are listed under it.', label: 'Now', caption: 'The same suggestion, with your day right under it.' },
         ],
         decisions: [
-          { title: 'The arc', desc: 'You slid your finger along it to read your day, so your thumb covered the answer. It also got in the way of scrolling. If you have to touch something to read it, your finger can’t be on top of what it says.' },
-          { title: 'Easy, medium, or hard', desc: 'Every to-do used to ask how hard it was, and a hard hour counted as 1.3 hours. Those numbers were mine, not from a study. Runa goes by time now: how long something is, when it’s due, and how much room you have.' },
-        ],
-      },
-      {
-        title: 'What testers changed',
-        body: ['Ten people are testing Runa in TestFlight. Here are two things that changed because of their feedback.'],
-        decisions: [
-          { title: 'A spoken list stays a list', desc: 'On older iPhones, people used the keyboard’s microphone, and everything they said arrived as one line. If one thing had a time, the whole list became a single appointment. Now Runa notices the list and splits it.' },
-          { title: 'You can pick your own time', desc: 'Right after you add something, Runa offers the free times it found. Now you can also set the exact day and time yourself.' },
-        ],
-      },
-      {
-        title: 'Where AI fits',
-        body: [
-          'Runa’s times and numbers come from plain rules. On iPhones that support it, Apple’s on device model helps with small reading jobs, like a to-do the rules didn’t understand. Anything it touched is marked, and you can fix it in one tap.',
-          'I’m still experimenting with what else on device AI can do well. Whatever it ends up doing, the same rule applies: Runa suggests, and you decide.',
+          { title: 'The arc is gone', desc: 'Your thumb covered the answer while you read it. If you have to touch something to read it, your finger can’t be on top of what it says.' },
+          { title: 'No more easy, medium, or hard', desc: 'Every to-do used to ask how hard it was, and a hard hour counted as 1.3 hours. Those numbers were mine, not from a study, so now Runa goes by time.' },
+          { title: 'Big work gets split up', desc: 'I gave it one of my own weeks, and my research paper got two of its five hours. Now a big to-do gets several shorter sittings, and that week is one of the app’s automatic tests.' },
+          { title: 'A spoken list stays a list', desc: 'On older iPhones, people used the keyboard’s microphone, and everything they said arrived as one line. Now Runa offers to split it.' },
+          { title: 'You can pick your own time', desc: 'Runa still offers a time it found, but you can also set your own.' },
         ],
       },
       {
         title: 'What I don’t know yet',
         body: [
-          'Ten people is enough to show me what’s confusing. I don’t know yet if they’ll still be using Runa in a few months, or if it helps them get more done.',
+          'My testers haven’t tried the almanac look yet, or the AI that reads a spoken list, so I don’t know what they’ll think of either.',
+          'The voice test used made up lists. A computer’s voice read 35 of them out loud and Runa got 27 right, but a quiet room isn’t a kitchen. Real people talking comes next.',
+          'Ten people is enough to show me what’s confusing, but not enough to show that Runa works. So I’m going to ask how often it brought up something they’d forgotten. My bar is 6 in 10 saying it happened at least once.',
         ],
       },
     ],
-    stack: ['Swift', 'SwiftUI', 'Claude'],
+    stack: ['Swift', 'SwiftUI', 'Apple Foundation Models', 'Claude'],
   },
 
   {
