@@ -23,11 +23,16 @@ document.getElementById('theme-toggle')?.addEventListener('click', () => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const small = a.querySelector('img');
+    // On a phone, some pictures only show their middle. The whole one opens there too.
+    const source = a.querySelector('source');
+    const isPart = !!source && matchMedia(source.media).matches;
+    img.onload = () => scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0);
     img.src = a.href;
     img.alt = small.alt;
-    img.width = small.width;
-    img.height = small.height;
+    img.width = small.getAttribute('width');
+    img.height = small.getAttribute('height');
     box.classList.toggle('is-phone', a.classList.contains('phone'));
+    box.classList.toggle('is-scene', isPart);
     caption.textContent = a.dataset.caption;
     box.showModal();
     scroll.scrollTo(0, 0);

@@ -19,6 +19,8 @@ const loadWork = () => load('work.jsx').WORK;
 /* The menu and the footer links, shared with the home page. */
 const { SITE_NAV, SITE_LINKS, SITE_ICON, SITE_SIGNATURE } = load('site.jsx');
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* Words on the page. "to-do" never breaks at its hyphen. */
+const words = v => esc(v).replace(/\bto-dos?\b/gi, '<span class="one-word">$&</span>');
 const asset = src => src.replace(/^\.\.\/\.\.\//, '');
 
 /* Width and height from the file itself, so images hold their space while they load. */
@@ -44,30 +46,49 @@ const img = (src, alt, eager, cls) => {
   const s = asset(src), [w, h] = size(s);
   return `<img${cls ? ` class="${cls}"` : ''} src="${s}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'}>`;
 };
+/* A picture with a second version for small screens, where the full one would be too small to read. */
+const picture = (g, eager) => {
+  if (!g.small) return img(g.src, g.alt, eager);
+  const s = asset(g.small), [w, h] = size(s);
+  return `<picture><source media="(max-width:600px)" srcset="${s}" width="${w}" height="${h}">${img(g.src, g.alt, eager)}</picture>`;
+};
 /* A plain link to the image, so it still works without JavaScript. */
 const zoom = (g, cls = '', eager = false) =>
-  `<a class="zoom${cls}" href="${asset(g.src)}" data-caption="${esc(g.caption || g.alt)}" aria-label="Enlarge: ${esc(g.label || g.alt)}">${img(g.src, g.alt, eager)}</a>`;
+  `<a class="zoom${cls}" href="${asset(g.src)}" data-caption="${esc(g.caption || g.alt)}" aria-label="Enlarge: ${esc(g.label || g.alt)}">${picture(g, eager)}</a>`;
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
 /* A short silent loop. It plays when it's on screen and motion is allowed. */
-const clip = g => `<div class="phone"><video data-clip muted loop playsinline preload="none" width="804" height="1748" poster="${asset(g.poster)}"${g.still ? ` data-still="${asset(g.still)}"` : ''} aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
-const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${esc(g.caption)}</figcaption>${g.video ? '<button type="button" class="clip-toggle" hidden>Pause</button>' : ''}</figure>`;
-const screenFigure = g => `<figure class="screen-figure">${g.narrow ? `<div class="stage">${zoom(g)}</div>` : zoom(g)}<figcaption>${esc(g.caption)}</figcaption></figure>`;
+const clip = g => {
+  const [w, h] = size(asset(g.poster));
+  return `<div class="phone"><video data-clip muted loop playsinline preload="none" width="${w}" height="${h}" poster="${asset(g.poster)}"${g.still ? ` data-still="${asset(g.still)}"` : ''} aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
+};
+const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? '<button type="button" class="clip-toggle" hidden>Pause</button>' : ''}</figure>`;
+const screenFigure = g => `<figure class="screen-figure">${g.narrow ? `<div class="stage">${zoom(g)}</div>` : zoom(g)}<figcaption>${words(g.caption)}</figcaption></figure>`;
 
+/* How many each one got right, out of the same set. One block is one try. Every row also says its
+   number, so the blocks are only there to be looked at. */
+const results = r => `<figure class="results"><figcaption>${esc(r.title)}</figcaption><dl style="--of:${r.of}">${r.rows.map(row => `<div${row.best ? ' class="is-best"' : ''}><dt>${esc(row.k)}</dt><dd><span class="blocks" style="--v:${row.v}" aria-hidden="true"></span><span class="count">${row.v} of ${r.of}</span></dd></div>`).join('')}</dl><p>${words(r.note)}</p></figure>`;
+
+/* What a chapter can hold besides its text. They're drawn in the order the record lists them. */
+const parts = {
+  decisions: v => `<div class="decisions">${v.map(d => `<div><h3>${words(d.title)}</h3><p>${words(d.desc)}</p></div>`).join('')}</div>`,
+  results,
+  phones: v => `<div class="phones stage">${v.map(phoneFigure).join('')}</div>`,
+  screens: v => `<div class="article-gallery">${v.map(screenFigure).join('')}</div>`,
+};
 function chapter(c) {
   const body = (c.body || []).map(b => Array.isArray(b)
-    ? `<ul>${b.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`
-    : `<p>${esc(b)}</p>`).join('');
+    ? `<ul>${b.map(v => `<li>${words(v)}</li>`).join('')}</ul>`
+    : `<p>${words(b)}</p>`).join('');
   // One phone sits beside the text instead of leaving half the page empty.
   const side = c.phones && c.phones.length === 1;
   return `<section${side ? ' class="has-side-phone"' : ''}><div class="chapter-text"><h2>${esc(c.title)}</h2>${body ? `<div class="chapter-body">${body}</div>` : ''}</div>
-${c.decisions ? `<div class="decisions">${c.decisions.map(d => `<div><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p></div>`).join('')}</div>` : ''}
-${c.phones ? `<div class="phones stage">${c.phones.map(phoneFigure).join('')}</div>` : ''}
-${c.screens ? `<div class="article-gallery">${c.screens.map(screenFigure).join('')}</div>` : ''}</section>`;
+${Object.keys(c).filter(k => parts[k]).map(k => parts[k](c[k])).join('\n')}</section>`;
 }
 
 function hero(item) {
   if (item.heroPhones) return `<figure class="phone-lineup${item.heroArt ? ' has-art' : ''}"><div class="stage">${item.heroArt ? img(item.heroArt.src, item.heroArt.alt, true, 'hero-art') : ''}${item.heroPhones.map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  if (item.heroScene) return `<figure class="article-hero">${item.heroScene.map(g => zoom({ alt: item.heroAlt, caption: item.heroCaption, ...g }, ` if-${g.mode}`, g.mode === 'light')).join('')}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.heroVideo) return `<figure class="article-hero"><video controls playsinline muted preload="metadata" poster="${asset(item.heroPoster)}" aria-label="${esc(item.title)} demo video"><source src="${asset(item.heroVideo)}" type="video/mp4"></video><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.hero) return `<figure class="article-hero">${zoom({ src: item.hero, alt: item.heroAlt, caption: item.heroCaption }, '', true)}${item.heroCaption ? `<figcaption>${esc(item.heroCaption)}</figcaption>` : ''}</figure>`;
   return '';

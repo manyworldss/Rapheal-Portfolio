@@ -52,7 +52,7 @@ Show whole screens in both images. The site never crops them.
 
 - Birk Metrics: every customer, supplier, and row is fictional. Never add real company data.
 - Prox: captured from `demo/prox/`, a newer looking version of my onboarding prototype with the same flow and made up data. The older one is `demo/prox-onboarding-demo.html`. `demo/prox/CREDITS.md` lists the pictures, icons, and font it uses.
-- Runa: the app with a made up calendar, from an earlier build.
+- Runa: the pictures and films from the README in Runa's own repository, with a made up week. The "Before" screen is from an earlier build.
 - Reach: the live prototype, with synthetic patients.
 - North Star: the live prototype, with a sample answer.
 - Celio: real screens from the app, with fictional text. I set the status bars to 9:41 and finished the bottom edge where a screenshot stopped mid box.

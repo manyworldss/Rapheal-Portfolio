@@ -8,6 +8,7 @@
 .article-heading .console-label{letter-spacing:.02em;font-size:13px;color:var(--text-muted)}
 
 figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-muted);max-width:68ch;text-wrap:pretty}
+.one-word{white-space:nowrap}
 .article-hero{margin-bottom:45px}
 .article-hero img,.article-hero video{width:100%;height:auto;display:block;border:1px solid var(--border-strong)}
 
@@ -46,7 +47,7 @@ dd{font-size:16px;line-height:1.5}
 /* Phone screens stand on a stage in the project's own color. */
 .project-article{--stage:#1c2a63;--stage-ink:#fff}
 [data-project="prox"]{--stage:#bfe39a;--stage-ink:#003120}
-[data-project="runa"]{--stage:#5b4a92}
+[data-project="runa"]{--stage:#43306b}
 [data-project="celio"]{--stage:#c9e0d8;--stage-ink:#10332b}
 .stage{background:var(--stage);color:var(--stage-ink);border-radius:7px 7px 28px 7px}
 .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:40px clamp(24px,4.5vw,64px);margin-top:38px;padding:clamp(26px,4.5vw,56px)}
@@ -80,11 +81,29 @@ dd{font-size:16px;line-height:1.5}
 .clip-toggle:hover{background:color-mix(in srgb,var(--stage-ink) 12%,transparent)}
 .phones+.decisions{margin-top:40px}
 
+/* Test results. One block is one try, and the lit ones are the ones it got right. */
+.results{margin:30px 0 0;padding:20px 0 0;border-top:1px solid var(--border)}
+.results figcaption{padding:0;font-size:19px;line-height:1.35;letter-spacing:-.01em;font-weight:500;color:var(--text-strong);text-wrap:balance}
+.results dl{display:grid;gap:18px;margin:20px 0 0}
+.results dl>div{display:grid;gap:8px}
+.results dt{margin:0;font-family:var(--font-sans);font-size:17px;letter-spacing:0;line-height:1.35;text-transform:none;color:var(--text)}
+.results dd{display:flex;align-items:center;gap:14px}
+.results .count{flex:none;min-width:8ch;text-align:right;font-family:var(--font-mono);font-size:15px;line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}
+/* The count needs 86px. The rest is rounded down so every block comes out a whole number of pixels wide. */
+.blocks{--lit:var(--border-strong);flex:none;width:min(480px,100% - 86px);width:round(down,min(480px,100% - 86px),var(--of)*1px);height:18px;
+  background:linear-gradient(90deg,var(--lit) calc(100%*var(--v)/var(--of)),var(--bg-inset) 0);
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--of) - 2px),#0000 0 calc(100%/var(--of)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--of) - 2px),#0000 0 calc(100%/var(--of)))}
+.results .is-best .blocks{--lit:var(--accent)}
+.results .is-best dt,.results .is-best .count{font-weight:500;color:var(--text-strong)}
+.results>p{margin:18px 0 0;max-width:62ch;font-size:15px;line-height:1.55;color:var(--text-muted);text-wrap:pretty}
+.results+.decisions{margin-top:36px}
+
 @media(min-width:900px){
   .has-side-phone{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,80px)}
   .has-side-phone>.phones{grid-column:2;grid-row:1/3;margin:0;padding:40px;align-self:start}
   .has-side-phone .chapter-text{display:block}.has-side-phone h2{margin-bottom:16px}
   .has-side-phone .decisions>div{grid-template-columns:1fr}
+  .has-side-phone:has(>.results){grid-template-rows:auto auto 1fr}.has-side-phone:has(>.results)>.phones{grid-row:1/4}
 }
 
 .article-gallery{margin-top:38px}
@@ -120,5 +139,6 @@ dd{font-size:16px;line-height:1.5}
   .next-project{grid-template-columns:1fr}.next-project img{order:-1}
   /* On a phone, let wide screenshots open full size so they can be panned. */
   .lightbox:not(.is-phone) img{max-width:none;max-height:none;width:1100px}
+  .lightbox.is-scene img{width:auto;max-height:calc(96dvh - 200px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
