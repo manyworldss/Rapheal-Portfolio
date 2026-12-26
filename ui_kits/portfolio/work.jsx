@@ -41,7 +41,7 @@ const WORK = [
     meta: [
       { k: 'Role', v: 'Software Engineer (Contract)' },
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
-      { k: 'Period', v: 'Nov 2026 – Dec 2026' },
+      { k: 'Period', v: 'Oct 2026 – Dec 2026' },
       { k: 'Used by', v: 'Quality staff in California and Florida' },
       { k: 'My part', v: 'Interviews, surveys, design, build, and testing' },
       { k: 'Result', v: 'Audit prep cut from an estimated 90 to 120 team hours a week to a couple of hours' },
