@@ -12,11 +12,14 @@
                 A film has { video, poster, still? } instead of src. `still` is
                 the frame shown when motion is off. `island: true` draws the
                 camera cutout if the picture doesn't have one.
-     screens    [{ src, alt, caption, narrow? }] wider screenshots
+     screens    [{ src, alt, caption, narrow?, small?, notes? }] wider screenshots.
+                `small` is the phone version. `notes` are numbers on the picture
+                with their words underneath (see the Birk record).
      results    { title, of, rows: [{ k, v, best? }], note }  how many each one
                 got right, out of the same set
 
    The picture at the top is one of hero, heroVideo, heroPhones, or heroScene.
+   A heroVideo needs heroParts: where each part starts, and its name.
    heroScene is one picture for light and one for dark, each with a `small`
    version for phones.
 
@@ -35,9 +38,11 @@ const WORK = [
     caseStudyUrl: 'birk.html',
     short: 'Audit prep for an aerospace team',
     blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
-    heroVideo: '../../assets/work/birk/metrics-demo.mp4',
-    heroPoster: '../../assets/work/birk/metrics-demo-poster.jpg',
-    heroCaption: 'Birk Metrics demo, 70 seconds: load the two logs, sort the outliers, review the changes and close the months, then the Performance charts and the Audit PDF. Every customer, supplier, and log row on this page is fictional. Real company data stays on company computers.',
+    heroVideo: '../../assets/work/birk/demo.mp4',
+    heroPoster: '../../assets/work/birk/demo-poster.webp',
+    // Where each part of the film starts, in seconds
+    heroParts: [[0, 'Read the logs'], [9.9, 'Sort the outliers'], [39.8, 'Check and close'], [53.9, 'See the year'], [60.6, 'Make the audit PDF']],
+    heroCaption: 'One month in Birk Metrics, start to finish. It’s 70 seconds long and has no sound. I built the first version fast, so I redesigned the screens for this page. The steps are the same ones the team uses. Every customer, supplier, and row is made up, and real company data stays on company computers.',
     meta: [
       { k: 'Role', v: 'Software Engineer (Contract)' },
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
@@ -78,10 +83,47 @@ const WORK = [
           { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a manager guide, and plain messages explain what to do next.' },
         ],
         screens: [
-          { src: '../../assets/work/birk/metrics-outliers.jpg', alt: 'The Monthly update page in Birk Metrics. Files are loaded, months are picked, and the third step asks a person about a supplier name the tool doesn’t know.', caption: 'Sorting the outliers. The tool doesn’t know this supplier name, so it says so, suggests a fix, and waits for someone to choose.' },
-          { src: '../../assets/work/birk/metrics-close-month.jpg', alt: 'The Close the month page, showing four measures for one month with those below target marked', caption: 'Check the numbers, then close the month. Anything below target is called out.' },
-          { src: '../../assets/work/birk/metrics-before-closing.jpg', alt: 'A list of every change made this session, each with an Undo button', caption: 'Before closing, every change made this session is listed with its own Undo.' },
-          { src: '../../assets/work/birk/metrics-audit-pdf.jpg', alt: 'The Audit PDF page, with a period picker and a preview of the report', caption: 'The Audit PDF: pick the period, correct any number, choose what goes in, and print it for the auditors.' },
+          {
+            src: '../../assets/work/birk/outliers.webp', small: '../../assets/work/birk/outliers-phone.webp',
+            alt: 'The Outliers step in Birk Metrics. A bar shows how November’s 163 rows were counted, and a list holds the ones that need a person. The open one asks who ORION ANODIZE is, with three rows from the log, a suggested fix, and what that fix would change.',
+            caption: 'Sorting the outliers. An outlier is a row the tool can’t count for sure, like a name it doesn’t know or a missing date. It never guesses, so a person decides each one.',
+            notes: [
+              { text: 'The exact rows from the log, with the problem marked. Nobody has to go looking for them in Excel.', at: [43.5, 53.4], lit: [44.7, 44.3, 96.3, 62.5], small: { at: [4.1, 27.6], lit: [6.7, 19, 93.3, 36.3] } },
+              { text: 'A suggested fix, with the reasons for it in plain words.', at: [43.5, 65.8], lit: [44.8, 62.6, 69.9, 85.9], small: { at: [4.1, 39.5], lit: [6.9, 36.4, 93.1, 53.7] } },
+              { text: 'What the fix would change, shown before anyone picks it.', at: [97.5, 69.9], lit: [68.7, 62.6, 96.3, 85.9], small: { at: [95.9, 59.4], lit: [6.9, 52.3, 93.1, 74.5] } },
+              { text: 'The choices. Skipping is safe, and anything picked here can be undone until the month closes.', at: [43.5, 89.1], lit: [44.7, 86.2, 96.3, 92], small: { at: [4.1, 83.4], lit: [6.7, 74.8, 93.3, 92] } },
+            ],
+          },
+          {
+            src: '../../assets/work/birk/close.webp', small: '../../assets/work/birk/close-phone.webp',
+            alt: 'The Check and close step, with four measures for November. Customer on time delivery is 91.4%, which is 3.6 under its target, and customer quality meets its target. Next to them are stamps for each closed month and a short list of what’s ready.',
+            caption: 'Checking the numbers before closing the month. Every number says what’s behind it, so a bad one is easy to explain.',
+            notes: [
+              { text: 'This one missed its target. It says so with an arrow and words, so nobody has to rely on the color.', at: [19.4, 28.9], lit: [19.7, 23.1, 73.8, 34.7], small: { at: [3.8, 7.4], lit: [2.6, 0.9, 97.4, 13.8] } },
+              { text: 'A warning that doesn’t block anything. The month can still close, and it keeps its real number.', at: [74.5, 49.2], lit: [75.5, 45.1, 96.5, 53.4], small: { at: [4.1, 80.1], lit: [7.2, 76.8, 92.8, 83.4] } },
+              { text: 'The year so far. A month gets its stamp when it’s closed.', at: [97.5, 27.9], lit: [75.5, 24.7, 96.5, 36.8], small: { at: [95.9, 57.9], lit: [7.2, 54.4, 92.8, 67.7] } },
+            ],
+          },
+          {
+            src: '../../assets/work/birk/review.webp', small: '../../assets/work/birk/review-phone.webp',
+            alt: 'A window listing the six decisions made for November. Each one says what was decided and how far the number moved, and has its own Undo button.',
+            caption: 'Before the month closes, every decision gets one more look.',
+            notes: [
+              { text: 'What was decided, and the row it came from.', at: [17.5, 40.2], lit: [19.1, 38.3, 52.3, 44.3], small: { at: [4.5, 29.3], lit: [6.8, 27.7, 66.7, 34.7] } },
+              { text: 'How far it moved the number. This one made November look worse, and it’s still the right number.', at: [51.2, 41.3], lit: [52.6, 38.2, 72, 44.4], small: { at: [4.5, 36.6], lit: [6.8, 34, 93.2, 39.3] } },
+              { text: 'Every decision has its own Undo.', at: [82.5, 41.3], lit: [72.3, 38.4, 80.9, 44.2], small: { at: [95.5, 31.2], lit: [66.7, 28.4, 93.2, 34] } },
+            ],
+          },
+          {
+            src: '../../assets/work/birk/audit.webp', small: '../../assets/work/birk/audit-phone.webp',
+            alt: 'The Audit PDF page. The settings pick the months, who it’s about, and what goes in. The report next to them shows results against targets, a chart by month, and a table of customers.',
+            caption: 'The Audit PDF. Pick the months and who it’s about, and the page on screen is the page the auditors get.',
+            notes: [
+              { text: 'It checks itself first. Until everything here passes, the page says DRAFT.', at: [41.8, 51.1], lit: [19.6, 47.7, 42.4, 68.4], small: { at: [95.9, 4.7], lit: [2.3, 0.8, 97.7, 21.7] } },
+              { text: 'The stamp only shows up when every month in the report is closed.', at: [97.5, 13.8], lit: [88.3, 9.9, 94.4, 17.7], small: { at: [96.9, 44.1], lit: [79.2, 41.2, 91.8, 47.1] } },
+              { text: 'Every percentage sits next to the count it came from.', at: [46.5, 32.2], lit: [49.7, 27.7, 94.4, 43.5], small: { at: [3.8, 56.6], lit: [8.2, 53.2, 91.8, 64.7] } },
+            ],
+          },
         ],
       },
       {

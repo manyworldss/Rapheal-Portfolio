@@ -53,8 +53,8 @@ const picture = (g, eager) => {
   return `<picture><source media="(max-width:600px)" srcset="${s}" width="${w}" height="${h}">${img(g.src, g.alt, eager)}</picture>`;
 };
 /* A plain link to the image, so it still works without JavaScript. */
-const zoom = (g, cls = '', eager = false) =>
-  `<a class="zoom${cls}" href="${asset(g.src)}" data-caption="${esc(g.caption || g.alt)}" aria-label="Enlarge: ${esc(g.label || g.alt)}">${picture(g, eager)}</a>`;
+const zoom = (g, cls = '', eager = false, over = '') =>
+  `<a class="zoom${cls}" href="${asset(g.src)}" data-caption="${esc(g.caption || g.alt)}"${g.part ? ' data-part' : ''} aria-label="Enlarge: ${esc(g.label || g.alt)}">${picture(g, eager)}${over}</a>`;
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
 /* A short silent loop. It plays when it's on screen and motion is allowed. */
@@ -63,7 +63,13 @@ const clip = g => {
   return `<div class="phone"><video data-clip muted loop playsinline preload="none" width="${w}" height="${h}" poster="${asset(g.poster)}"${g.still ? ` data-still="${asset(g.still)}"` : ''} aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
 };
 const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? '<button type="button" class="clip-toggle" hidden>Pause</button>' : ''}</figure>`;
-const screenFigure = g => `<figure class="screen-figure">${g.narrow ? `<div class="stage">${zoom(g)}</div>` : zoom(g)}<figcaption>${words(g.caption)}</figcaption></figure>`;
+/* A screenshot can carry numbered notes. The number sits on the picture and again next to its words.
+   `at` is where it sits and `lit` is the part it's about (left, top, right, bottom), in percent of the
+   picture. Phones get a different picture of the same screen, so they have their own places. */
+const pin = (n, i) => `<b class="pin" style="--x:${n.at[0]}%;--y:${n.at[1]}%;--small-x:${n.small.at[0]}%;--small-y:${n.small.at[1]}%">${i + 1}</b>`;
+const shot = g => g.notes ? zoom(g, ' has-pins', false, g.notes.map(pin).join('')) : g.narrow ? `<div class="stage">${zoom(g)}</div>` : zoom(g);
+const notes = list => `<ol class="notes" role="list">${list.map(n => `<li data-lit="${n.lit.join(' ')}" data-lit-small="${n.small.lit.join(' ')}"><p>${words(n.text)}</p></li>`).join('')}</ol>`;
+const screenFigure = g => `<figure class="screen-figure">${shot(g)}<figcaption>${words(g.caption)}${g.notes ? notes(g.notes) : ''}</figcaption></figure>`;
 
 /* How many each one got right, out of the same set. One block is one try. Every row also says its
    number, so the blocks are only there to be looked at. */
@@ -86,10 +92,20 @@ function chapter(c) {
 ${Object.keys(c).filter(k => parts[k]).map(k => parts[k](c[k])).join('\n')}</section>`;
 }
 
+/* The demo film. Its own buttons sit under the picture, so nothing covers it, and each part has a name
+   you can jump to. Without JavaScript the browser's controls are used instead. */
+const film = item => {
+  const [w, h] = size(asset(item.heroPoster));
+  const icon = d => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<figure class="article-hero film"><div class="film-frame"><video data-demo controls playsinline muted preload="metadata" width="${w}" height="${h}" poster="${asset(item.heroPoster)}" aria-label="${esc(item.title)} demo film"><source src="${asset(item.heroVideo)}" type="video/mp4"></video></div>
+<div class="film-bar" role="group" aria-label="Film controls" hidden><button type="button" class="film-play" aria-label="Play the film">${icon('M8 5v14l11-7z').replace('<svg', '<svg class="on-pause"')}${icon('M7 5h4v14H7zM13 5h4v14h-4z').replace('<svg', '<svg class="on-play"')}</button><ol class="film-parts" role="list">${item.heroParts.map(([at, name]) => `<li><button type="button" data-at="${at}"><i></i><span>${esc(name)}</span></button></li>`).join('')}</ol><button type="button" class="film-full" aria-label="Watch it full screen">${icon('M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z')}</button><p class="film-now" aria-hidden="true"></p></div>
+<figcaption>${words(item.heroCaption)}</figcaption></figure>`;
+};
+
 function hero(item) {
   if (item.heroPhones) return `<figure class="phone-lineup${item.heroArt ? ' has-art' : ''}"><div class="stage">${item.heroArt ? img(item.heroArt.src, item.heroArt.alt, true, 'hero-art') : ''}${item.heroPhones.map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
-  if (item.heroScene) return `<figure class="article-hero">${item.heroScene.map(g => zoom({ alt: item.heroAlt, caption: item.heroCaption, ...g }, ` if-${g.mode}`, g.mode === 'light')).join('')}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
-  if (item.heroVideo) return `<figure class="article-hero"><video controls playsinline muted preload="metadata" poster="${asset(item.heroPoster)}" aria-label="${esc(item.title)} demo video"><source src="${asset(item.heroVideo)}" type="video/mp4"></video><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  if (item.heroScene) return `<figure class="article-hero">${item.heroScene.map(g => zoom({ alt: item.heroAlt, caption: item.heroCaption, part: !!g.small, ...g }, ` if-${g.mode}`, g.mode === 'light')).join('')}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  if (item.heroVideo) return film(item);
   if (item.hero) return `<figure class="article-hero">${zoom({ src: item.hero, alt: item.heroAlt, caption: item.heroCaption }, '', true)}${item.heroCaption ? `<figcaption>${esc(item.heroCaption)}</figcaption>` : ''}</figure>`;
   return '';
 }

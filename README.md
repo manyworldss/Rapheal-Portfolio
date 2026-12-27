@@ -48,6 +48,8 @@ Add a record to `work.jsx`, a 1400 × 636 cartridge image in `assets/work/cards/
 
 Show whole screens in both images. The site never crops them.
 
+A screenshot can carry numbered `notes`. Each one says where its number sits and which part of the picture it's about, in percent, once for the full picture and once for the phone version. The Birk record in `work.jsx` is the example.
+
 ## Images
 
 - Birk Metrics: every customer, supplier, and row is fictional. Never add real company data.
