@@ -38,6 +38,7 @@ const WORK = [
     caseStudyUrl: 'birk.html',
     short: 'Audit prep for an aerospace team',
     blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
+    tryUrl: 'demo/birk/index.html',
     heroVideo: '../../assets/work/birk/demo.mp4',
     heroPoster: '../../assets/work/birk/demo-poster.webp',
     // Where each part of the film starts, in seconds
