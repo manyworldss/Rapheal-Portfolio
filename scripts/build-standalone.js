@@ -48,7 +48,7 @@ function makeHtml(records) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${TITLE}</title>
 <meta name="description" content="${DESCRIPTION}">
-<meta name="theme-color" content="#f1f0ec">
+<meta name="theme-color" content="#dbe6ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Social sharing -->
@@ -84,6 +84,7 @@ html, body { background: var(--bg); }
 <noscript><main style="max-width:60ch;margin:60px auto;padding:0 24px"><h1>Rapheal Suber</h1><p>UX engineer and product designer.</p><ul>${records.map(w => `<li><a href="${w.caseStudyUrl}">${w.title}</a>: ${w.short}</li>`).join('')}</ul></main></noscript>
 <script src="js/vendor/react.production.min.js"></script>
 <script src="js/vendor/react-dom.production.min.js"></script>
+<script src="js/top-bar.js"></script>
 <script>
 ${code}
 </script>

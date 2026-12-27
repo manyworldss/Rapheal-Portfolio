@@ -1,5 +1,5 @@
 /* ============================================================
-   Portfolio — the header, the console home (with the Rally game),
+   Portfolio: the menu, the console home (with the Rally game),
    the cartridge dock, and the footer.
    The home screen is a console: four buttons, one per section.
    ============================================================ */
@@ -15,17 +15,22 @@ const viewLink = (id, onOpen) => ({
   },
 });
 
-/* ---- The header, the same on every page ----
-   scripts/build-project-pages.js prints this markup for the case studies. */
+/* ---- The menu, the same on every page ----
+   scripts/build-project-pages.js prints this markup for the case studies.
+   The parts are in site.jsx, and js/top-bar.js brings them to life. */
+const html = (__html) => ({ dangerouslySetInnerHTML: { __html } });
 function Nav({ view, onOpen }) {
+  const bar = React.useRef(null);
+  React.useLayoutEffect(() => startTopBar(bar.current), []);
   return (
-    <header className="site-header">
+    <header className="site-header" ref={bar}>
       <div className="site-header-inner">
-        <a className="site-home" aria-label="Home" title="Home" aria-current={view === 'home' ? 'page' : undefined} {...viewLink('home', onOpen)} dangerouslySetInnerHTML={{ __html: SITE_ICON }} />
         <nav aria-label="Main">
-          {SITE_NAV.map(([id, label, short]) => <a key={id} aria-current={view === id ? 'page' : undefined} {...viewLink(id, onOpen)}>{short ? <><span className="nav-long">{label}</span><span className="nav-short">{short}</span></> : label}</a>)}
+          {SITE_MENU.map(item => <a key={item[0]} aria-current={view === item[0] ? 'page' : undefined} {...viewLink(item[0], onOpen)} {...html(menuItem(item))} />)}
+          <span className="menu-stage" {...html(MENU_HERO)} />
         </nav>
-        <ThemeToggle />
+        <span className="menu-back" {...html(MENU_SKY)} />
+        <button type="button" className="day-night" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" {...html(DAY_NIGHT)} />
       </div>
     </header>
   );

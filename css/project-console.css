@@ -11,6 +11,39 @@ figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-mut
 .one-word{white-space:nowrap}
 .article-hero{margin-bottom:45px}
 .article-hero img,.article-hero video{width:100%;height:auto;display:block;border:1px solid var(--border-strong)}
+/* The demo film, with its controls underneath. */
+.film-frame{position:relative}
+.film-frame video{cursor:pointer}
+.film-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 18px;align-items:start;padding:16px 0 6px}
+.film-bar[hidden]{display:none}
+.film-play{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid var(--button-edge);border-radius:50%;background:var(--button);color:var(--button-ink)}
+.film-play:hover{background:#ffdd79}
+.film-play svg,.film-full svg{display:block;fill:currentColor}
+.film-play .on-play,.is-playing .film-play .on-pause{display:none}
+.is-playing .film-play .on-play{display:block}
+.film-full{display:grid;place-items:center;width:44px;height:48px;margin-right:-13px;padding:0;color:var(--text-muted)}
+.film-full:hover{color:var(--text-strong)}
+.film-full[hidden]{display:none}
+.film-parts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.film-parts button{display:block;width:100%;min-height:48px;padding:10px 0 4px;text-align:left;font-size:15px;line-height:1.35;color:var(--text-muted)}
+.film-parts button:hover,.film-parts [aria-current]{color:var(--text-strong)}
+.film-parts i{display:block;height:5px;margin-bottom:9px;overflow:hidden;background:var(--border)}
+.film-parts button:hover i{background:var(--border-strong)}
+.film-parts i::before{content:'';display:block;height:100%;background:var(--accent);transform:scaleX(var(--done,0));transform-origin:0 0;transition:transform .26s linear}
+.film-now{display:none}
+.film :is(.film-play,.film-full,.film-parts button):focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+/* Where it doesn't start by itself, say it's a film. */
+.is-waiting .film-frame::after{content:'';position:absolute;inset:0;margin:auto;width:72px;height:72px;box-sizing:border-box;border:3px solid #16255e;border-radius:50%;pointer-events:none;
+  background:#ffcf3f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%230d1014'/%3E%3C/svg%3E") center/38px no-repeat;box-shadow:0 0 0 3px #fff}
+@media(max-width:600px){
+  .film-bar{grid-template-columns:auto minmax(0,1fr) auto;gap:0 14px}
+  .film-now{display:block;grid-column:2;grid-row:1;align-self:center;margin:0;font-size:16px;line-height:1.4;color:var(--text-strong)}
+  .film-full{grid-column:3;grid-row:1}
+  .film-parts{grid-column:1/-1;gap:6px;margin-top:6px}
+  .film-parts button{min-height:44px;padding:19px 0}
+  .film-parts i{margin:0;height:6px}
+  .film-parts span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
 
 .article-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 28px;padding:20px 0 45px}
 /* Four facts make one row or a square, so none is left on a row of its own. */
@@ -114,6 +147,24 @@ dd{font-size:16px;line-height:1.5}
 .screen-figure .stage{display:grid;justify-items:center;padding:clamp(18px,4.2vw,48px) clamp(14px,3vw,44px)}
 .screen-figure .stage .zoom{width:100%;max-width:640px}
 .zoom{cursor:zoom-in}
+
+/* Numbered notes. The yellow button on the picture is the same one next to the words. */
+.screen-figure:has(.notes){margin-bottom:64px}
+.has-pins{position:relative;display:block}
+.pin,.notes li::before{box-sizing:border-box;display:grid;place-items:center;width:28px;height:28px;border:2px solid #16255e;border-radius:50%;background:#ffcf3f;color:#0d1014;font:600 14px/1 var(--font-mono)}
+.pin{position:absolute;z-index:1;left:var(--x);top:var(--y);translate:-50% -50%;box-shadow:0 0 0 2px #fff}
+.screen-figure:has(.notes) figcaption{max-width:none;font-size:17px;color:var(--text-strong)}
+.notes{list-style:none;counter-reset:note;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(24px,3.4vw,44px);margin:20px 0 0;padding:0}
+.notes:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.article-chapters .notes li{counter-increment:note;display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 14px;margin:0;padding:0;font-size:16px;line-height:1.55;color:var(--text)}
+.notes li::before{content:counter(note)}
+.notes p{max-width:46ch;padding-top:2px;text-wrap:pretty}
+/* Point at a note and the picture dims around the part it's about. */
+.spot{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .18s ease-out;pointer-events:none}
+.spot.on{opacity:1}
+.spot i{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:10px;box-shadow:0 0 0 3px #ffcf3f,0 0 0 2000px #0b1130b8}
+@media(max-width:900px){.notes,.notes:has(>:nth-child(4)){grid-template-columns:1fr}.notes p{max-width:62ch}}
+@media(max-width:600px){.pin{left:var(--small-x);top:var(--small-y);width:24px;height:24px;font-size:13px}}
 .zoom:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
 
 .article-stack{border-top:1px solid var(--border);padding:24px 0 40px;font-size:17px;color:var(--text)}
