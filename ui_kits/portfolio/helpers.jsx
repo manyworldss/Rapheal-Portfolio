@@ -40,30 +40,6 @@ function Reveal({ children, delay = 0, y = '18px', as = 'div', style = {}, ...re
   );
 }
 
-/* ---- Theme toggle pill (Light / Dark mode) ---- */
-function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('rs-mode') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    const bar = document.querySelector('meta[name="theme-color"]');
-    if (bar) bar.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-  }, [theme]);
-  const next = theme === 'dark' ? 'light' : 'dark';
-  /* Saved only when someone picks one, so everyone else gets light. */
-  const pick = () => {
-    setTheme(next);
-    try { localStorage.setItem('rs-mode', next); } catch (e) {}
-  };
-  return (
-    <button type="button" onClick={pick} className="theme-toggle">
-      <span aria-hidden="true" className="theme-toggle-icon">◐</span>
-      <span className="theme-toggle-label"><span className="sr-only">Switch to </span>{next} mode</span>
-    </button>
-  );
-}
-
 /* ---- Game motion: small ASCII loops and LCD text effects ----
    Everything here holds still when the visitor prefers reduced
    motion, and stops ticking while off screen or in a hidden tab. */
@@ -168,5 +144,5 @@ function asciiNoise(art) {
 /* A status light: the same dot as before, now blinking. */
 function Led() { return <span className="led" aria-hidden="true">●</span>; }
 
-Object.assign(window, { Reveal, useReveal, ThemeToggle,
+Object.assign(window, { Reveal, useReveal,
   useReducedMotion, useTicker, AsciiLoop, TypeOn, Scramble, asciiNoise, Led });

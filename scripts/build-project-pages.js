@@ -17,7 +17,7 @@ function load(name) {
 }
 const loadWork = () => load('work.jsx').WORK;
 /* The menu and the footer links, shared with the home page. */
-const { SITE_NAV, SITE_LINKS, SITE_ICON, SITE_SIGNATURE } = load('site.jsx');
+const { SITE_MENU, SITE_LINKS, SITE_SIGNATURE, menuItem, MENU_HERO, MENU_SKY, DAY_NIGHT } = load('site.jsx');
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /* Words on the page. "to-do" never breaks at its hyphen. */
 const words = v => esc(v).replace(/\bto-dos?\b/gi, '<span class="one-word">$&</span>');
@@ -110,8 +110,8 @@ function hero(item) {
   return '';
 }
 
-/* The same header and footer as Nav and SiteFooter in sections.jsx. */
-const siteHeader = `<header class="site-header"><div class="site-header-inner"><a class="site-home" href="index.html" aria-label="Home" title="Home">${SITE_ICON}</a><nav aria-label="Main">${SITE_NAV.map(([id, label, short]) => `<a href="index.html#${id}"${id === 'work' ? ' aria-current="true"' : ''}>${short ? `<span class="nav-long">${esc(label)}</span><span class="nav-short">${esc(short)}</span>` : esc(label)}</a>`).join('')}</nav><button type="button" class="theme-toggle" id="theme-toggle"><span aria-hidden="true" class="theme-toggle-icon">◐</span><span class="theme-toggle-label"><span class="sr-only">Switch to </span><span class="if-light">dark</span><span class="if-dark">light</span> mode</span></button></div></header>`;
+/* The same menu and footer as Nav and SiteFooter in sections.jsx. */
+const siteHeader = `<header class="site-header"><div class="site-header-inner"><nav aria-label="Main">${SITE_MENU.map(item => `<a href="index.html${item[0] === 'home' ? '' : '#' + item[0]}"${item[0] === 'work' ? ' aria-current="true"' : ''}>${menuItem(item)}</a>`).join('')}<span class="menu-stage">${MENU_HERO}</span></nav><span class="menu-back">${MENU_SKY}</span><button type="button" class="day-night" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" hidden>${DAY_NIGHT}</button></div></header>`;
 const siteFooter = `<footer class="site-footer"><p>${esc(SITE_SIGNATURE)}</p><nav aria-label="Elsewhere">${SITE_LINKS.map(([label, href]) => `<a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`).join('')}</nav></footer>`;
 
 /* Something to try is the yellow button. Links that lead away from the page stay plain. */
@@ -129,7 +129,7 @@ function page(item, next) {
   ].filter(Boolean).join('');
   const social = `assets/og/${item.id}.jpg`;
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(item.blurb)}">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#dbe6ff"><title>${esc(title)}</title><meta name="description" content="${esc(item.blurb)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapheal Suber"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(item.blurb)}"><meta property="og:url" content="${SITE}${item.caseStudyUrl}"><meta property="og:image" content="${SITE}${social}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(item.title + ': ' + item.short)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(item.blurb)}"><meta name="twitter:image" content="${SITE}${social}">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-mode')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
 <a class="skip-link" href="#article">Skip to the case study</a>
@@ -141,7 +141,7 @@ ${hero(item)}
 <p class="article-stack"><strong>Made with</strong> ${esc(item.stack.join(', '))}</p>
 <nav class="article-next" aria-label="More case studies"><a class="next-project" href="${next.caseStudyUrl}"><span class="next-text"><span>Next case study</span><strong>${esc(next.title)}</strong><span>${esc(next.short)}</span></span>${img(next.thumb, '')}</a><a class="console-button" href="index.html#work">← All case studies</a></nav>
 ${siteFooter}</main>
-<script src="js/project-console.js"></script></body></html>
+<script src="js/top-bar.js"></script><script src="js/project-console.js"></script></body></html>
 `;
 }
 

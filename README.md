@@ -29,12 +29,13 @@ node scripts/build-standalone.js
 Don't edit the HTML files at the root by hand. The build writes `index.html`, the six case study pages, and the redirects in `Rapheal-Portfolio/` that keep old links working. It stops with a list if a page points to a file that isn't there.
 
 - `ui_kits/portfolio/work.jsx`: every project, in cartridge order. The home page, the cartridge dock, and the case study pages all read from it, so a fact only has to change in one place.
-- `ui_kits/portfolio/site.jsx`: the menu, the footer links, and the email address. Every page reads from it.
-- `ui_kits/portfolio/sections.jsx`: the header, the home screen, the cartridge dock, and the game.
+- `ui_kits/portfolio/site.jsx`: the menu and its pixel drawings, the footer links, and the email address. Every page reads from it. The drawings are plain text, one letter per pixel, so you can redraw them right there.
+- `ui_kits/portfolio/sections.jsx`: the menu, the home screen, the cartridge dock, and the game.
 - `ui_kits/portfolio/currently.jsx`: the daily pick and the shelf of films, series, books, and records.
 - `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
 - `scripts/build-project-pages.js`: the case study template.
-- `css/project-console.css` and `js/project-console.js`: case study styles, the theme switch, and the larger view for screenshots.
+- `js/top-bar.js`: the little console that hops along the menu, and the day and night switch. Every page uses it.
+- `css/project-console.css` and `js/project-console.js`: case study styles, the film player, and the larger view for screenshots.
 - `tokens/`: colors, type, and console styles.
 - `scripts/build-standalone.js`: page title, description, and social tags.
 

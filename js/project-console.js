@@ -1,9 +1,4 @@
-// Theme switch, shared with the home page through localStorage.
-document.getElementById('theme-toggle')?.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem('rs-mode', theme); } catch {}
-});
+startTopBar(document.querySelector('.site-header'));
 
 // Click a screenshot to see it larger. A native dialog keeps focus inside,
 // closes on Escape, and puts focus back on the image that opened it.
