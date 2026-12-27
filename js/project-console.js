@@ -86,7 +86,7 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
 
   video.controls = false;
   figure.querySelector('.film-bar').hidden = false;
-  ['play', 'pause', 'ended', 'timeupdate', 'seeked', 'loadedmetadata'].forEach((name) => video.addEventListener(name, draw));
+  ['play', 'pause', 'ended', 'timeupdate', 'seeking', 'seeked', 'loadedmetadata'].forEach((name) => video.addEventListener(name, draw));
   play.addEventListener('click', toggle);
   video.addEventListener('click', () => { if (!document.fullscreenElement) toggle(); });
   // Jumping needs a server that can send part of a file. If this one can't, get the whole film first.

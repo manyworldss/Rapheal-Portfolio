@@ -27,6 +27,9 @@ h1[tabindex]:focus{outline:none}
 .px{display:block;flex:none;width:calc(var(--w)*2px);height:calc(var(--h)*2px);overflow:visible}
 .px-O{fill:var(--px-line)}.px-B{fill:var(--px-body)}.px-F{fill:var(--px-feet)}.px-W{fill:var(--px-paper)}.px-Y{fill:var(--button)}.px-C{fill:var(--cloud)}
 .px-K{fill:#0f1a47}.px-S,.px-P{fill:#eef3ff}.px-E{fill:#16255e}
+/* The skip link, and Tab on its way back up the page, stop short of the menu.
+   Set on the page and not on html, or using the menu would move the page. */
+main,main :is(a,button,summary,[tabindex]){scroll-margin-top:80px}
 .site-header{position:sticky;top:0;z-index:20;height:71px;background:var(--sky);border-bottom:3px solid var(--ground);color:var(--sky-ink);transition:background-color .4s}
 .site-header-inner{position:relative;display:flex;align-items:center;height:100%;max-width:var(--page-max);margin:0 auto;padding:0 var(--gutter)}
 .site-header nav{position:relative;z-index:1;display:flex;gap:clamp(12px,2.1vw,30px);height:100%}
@@ -40,8 +43,7 @@ h1[tabindex]:focus{outline:none}
 .menu-word::after{content:attr(data-word);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}
 .menu-pick{position:absolute;bottom:calc(100% - 33px);left:calc(50% - var(--w)*1px);transition:transform .16s steps(4),opacity .16s steps(3)}
 .is-under .menu-pick{opacity:0;transform:translateY(-8px)}
-.menu-hero{position:absolute;left:0;top:14px;pointer-events:none;will-change:transform}
-.hero-body,.hero-eyes{transition:none}
+.menu-hero{position:absolute;left:0;top:14px;pointer-events:none}
 .hero-jump,.is-up .hero-feet{display:none}.is-up .hero-jump{display:block}
 .is-down .hero-body{transform:translateY(1px)}
 .hero-eyes{transform-box:fill-box;transform-origin:50% 60%;animation:blink 4.6s steps(1) infinite}

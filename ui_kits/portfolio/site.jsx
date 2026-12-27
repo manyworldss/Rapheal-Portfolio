@@ -14,7 +14,8 @@ const SITE_LINKS = [
    page you're on and hops to whatever you point at (js/top-bar.js moves it).
 
    The pictures are drawn here as text. One letter is one pixel, and the letter
-   is its color: `.px-B` and the others are in tokens/console.css. */
+   is its color: `.px-B` and the others are in tokens/console.css. A new page in
+   the menu needs a drawing here with the same id. */
 const PIXELS = {
   home: `
 .....O.....
