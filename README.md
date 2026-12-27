@@ -35,7 +35,7 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 - `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
 - `scripts/build-project-pages.js`: the case study template.
 - `js/top-bar.js`: the little console that hops along the menu, and the day and night switch. Every page uses it.
-- `css/project-console.css` and `js/project-console.js`: case study styles, the film player, and the larger view for screenshots.
+- `css/project-console.css` and `js/project-console.js`: case study styles, the film player, the moving pictures, and the larger view for screenshots.
 - `tokens/`: colors, type, and console styles.
 - `scripts/build-standalone.js`: page title, description, and social tags.
 
@@ -51,9 +51,11 @@ Show whole screens in both images. The site never crops them.
 
 A screenshot can carry numbered `notes`. Each one says where its number sits and which part of the picture it's about, in percent, once for the full picture and once for the phone version. The Birk record in `work.jsx` is the example.
 
+A screenshot can also have a `night` version for dark mode, and a `live` page that shows the same screen and plays it in place. The live page sits on top of the screenshot. The screenshot is what people see until the page loads, when motion is off, and in the larger view, so the two have to start on the same screen. If the live page changes, take the screenshots again.
+
 ## Images
 
-- Birk Metrics: captured from `demo/birk/`, a redesigned version of the tool with the same steps and a made up log. Every customer, supplier, and row is fictional. Never add real company data. `demo/birk/CREDITS.md` lists the fonts and icons it uses.
+- Birk Metrics: captured from `demo/birk/`, a redesigned version of the tool with the same steps and a made up log. Every customer, supplier, and row is fictional. Never add real company data. The four pictures on its page are the prototype itself, and `demo/birk/picture.js` says what each one plays. The screenshots and the film each come in day and night. `demo/birk/CREDITS.md` lists the fonts and icons it uses.
 - Prox: captured from `demo/prox/`, a newer looking version of my onboarding prototype with the same flow and made up data. The older one is `demo/prox-onboarding-demo.html`. `demo/prox/CREDITS.md` lists the pictures, icons, and font it uses.
 - Runa: the pictures and films from the README in Runa's own repository, with a made up week. The "Before" screen is from an earlier build.
 - Reach: the live prototype, with synthetic patients.
@@ -62,4 +64,4 @@ A screenshot can carry numbered `notes`. Each one says where its number sits and
 
 ## Interaction
 
-The cartridge dock works with touch, a mouse, and the arrow keys. Press a loaded cartridge again to open its case study. Screenshots open larger in a dialog that closes with Escape. The theme choice is remembered. Motion is off when the system asks for reduced motion.
+The cartridge dock works with touch, a mouse, and the arrow keys. Press a loaded cartridge again to open its case study. Screenshots open larger in a dialog that closes with Escape. The Birk pictures play one at a time while they're on screen, and each one has a Pause button. The theme choice is remembered. Motion is off when the system asks for reduced motion.

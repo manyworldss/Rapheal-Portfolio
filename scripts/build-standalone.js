@@ -113,7 +113,7 @@ for (const page of ['index.html', ...pages]) {
 // ---- Stop if a page points to a file that isn't there ----
 const missing = new Set();
 for (const file of ['index.html', ...pages]) {
-  for (const [, ref] of R(file).matchAll(/["'(](?:https:\/\/rapheals\.up\.railway\.app\/)?((?:assets|css|js|demo)\/[\w./-]+\.\w+)["')]/g)) {
+  for (const [, ref] of R(file).matchAll(/["'( ](?:https:\/\/rapheals\.up\.railway\.app\/)?((?:assets|css|js|demo)\/[\w./-]+\.\w+)(?=["')? ])/g)) {
     if (!fs.existsSync(path.join(root, ref))) missing.add(`${file}: ${ref}`);
   }
 }

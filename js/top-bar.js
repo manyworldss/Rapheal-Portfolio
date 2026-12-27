@@ -80,7 +80,6 @@ function startTopBar(bar) {
   const arrive = () => { remember(home()); go(home()); };
   new MutationObserver(arrive).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
   new ResizeObserver(() => { if (!moving) stand(at); }).observe(nav);
-  addEventListener('pageshow', e => { if (e.persisted) arrive(); });
 
   // Day and night
   const light = bar.querySelector('.day-night');
@@ -97,6 +96,14 @@ function startTopBar(bar) {
   });
   show();
   light.hidden = false;
+
+  // The Back button can bring this page back just as it was left, and the switch may have been pressed since.
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    arrive();
+    try { root.dataset.theme = localStorage.getItem('rs-mode') === 'dark' ? 'dark' : 'light'; } catch {}
+    show();
+  });
 
   // The first page drops it in from above. After that it hops over from the last page.
   hero.hidden = false;
