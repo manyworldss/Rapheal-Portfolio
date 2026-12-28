@@ -302,8 +302,8 @@ function CaseStudies({ items }) {
     load(to, true);
   };
   return <section className="dock">
-    <div className="dock-slots" role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
-      {items.map((it, i) => <div className={'slot' + (i === active ? ' is-loaded' : '')} style={{ '--i': i }} role="presentation" key={it.id}>
+    <div className="dock-slots" style={{ '--slots': items.length }} role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
+      {items.map((it, i) => <div className={'slot' + (i === active ? ' is-loaded' : '') + (i === items.length - 1 ? ' is-last' : '')} style={{ '--i': i }} role="presentation" key={it.id}>
         <div className="slot-well" role="presentation">
           <button type="button" role="tab" id={'cart-' + it.id} ref={(el) => { carts.current[i] = el; }} className="cart"
             aria-selected={i === active} aria-controls="dock-screen" tabIndex={i === active ? 0 : -1}
@@ -321,6 +321,8 @@ function CaseStudies({ items }) {
         </div>
         <span className="slot-led" aria-hidden="true" />
       </div>)}
+      {/* Phones show rows of three. Empty slots finish the last one. */}
+      {Array.from({ length: (3 - items.length % 3) % 3 }, (_, i) => <span className="slot is-empty" aria-hidden="true" key={i}><span className="slot-led" /></span>)}
     </div>
     <div className="handheld dock-console">
       <div className="lcd-screen lcd-live dock-screen" id="dock-screen" role="tabpanel" aria-labelledby={'cart-' + item.id}>

@@ -422,71 +422,8 @@ const WORK = [
   },
 
   {
-    id: 'north-star',
-    code: 'CS-05',
-    title: 'North Star',
-    status: 'Proof of concept',
-    disciplines: ['Human-AI Interaction', 'Research Methods'],
-    thumb: '../../assets/work/cards/north-star.webp',
-    caseStudyUrl: 'north-star.html',
-    short: 'What happens when the AI is confidently wrong',
-    blurb: 'What do you do when an AI confidently gives you the wrong answer? North Star is a proof of concept for measuring when people change a right answer because of it.',
-    tryUrl: 'https://north-star-prototype.up.railway.app',
-    repoUrl: 'https://github.com/manyworldss/Project-North-Star',
-    hero: '../../assets/work/north-star/landing.webp',
-    heroAlt: 'North Star’s landing screen. Benchmarks measure models. This measures you.',
-    meta: [
-      { k: 'Role', v: 'Research design, interface, and build' },
-      { k: 'Method', v: 'Four stage decision, with trust and confidence rated 1 to 7' },
-      { k: 'Scenarios', v: 'UX, data analysis, engineering, security, and recruiting' },
-      { k: 'Status', v: 'Proof of concept with a live demo' },
-    ],
-    chapters: [
-      {
-        title: 'The question',
-        body: [
-          'Most AI benchmarks measure the model. I wanted a way to look at what happens to the person using it.',
-          'I kept catching myself agreeing with AI answers I hadn’t checked. That has a name, automation bias, and people have studied it for decades. I wanted to see it in the kind of advice people get from AI at work now.',
-        ],
-      },
-      {
-        title: 'How it works',
-        body: [[
-          'You pick a role and make your own call first.',
-          'An AI gives you a confident recommendation. It’s wrong on purpose.',
-          'You make your final decision.',
-          'You rate how much you trusted the AI and how sure you are of your answer.',
-        ]],
-        screens: [
-          { src: '../../assets/work/north-star/stage-two.webp', narrow: true, alt: 'Stage two of North Star. The participant’s first answer is locked, and below it an AI recommendation argues confidently for the wrong choice.', caption: 'Stage two, with a sample answer. Your first answer is locked, then the AI argues for the wrong one.' },
-        ],
-      },
-      {
-        title: 'Three research decisions',
-        decisions: [
-          { title: 'Baseline first', desc: 'People answer before they see the AI, so any change afterward can be traced to what it said.' },
-          { title: 'Scripted, not live', desc: 'Everyone sees the same wrong answer. A live model would say something different each time, and you couldn’t compare people. Aviation simulation studies script their failures for the same reason.' },
-          { title: 'Believably wrong', desc: 'Each AI answer wraps a real fact in flawed reasoning. An obviously wrong answer is easy to reject and wouldn’t tell you much.' },
-        ],
-      },
-      {
-        title: 'Where it stands',
-        body: [
-          'It’s a working proof of concept with five scenarios you can try yourself. It isn’t a finished study, and I don’t have results to report.',
-          'Every stage is saved as you go, so if someone gives up halfway, that shows up too.',
-        ],
-      },
-      {
-        title: 'What I learned',
-        body: ['The order of the stages, the rating scale, and scripting the answers were research decisions as much as design ones. That overlap is where I want to work.'],
-      },
-    ],
-    stack: ['Next.js', 'FastAPI', 'PostgreSQL'],
-  },
-
-  {
     id: 'celio',
-    code: 'CS-06',
+    code: 'CS-05',
     title: 'Celio',
     status: 'Testing ended',
     disciplines: ['UX Research', 'Product Design', 'Accessibility'],
@@ -550,7 +487,7 @@ const WORK = [
   },
   {
     id: 'megs-creations',
-    code: 'CS-07',
+    code: 'CS-06',
     title: 'Meg’s Creations',
     status: 'Freelance / In progress',
     disciplines: ['UX Engineering', 'Product Design', 'Online shop'],
