@@ -55,6 +55,9 @@ function useReducedMotion() {
   return reduced;
 }
 
+/* The pause screen in js/top-bar.js stops everything that moves. */
+const isPaused = () => 'paused' in document.documentElement.dataset;
+
 /* Counts frames at `fps` while the element in `ref` is on screen. */
 function useTicker(ref, fps) {
   const reduced = useReducedMotion();
@@ -64,13 +67,13 @@ function useTicker(ref, fps) {
     let onScreen = true, id = 0;
     const run = () => {
       clearInterval(id);
-      if (onScreen && !document.hidden) id = setInterval(() => setTick((t) => t + 1), 1000 / fps);
+      if (onScreen && !document.hidden && !isPaused()) id = setInterval(() => setTick((t) => t + 1), 1000 / fps);
     };
     const io = ref.current ? new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(); }) : null;
     if (io) io.observe(ref.current);
-    document.addEventListener('visibilitychange', run);
+    ['visibilitychange', 'pausechange'].forEach((name) => document.addEventListener(name, run));
     run();
-    return () => { clearInterval(id); if (io) io.disconnect(); document.removeEventListener('visibilitychange', run); };
+    return () => { clearInterval(id); if (io) io.disconnect(); ['visibilitychange', 'pausechange'].forEach((name) => document.removeEventListener(name, run)); };
   }, [reduced, fps]);
   return [tick, reduced];
 }
@@ -145,4 +148,4 @@ function asciiNoise(art) {
 function Led() { return <span className="led" aria-hidden="true">●</span>; }
 
 Object.assign(window, { Reveal, useReveal,
-  useReducedMotion, useTicker, AsciiLoop, TypeOn, Scramble, asciiNoise, Led });
+  useReducedMotion, isPaused, useTicker, AsciiLoop, TypeOn, Scramble, asciiNoise, Led });

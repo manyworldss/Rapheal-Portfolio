@@ -28,7 +28,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     // On a phone, a wide scene only shows its middle. The whole one opens there too.
     const isPart = 'part' in a.dataset && matchMedia(a.querySelector('source').media).matches;
     img.onload = () => scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0);
-    img.src = isNight() && a.dataset.night || a.href;
+    img.src = !isNight() && a.dataset.day || a.href;
     img.alt = small.alt;
     img.width = small.getAttribute('width');
     img.height = small.getAttribute('height');
@@ -36,6 +36,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     box.classList.toggle('is-scene', isPart);
     caption.textContent = a.dataset.caption;
     box.showModal();
+    box.style.setProperty('--words', `${caption.offsetHeight}px`); // the picture gets the room its caption leaves
     scroll.scrollTo(0, 0);
   }));
 })();
@@ -50,10 +51,11 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const live = [];
   let playing = null;
 
-  // One plays at a time, the one you can see the most of. None do while you read a note or look closer at a picture.
+  // One plays at a time, the one you can see the most of. None do while you read a note, look closer at a picture,
+  // or have the menu open on a phone.
   const choose = () => {
     const can = (p) => p && p.ready && p.wanted && p.seen >= 0.4;
-    const busy = enlarged?.open || live.some((p) => p.held);
+    const busy = enlarged?.open || 'paused' in document.documentElement.dataset || live.some((p) => p.held);
     const next = busy ? null : can(playing) ? playing : live.filter(can).sort((a, b) => b.seen - a.seen)[0] || null;
     if (next === playing) return;
     playing?.tell({ play: false });
@@ -156,6 +158,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   }
   addEventListener('message', ({ source, data }) => { if (data?.picture) live.find((p) => p.frame?.contentWindow === source)?.hear(data); });
   if (enlarged) new MutationObserver(choose).observe(enlarged, { attributes: true, attributeFilter: ['open'] });
+  document.addEventListener('pausechange', choose); // the menu on a phone, see js/top-bar.js
 
   document.querySelectorAll('.has-pins').forEach((picture) => {
     const pins = [...picture.querySelectorAll('.pin')];

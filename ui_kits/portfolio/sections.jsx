@@ -24,13 +24,13 @@ function Nav({ view, onOpen }) {
   React.useLayoutEffect(() => startTopBar(bar.current), []);
   return (
     <header className="site-header" ref={bar}>
-      <div className="site-header-inner">
+      <div className="menu-bar">
         <nav aria-label="Main">
-          {SITE_MENU.map(item => <a key={item[0]} aria-current={view === item[0] ? 'page' : undefined} {...viewLink(item[0], onOpen)} {...html(menuItem(item))} />)}
-          <span className="menu-stage" {...html(MENU_HERO)} />
+          {SITE_MENU.map(item => <a key={item[0]} className={'menu-' + item[0]} aria-current={view === item[0] ? 'page' : undefined} {...viewLink(item[0], onOpen)} {...html(menuItem(item))} />)}
         </nav>
-        <span className="menu-back" {...html(MENU_SKY)} />
-        <button type="button" className="day-night" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" {...html(DAY_NIGHT)} />
+        <span className="menu-title" aria-hidden="true" />
+        <button type="button" className="day-night" role="switch" aria-checked="true" aria-label="Dark mode" title="Dark mode" {...html(DAY_NIGHT)} />
+        <button type="button" className="menu-key" aria-haspopup="dialog">Menu</button>
       </div>
     </header>
   );
@@ -96,7 +96,7 @@ function RallyGame({ onOpen }) {
     const readColors = () => {
       const cs = getComputedStyle(wrap.current);
       const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
-      return { bg:v('--screen','#dbe6ff'), ink:v('--screen-ink','#0d111b'), mid:v('--screen-muted','#3e4452') };
+      return { bg:v('--screen','#c9cfc2'), ink:v('--screen-ink','#151812'), mid:v('--screen-muted','#40463b') };
     };
     let col = readColors();
     const themeWatch = new MutationObserver(() => { col = readColors(); });
@@ -173,7 +173,7 @@ function RallyGame({ onOpen }) {
     const loop = now => {
       raf = requestAnimationFrame(loop);
       const elapsed = Math.min(0.1, (now - last) / 1000); last = now;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || isPaused()) return;
       acc += elapsed;
       while (acc >= DT) {
         acc -= DT;
@@ -193,6 +193,7 @@ function RallyGame({ onOpen }) {
     const t = setTimeout(() => setHint(false), 3500);
     const map = { ArrowUp:'up', w:'up', W:'up', ArrowDown:'down', s:'down', S:'down' };
     const down = e => {
+      if (isPaused()) return;
       if (e.key === 'Escape') { setMode(idle); return; }
       const k = map[e.key];
       if (k) { e.preventDefault(); keys.current[k] = true; pointer.current = null; }
@@ -232,10 +233,10 @@ function RallyGame({ onOpen }) {
             <AsciiScene />
             {mode === 'boot'
               ? <span className="rally-blink">Loading…</span>
-              : <button className="rally-btn" onClick={start}>▶ Play a quick game</button>}
+              : <button className="rally-btn" onClick={start}>▶&#xFE0E; Play a quick game</button>}
           </div>
         )}
-        {mode === 'demo' && <div className="rally-overlay rally-overlay-demo"><button className="rally-btn rally-blink" onClick={start}>▶ Press start</button></div>}
+        {mode === 'demo' && <div className="rally-overlay rally-overlay-demo"><button className="rally-btn rally-blink" onClick={start}>▶&#xFE0E; Press start</button></div>}
         {mode === 'play' && hint && <div className="rally-hint" aria-hidden="true">↑ ↓ or drag · Esc to quit</div>}
         {mode === 'over' && (
           <div className="rally-overlay rally-end" role="status">
@@ -243,7 +244,7 @@ function RallyGame({ onOpen }) {
             <p className="rally-score">{pad2(score[0])} : {pad2(score[1])}</p>
             <p className="rally-continue">Continue?</p>
             <div className="rally-actions">
-              <button className="rally-btn" onClick={() => onOpen('work')}>▶ See my work</button>
+              <button className="rally-btn" onClick={() => onOpen('work')}>▶&#xFE0E; See my work</button>
               <button className="rally-btn rally-btn-ghost" onClick={start}>↻ Play again</button>
             </div>
           </div>
@@ -267,7 +268,7 @@ function Hero({ onOpen }) {
       <div className="lcd-screen">
         <div className="lcd-status"><span>Player 01</span><span><Led />Open to work</span></div>
         <div className="lcd-content">
-          <div className="lcd-copy"><p className="console-label">Hello, I’m</p><h1 tabIndex="-1">Rapheal<br/>Suber<span className="pixel-cursor" aria-hidden="true">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">I learn how people actually work, design around it, and build it myself. My background is in human factors.</p><a className="start-button" {...viewLink('work', onOpen)}><span className="press" aria-hidden="true">▶</span> See my work</a></div>
+          <div className="lcd-copy"><p className="console-label">Hello, I’m</p><h1 tabIndex="-1">Rapheal<br/>Suber<span className="pixel-cursor" aria-hidden="true">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">I learn how people actually work, design around it, and build it myself. My background is in human factors.</p><a className="start-button" {...viewLink('work', onOpen)}><span className="press" aria-hidden="true">▶&#xFE0E;</span> See my work</a></div>
           <nav className="lcd-featured" aria-label="Start with these projects">{featured.map(w=><a key={w.id} href={w.caseStudyUrl}><img src={w.thumb} alt="" width="1400" height="636" /><strong>{w.title}</strong><span>{w.short}</span><b aria-hidden="true">→</b></a>)}</nav>
           <div className="lcd-art"><RallyGame onOpen={onOpen} /></div>
         </div>
@@ -302,8 +303,8 @@ function CaseStudies({ items }) {
     load(to, true);
   };
   return <section className="dock">
-    <div className="dock-slots" role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
-      {items.map((it, i) => <div className={'slot' + (i === active ? ' is-loaded' : '')} style={{ '--i': i }} role="presentation" key={it.id}>
+    <div className="dock-slots" style={{ '--slots': items.length }} role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
+      {items.map((it, i) => <div className={'slot' + (i === active ? ' is-loaded' : '') + (i === items.length - 1 ? ' is-last' : '')} style={{ '--i': i }} role="presentation" key={it.id}>
         <div className="slot-well" role="presentation">
           <button type="button" role="tab" id={'cart-' + it.id} ref={(el) => { carts.current[i] = el; }} className="cart"
             aria-selected={i === active} aria-controls="dock-screen" tabIndex={i === active ? 0 : -1}
@@ -321,6 +322,8 @@ function CaseStudies({ items }) {
         </div>
         <span className="slot-led" aria-hidden="true" />
       </div>)}
+      {/* Phones show rows of three. Empty slots finish the last one. */}
+      {Array.from({ length: (3 - items.length % 3) % 3 }, (_, i) => <span className="slot is-empty" aria-hidden="true" key={i}><span className="slot-led" /></span>)}
     </div>
     <div className="handheld dock-console">
       <div className="lcd-screen lcd-live dock-screen" id="dock-screen" role="tabpanel" aria-labelledby={'cart-' + item.id}>
@@ -328,9 +331,9 @@ function CaseStudies({ items }) {
         <div className="dock-body" key={item.id}>
           <div className="dock-copy">
             <h2>{item.title}</h2>
-            <p className="dock-tags">{item.disciplines.join(' / ')}</p>
+            <p className="dock-tags">{tagLine(item.disciplines)}</p>
             <p>{item.blurb}</p>
-            <a className="start-button" href={item.caseStudyUrl} aria-label={'Read the ' + item.title + ' case study'}><span className="press" aria-hidden="true">▶</span> Read the case study</a>
+            <a className="start-button" href={item.caseStudyUrl} aria-label={'Read the ' + item.title + ' case study'}><span className="press" aria-hidden="true">▶&#xFE0E;</span> Read the case study</a>
           </div>
           <a className="dock-art" href={item.caseStudyUrl} tabIndex="-1" aria-hidden="true"><img src={item.thumb} alt="" width="1400" height="636" /></a>
           <div className="dock-load" aria-hidden="true"><span>Loading {item.title}</span><i /></div>
@@ -355,7 +358,7 @@ function SignOff({ onOpen, current }) {
             <p>I’m looking for contract work now, and for human factors, UX and product design internships for summer 2027.</p>
           </div>
           <div className="signoff-actions">
-            <a className="start-button" {...viewLink('contact', onOpen)}><span className="press" aria-hidden="true">▶</span> Get in touch</a>
+            <a className="start-button" {...viewLink('contact', onOpen)}><span className="press" aria-hidden="true">▶&#xFE0E;</span> Get in touch</a>
             {current !== 'work' && <a className="start-button ghost" {...viewLink('work', onOpen)}>See case studies →</a>}
           </div>
         </div>

@@ -4,7 +4,7 @@
    1) index.html: the home page. JSX is compiled here, so visitors
       don't download a compiler or depend on a third party script host.
    2) The case study pages (see build-project-pages.js).
-   3) Rapheal-Portfolio/: small redirects, so old links keep working.
+   3) Small redirects, so old links keep working.
 
    First time:  npm install --prefix scripts
    Build:       node scripts/build-standalone.js
@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const Babel = require('@babel/standalone');
-const { loadWork, buildPages, asset, SITE } = require('./build-project-pages.js');
+const { loadWork, buildPages, asset, SITE, PAGE_COLOR } = require('./build-project-pages.js');
 const root = path.resolve(__dirname, '..');
 const R = f => fs.readFileSync(path.join(root, f), 'utf8');
 
@@ -48,7 +48,7 @@ function makeHtml(records) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${TITLE}</title>
 <meta name="description" content="${DESCRIPTION}">
-<meta name="theme-color" content="#dbe6ff">
+<meta name="theme-color" content="${PAGE_COLOR}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Social sharing -->
@@ -71,7 +71,7 @@ function makeHtml(records) {
 
 <script>
   (function(){ var t; try { t = localStorage.getItem('rs-mode'); } catch(e){}
-    document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light'; })();
+    document.documentElement.dataset.theme = (t === 'light') ? 'light' : 'dark'; })();
 </script>
 <style>
 ${css}
@@ -98,16 +98,23 @@ fs.writeFileSync(path.join(root, 'index.html'), home);
 const pages = buildPages();
 console.log(`wrote index.html (${(home.length / 1024).toFixed(0)} KB), ${pages.join(', ')}`);
 
-// ---- Rapheal-Portfolio/ used to hold a second copy of the site. Old links still work. ----
-const old = path.join(root, 'Rapheal-Portfolio');
-fs.mkdirSync(old, { recursive: true });
+// ---- Old addresses still work ----
+const redirect = (file, to, page, words, when = '') => fs.writeFileSync(path.join(root, file), `<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rapheal Suber</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${page}">
+<script>${when}location.replace('${to}'${to.includes('#') ? '' : ' + location.hash'});</script>
+<p>${words}</p></html>
+`);
+// Rapheal-Portfolio/ used to hold a second copy of the site.
+const inOldFolder = "if (location.pathname.includes('/Rapheal-Portfolio/')) ";
+fs.mkdirSync(path.join(root, 'Rapheal-Portfolio'), { recursive: true });
 for (const page of ['index.html', ...pages]) {
   const to = page === 'index.html' ? '../' : `../${page}`;
-  fs.writeFileSync(path.join(old, page), `<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rapheal Suber</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${page === 'index.html' ? '' : page}">
-<script>if (location.pathname.includes('/Rapheal-Portfolio/')) location.replace('${to}' + location.hash);</script>
-<p>This page moved. <a href="${to}">Go to the new one</a>.</p></html>
-`);
+  redirect(`Rapheal-Portfolio/${page}`, to, page === 'index.html' ? '' : page, `This page moved. <a href="${to}">Go to the new one</a>.`, inOldFolder);
+}
+// Projects that came off the shelf lead to the ones that are on it.
+for (const page of ['north-star.html']) for (const [folder, when] of [['', ''], ['Rapheal-Portfolio/', inOldFolder]]) {
+  const to = (folder && '../') + 'index.html#work';
+  redirect(folder + page, to, '', `This project isn’t on the site anymore. <a href="${to}">See the case studies</a>.`, when);
 }
 
 // ---- Stop if a page points to a file that isn't there ----

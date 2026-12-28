@@ -27,9 +27,9 @@
         [59, 1, 1348, 2, 77, 4, 1632, 3], [56, 1, 1131, 0, 80, 5, 1433, 2], [69, 5, 1787, 0, 89, 5, 1638, 6],
       ],
       customers: [
-        ['Northstar Aviation', 211, 7, 6, ['NORTHSTAR AVTN', 'NORTH STAR AVIATION']], ['Meridian Jets', 138, 10, 7, ['MERIDIAN JET']],
-        ['Skyline Aero', 114, 7, 5, ['SKYLINE AERO INC']], ['Harbor Air', 89, 5, 2, ['HARBOR AIR LLC']], ['Vantage Rotor', 38, 1, 0, []],
-        ['Tidewater Charter', 21, 1, 1, []], ['Coral Helicopters', 17, 0, 0, []], ['Sandpiper Aviation', 16, 0, 0, []], ['Pinecrest Air', 15, 0, 0, []],
+        ['Wrenfield Aviation', 211, 7, 6, ['WRENFIELD AVTN', 'WREN FIELD AVIATION']], ['Meridian Jets', 138, 10, 7, ['MERIDIAN JET']],
+        ['Larkmoor Aero', 114, 7, 5, ['LARKMOOR AERO INC']], ['Saltreed Air', 89, 5, 2, ['SALTREED AIR LLC']], ['Vantage Rotor', 38, 1, 0, []],
+        ['Tidewater Charter', 21, 1, 1, []], ['Coral Helicopters', 17, 0, 0, []], ['Quailmoor Aviation', 16, 0, 0, []], ['Pinecrest Air', 15, 0, 0, []],
       ],
       suppliers: [
         ['Ironwood Tooling', 96, 4, 2, 230, ['IRONWOOD TOOL']], ['Harborview Plastics', 88, 5, 4, 318, ['HARBORVIEW PLASTIC']], ['Cedar Wire & Cable', 84, 11, 1, 142, ['CEDAR WIRE AND CABLE', 'CEDAR WIRE']],
@@ -38,7 +38,7 @@
         ['Copperline Metals', 36, 2, 1, 288, []], ['Redwood Laminates', 30, 1, 1, 610, []], ['Orion Anodizing', 22, 2, 0, 417, []], ['Bluebird Textiles', 17, 0, 0, 540, []],
         ['Lakeside Machine', 14, 0, 0, 265, []], ['Larkspur Lighting', 12, 0, 0, 880, []], ['Foxglove Hardware', 10, 0, 0, 104, []],
       ],
-      late: { out: ['Meridian Jets', 'Meridian Jets', 'Meridian Jets', 'Harbor Air', 'Skyline Aero'], in: ['Cedar Wire & Cable', 'Cedar Wire & Cable', 'Brightline Coatings', 'Maple Composites', 'Harborview Plastics'] },
+      late: { out: ['Meridian Jets', 'Meridian Jets', 'Meridian Jets', 'Saltreed Air', 'Larkmoor Aero'], in: ['Cedar Wire & Cable', 'Cedar Wire & Cable', 'Brightline Coatings', 'Maple Composites', 'Harborview Plastics'] },
       bad: { in: ['Delta Polishing', 'Delta Polishing', 'Delta Polishing', 'Delta Polishing', 'Maple Composites', 'Maple Composites'] },
       story: 'CA',
     },
@@ -50,7 +50,7 @@
         [22, 0, 381, 0, 27, 1, 489, 1], [26, 1, 437, 1, 30, 2, 533, 0], [28, 1, 466, 0, 32, 1, 561, 1],
       ],
       customers: [
-        ['Palmetto Jets', 92, 4, 2, ['PALMETTO JET']], ['Osprey Aero', 71, 3, 1, []], ['Mangrove Air', 48, 1, 1, ['MANGROVE AIR INC']], ['Heron Aviation', 34, 1, 0, []], ['Gulfline Charter', 23, 0, 0, []],
+        ['Palmetto Jets', 92, 4, 2, ['PALMETTO JET']], ['Osprey Aero', 71, 3, 1, []], ['Mangrove Air', 48, 1, 1, ['MANGROVE AIR INC']], ['Reedmarsh Aviation', 34, 1, 0, []], ['Gulfline Charter', 23, 0, 0, []],
       ],
       suppliers: [
         ['Cypress Finishing', 84, 6, 4, 512, ['CYPRESS FINISH']], ['Marlin Springs', 71, 3, 1, 348, []], ['Everline Fabrics', 62, 4, 2, 545, ['EVERLINE FABRIC']], ['Keystone Hinge', 51, 3, 1, 126, []], ['Seagrape Metals', 46, 1, 1, 283, []],
@@ -129,13 +129,13 @@
       // Typed ON-TIME, though the dates say it was late
       Object.assign(find('out', 'Meridian Jets'), { key: 'mark', due: on(NOV, 12), done: on(NOV, 17), mark: 'ON-TIME' });
       // Ten times the usual quantity
-      const big = find('out', 'Harbor Air');
-      const before = rows.filter(r => r.who === 'Harbor Air' && r.month > 4 && r.month < NOV).slice(0, 6);
-      rows.filter(r => r.who === 'Harbor Air').forEach(r => { r.part = r.part.replace('2310', '2288'); });
+      const big = find('out', 'Saltreed Air');
+      const before = rows.filter(r => r.who === 'Saltreed Air' && r.month > 4 && r.month < NOV).slice(0, 6);
+      rows.filter(r => r.who === 'Saltreed Air').forEach(r => { r.part = r.part.replace('2310', '2288'); });
       Object.assign(big, { key: 'qty', part: '703-2310', qty: 480 });
       before.forEach((r, i) => Object.assign(r, { part: '703-2310', qty: [44, 48, 36, 52, 60, 48][i] }));
       // Shipped on a Sunday
-      Object.assign(find('out', 'Skyline Aero'), { key: 'sunday', done: on(NOV, 15), due: on(NOV, 18) });
+      Object.assign(find('out', 'Larkmoor Aero'), { key: 'sunday', done: on(NOV, 15), due: on(NOV, 18) });
     } else {
       put('name', { ...make('in', null, NOV), name: 'KEYSTONE HINGES', part: '126-2260', done: on(NOV, 10), due: on(NOV, 12) });
       rows.filter(r => r.who === 'Keystone Hinge').slice(0, 3).forEach(r => { r.part = '126-2260'; });
