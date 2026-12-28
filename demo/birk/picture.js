@@ -76,7 +76,7 @@
         { lit: '.paper table', at: '.paper tbody tr', on: '.paper', side: 'left', nudge: phone ? 3 : 0 },
       ],
       async story() {
-        await choose('[data-audit="who"]', 'Northstar Aviation'); await wait(2400);
+        await choose('[data-audit="who"]', 'Wrenfield Aviation'); await wait(2400);
         await press('[data-paper="1"]'); await wait(2000); await press('[data-paper="0"]'); await wait(900);
         await choose('[data-audit="who"]', 'all'); await wait(700);
       },
