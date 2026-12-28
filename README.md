@@ -36,7 +36,7 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 - `scripts/build-project-pages.js`: the case study template.
 - `js/top-bar.js`: the pause screen, which is the menu on a phone, and the dark mode switch. Opening it pauses the game, the films, and the moving pictures. Every page uses it.
 - `css/project-console.css` and `js/project-console.js`: case study styles, the film player, the moving pictures, and the larger view for screenshots.
-- `tokens/`: colors, type, and console styles.
+- `tokens/`: colors, type, and console styles. The console's own colors are the first lines of `tokens/console.css`. Dark comes first, because that's how the site opens. Light is for anyone who picks it, and it's remembered.
 - `scripts/build-standalone.js`: page title, description, and social tags.
 
 `package.json` lives in `scripts/` on purpose. The root has to stay a plain static folder for Railway.

@@ -28,7 +28,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     // On a phone, a wide scene only shows its middle. The whole one opens there too.
     const isPart = 'part' in a.dataset && matchMedia(a.querySelector('source').media).matches;
     img.onload = () => scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0);
-    img.src = isNight() && a.dataset.night || a.href;
+    img.src = !isNight() && a.dataset.day || a.href;
     img.alt = small.alt;
     img.width = small.getAttribute('width');
     img.height = small.getAttribute('height');

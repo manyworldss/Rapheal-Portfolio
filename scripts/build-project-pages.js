@@ -54,11 +54,11 @@ const picture = (g, eager, cls = '') => {
 };
 /* And one that also has a version for dark mode. Only the one on screen is downloaded. */
 const dayAndNight = (g, eager) => g.night
-  ? picture(g, eager, ' class="if-light"') + picture({ ...g, ...g.night }, false, ' class="if-dark"')
+  ? picture(g, false, ' class="if-light"') + picture({ ...g, ...g.night }, eager, ' class="if-dark"')
   : picture(g, eager);
 /* A plain link to the image, so it still works without JavaScript. */
 const zoom = (g, cls = '', eager = false, over = '') =>
-  `<a class="zoom${cls}" href="${asset(g.src)}"${g.night ? ` data-night="${asset(g.night.src)}"` : ''} data-caption="${esc(g.caption || g.alt)}"${g.part ? ' data-part' : ''} aria-label="Enlarge: ${esc(g.label || g.alt)}">${dayAndNight(g, eager)}${over}</a>`;
+  `<a class="zoom${cls}" href="${asset((g.night || g).src)}"${g.night ? ` data-day="${asset(g.src)}"` : ''} data-caption="${esc(g.caption || g.alt)}"${g.part ? ' data-part' : ''} aria-label="Enlarge: ${esc(g.label || g.alt)}">${dayAndNight(g, eager)}${over}</a>`;
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
 /* A short silent loop. It plays when it's on screen and motion is allowed. */
@@ -107,14 +107,14 @@ const film = item => {
   const [w, h] = size(asset(item.heroPoster)), night = item.heroNight;
   if (night && String(size(asset(night.poster))) !== `${w},${h}`) throw new Error(`${item.id}: the day and night films aren't the same size`);
   const icon = d => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<figure class="article-hero film"><div class="film-frame"><video data-demo controls playsinline muted preload="${night ? 'none' : 'metadata'}" width="${w}" height="${h}" src="${asset(item.heroVideo)}" poster="${asset(item.heroPoster)}"${night ? ` data-day="${asset(item.heroVideo)} ${asset(item.heroPoster)}" data-night="${asset(night.video)} ${asset(night.poster)}"` : ''} aria-label="${esc(item.title)} demo film"></video>${night ? `<script>{const v=document.currentScript.previousElementSibling;if(document.documentElement.dataset.theme==='dark')[v.src,v.poster]=v.dataset.night.split(' ');v.preload='metadata'}</script>` : ''}</div>
+  return `<figure class="article-hero film"><div class="film-frame"><video data-demo controls playsinline muted preload="${night ? 'none' : 'metadata'}" width="${w}" height="${h}" src="${asset((night || { video: item.heroVideo }).video)}" poster="${asset((night || { poster: item.heroPoster }).poster)}"${night ? ` data-day="${asset(item.heroVideo)} ${asset(item.heroPoster)}" data-night="${asset(night.video)} ${asset(night.poster)}"` : ''} aria-label="${esc(item.title)} demo film"></video>${night ? `<script>{const v=document.currentScript.previousElementSibling;if(document.documentElement.dataset.theme==='light')[v.src,v.poster]=v.dataset.day.split(' ');v.preload='metadata'}</script>` : ''}</div>
 <div class="film-bar" role="group" aria-label="Film controls" hidden><button type="button" class="film-play" aria-label="Play the film">${icon('M8 5v14l11-7z').replace('<svg', '<svg class="on-pause"')}${icon('M7 5h4v14H7zM13 5h4v14h-4z').replace('<svg', '<svg class="on-play"')}</button><ol class="film-parts" role="list">${item.heroParts.map(([at, name]) => `<li><button type="button" data-at="${at}"><i></i><span>${esc(name)}</span></button></li>`).join('')}</ol><button type="button" class="film-full" aria-label="Watch it full screen">${icon('M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z')}</button><p class="film-now" aria-hidden="true"></p></div>
 <figcaption>${words(item.heroCaption)}</figcaption></figure>`;
 };
 
 function hero(item) {
   if (item.heroPhones) return `<figure class="phone-lineup${item.heroArt ? ' has-art' : ''}"><div class="stage">${item.heroArt ? img(item.heroArt.src, item.heroArt.alt, true, 'hero-art') : ''}${item.heroPhones.map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
-  if (item.heroScene) return `<figure class="article-hero">${item.heroScene.map(g => zoom({ alt: item.heroAlt, caption: item.heroCaption, part: !!g.small, ...g }, ` if-${g.mode}`, g.mode === 'light')).join('')}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  if (item.heroScene) return `<figure class="article-hero">${item.heroScene.map(g => zoom({ alt: item.heroAlt, caption: item.heroCaption, part: !!g.small, ...g }, ` if-${g.mode}`, g.mode === 'dark')).join('')}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.heroVideo) return film(item);
   if (item.hero) return `<figure class="article-hero">${zoom({ src: item.hero, alt: item.heroAlt, caption: item.heroCaption }, '', true)}${item.heroCaption ? `<figcaption>${esc(item.heroCaption)}</figcaption>` : ''}</figure>`;
   return '';
@@ -124,7 +124,7 @@ function hero(item) {
 const PAGE_COLOR = /--bg:(#\w+)/.exec(fs.readFileSync(path.join(root, 'tokens/console.css'), 'utf8'))[1];
 
 /* The same menu and footer as Nav and SiteFooter in sections.jsx. */
-const siteHeader = `<header class="site-header"><div class="menu-bar"><nav aria-label="Main">${SITE_MENU.map(item => `<a class="menu-${item[0]}" href="index.html${item[0] === 'home' ? '' : '#' + item[0]}"${item[0] === 'work' ? ' aria-current="true"' : ''}>${menuItem(item)}</a>`).join('')}</nav><span class="menu-title" aria-hidden="true"></span><button type="button" class="day-night" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode">${DAY_NIGHT}</button><button type="button" class="menu-key" aria-haspopup="dialog">Menu</button></div></header>`;
+const siteHeader = `<header class="site-header"><div class="menu-bar"><nav aria-label="Main">${SITE_MENU.map(item => `<a class="menu-${item[0]}" href="index.html${item[0] === 'home' ? '' : '#' + item[0]}"${item[0] === 'work' ? ' aria-current="true"' : ''}>${menuItem(item)}</a>`).join('')}</nav><span class="menu-title" aria-hidden="true"></span><button type="button" class="day-night" role="switch" aria-checked="true" aria-label="Dark mode" title="Dark mode">${DAY_NIGHT}</button><button type="button" class="menu-key" aria-haspopup="dialog">Menu</button></div></header>`;
 const siteFooter = `<footer class="site-footer"><p>${esc(SITE_SIGNATURE)}</p><nav aria-label="Elsewhere">${SITE_LINKS.map(([label, href]) => `<a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`).join('')}</nav></footer>`;
 
 /* Something to try is the main button. Links that lead away from the page stay plain.
@@ -145,7 +145,7 @@ function page(item, next) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="${PAGE_COLOR}"><title>${esc(title)}</title><meta name="description" content="${esc(item.blurb)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Rapheal Suber"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(item.blurb)}"><meta property="og:url" content="${SITE}${item.caseStudyUrl}"><meta property="og:image" content="${SITE}${social}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(item.title + ': ' + item.short)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(item.blurb)}"><meta name="twitter:image" content="${SITE}${social}">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-mode')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-mode')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
 <a class="skip-link" href="#article">Skip to the case study</a>
 ${siteHeader}
 <main class="project-article" id="article" data-project="${esc(item.id)}"><div class="article-heading"><p class="console-label">${esc(tagLine(item.disciplines))}</p><h1>${esc(item.title)}</h1><p class="article-lede">${esc(item.blurb)}</p>${actions ? `<div class="article-actions">${actions}</div>` : ''}</div>

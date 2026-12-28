@@ -6,7 +6,7 @@
 <title>Birk Metrics prototype</title>
 <meta name="description" content="A working prototype of the Birk Metrics redesign, with made up data.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f3f5f8">
+<meta name="theme-color" content="#11151d">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="prototype.css">
 <script>
@@ -14,13 +14,13 @@
   // Day or night, whichever the portfolio is in
   let mode = query.get('mode');
   if (!mode) try { mode = localStorage.getItem('rs-mode'); } catch {}
-  document.documentElement.dataset.theme = mode === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = mode === 'light' ? 'light' : 'dark';
   // The strip at the top stays out of the portfolio's film (?bare) and its moving pictures (?picture=outliers)
   if (query.has('bare') || query.has('picture')) document.documentElement.className = 'bare';
 </script>
 </head>
 <body data-site="CA">
-<nav class="visit" aria-label="Portfolio"><a href="../../birk.html">← Birk Metrics case study</a><span>This is a prototype. Every name and number is made up.</span><button type="button" class="flip" data-act="dark" aria-pressed="false">Dark mode<i aria-hidden="true"></i></button></nav>
+<nav class="visit" aria-label="Portfolio"><a href="../../birk.html">← Birk Metrics case study</a><span>This is a prototype. Every name and number is made up.</span><button type="button" class="flip" data-act="dark" aria-pressed="true">Dark mode<i aria-hidden="true"></i></button></nav>
 <div class="app" id="app"></div>
 <dialog class="review" id="review" aria-label="Look over your changes"></dialog>
 <div class="toast" id="toast" role="status"></div>

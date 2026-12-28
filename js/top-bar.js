@@ -1,5 +1,6 @@
 /* The menu at the top of every page. On a phone the Menu key pauses the page and
-   opens a screen with every page on it. The sun is the switch for dark mode. */
+   opens a screen with every page on it. The moon is the switch for dark mode, which is
+   how the site opens. */
 function startTopBar(bar) {
   const root = document.documentElement;
   const pages = [...bar.querySelectorAll('nav a')];
@@ -89,7 +90,7 @@ function startTopBar(bar) {
   addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     if (pause.open) pause.close();
-    try { root.dataset.theme = localStorage.getItem('rs-mode') === 'dark' ? 'dark' : 'light'; } catch {}
+    try { root.dataset.theme = localStorage.getItem('rs-mode') === 'light' ? 'light' : 'dark'; } catch {}
     show();
   });
 }

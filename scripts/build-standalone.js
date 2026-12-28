@@ -71,7 +71,7 @@ function makeHtml(records) {
 
 <script>
   (function(){ var t; try { t = localStorage.getItem('rs-mode'); } catch(e){}
-    document.documentElement.dataset.theme = (t === 'dark') ? 'dark' : 'light'; })();
+    document.documentElement.dataset.theme = (t === 'light') ? 'light' : 'dark'; })();
 </script>
 <style>
 ${css}

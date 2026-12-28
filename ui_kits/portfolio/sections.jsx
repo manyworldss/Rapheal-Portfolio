@@ -29,7 +29,7 @@ function Nav({ view, onOpen }) {
           {SITE_MENU.map(item => <a key={item[0]} className={'menu-' + item[0]} aria-current={view === item[0] ? 'page' : undefined} {...viewLink(item[0], onOpen)} {...html(menuItem(item))} />)}
         </nav>
         <span className="menu-title" aria-hidden="true" />
-        <button type="button" className="day-night" role="switch" aria-checked="false" aria-label="Dark mode" title="Dark mode" {...html(DAY_NIGHT)} />
+        <button type="button" className="day-night" role="switch" aria-checked="true" aria-label="Dark mode" title="Dark mode" {...html(DAY_NIGHT)} />
         <button type="button" className="menu-key" aria-haspopup="dialog">Menu</button>
       </div>
     </header>
@@ -96,7 +96,7 @@ function RallyGame({ onOpen }) {
     const readColors = () => {
       const cs = getComputedStyle(wrap.current);
       const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
-      return { bg:v('--screen','#dbe6ff'), ink:v('--screen-ink','#0d111b'), mid:v('--screen-muted','#3e4452') };
+      return { bg:v('--screen','#c9cfc2'), ink:v('--screen-ink','#151812'), mid:v('--screen-muted','#40463b') };
     };
     let col = readColors();
     const themeWatch = new MutationObserver(() => { col = readColors(); });
