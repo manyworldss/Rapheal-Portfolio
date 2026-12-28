@@ -65,6 +65,6 @@ const EYES = '<path class="px-E menu-eyes" d="M5 4h1v2h-1zM10 4h1v2h-1z"/>';
 const menuItem = ([id, label]) => `${id === 'home' ? pixels('console', EYES) : ''}<span class="menu-word" data-word="${label}">${label}</span>`;
 const DAY_NIGHT = pixels('sun') + pixels('moon');
 // UX Engineering / Product Design. A line only breaks between two of them.
-const tagLine = (tags) => tags.map((tag) => tag.replace(/ /g, '\u00a0')).join(' / ');
+const tagLine = (tags) => tags.map((tag) => tag.replace(/ /g, '\u00a0')).join('\u00a0/ ');
 const SITE_SIGNATURE = '© 2026 Rapheal Suber. Designed and built by me.';
 Object.assign(window, { SITE_NAV, SITE_MENU, SITE_LINKS, SITE_SIGNATURE, CONTACT_EMAIL, menuItem, DAY_NIGHT, tagLine });
