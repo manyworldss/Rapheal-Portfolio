@@ -210,7 +210,7 @@ function Shelf({ playing }) {
               <p className="np-meta">{[held.by, MEDIUM_LABEL[held.m], held.yr].filter(Boolean).join(' · ')}</p>
               {held.note && <p className="shelf-note">{held.note}</p>}
             </div>
-            <a className="console-button" href={link[1]} target="_blank" rel="noopener">Open in {link[0]} ↗</a>
+            <a className="console-button" href={link[1]} target="_blank" rel="noopener">Open in {link[0]} ↗&#xFE0E;</a>
           </div>
         ) : <p className="shelf-empty">Pull one out to see what it is.</p>}
       </div>
@@ -241,7 +241,7 @@ function Currently() {
           </div>
           <div className="np-actions">
             <button type="button" className="console-button is-primary" onClick={() => setRoll((r) => r + 1)}><span aria-hidden="true">↻</span> Shuffle</button>
-            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗</a>
+            <a className="console-button" href={fHref} target="_blank" rel="noopener">Open in {fLabel} ↗&#xFE0E;</a>
           </div>
           <span role="status" className="sr-only">{roll ? feat.t + ' by ' + feat.by : ''}</span>
         </div>

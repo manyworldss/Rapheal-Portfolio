@@ -17,7 +17,7 @@ function AboutContent() {
           <p>
             Most recently I designed and built internal tools for an aerospace company, including one that non-technical staff use at two sites.
           </p>
-          <a className="console-button about-resume" href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">Read my resume (PDF) ↗</a>
+          <a className="console-button about-resume" href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">Read my resume (PDF) ↗&#xFE0E;</a>
         </div>
         <div className="spec-sheet">
           {[
@@ -76,7 +76,7 @@ function ContactContent() {
           <h2>Email me</h2>
           <p id="contact-email" className="contact-email">{CONTACT_EMAIL}</p>
           <div className="contact-actions">
-            <a className="start-button" href={'mailto:' + CONTACT_EMAIL}><span className="press" aria-hidden="true">▶</span> Send an email</a>
+            <a className="start-button" href={'mailto:' + CONTACT_EMAIL}><span className="press" aria-hidden="true">▶&#xFE0E;</span> Send an email</a>
             <button className="start-button ghost" onClick={copy}>{copied ? '✓ Copied' : 'Copy address'}</button>
           </div>
           <span role="status" className="sr-only">{copied ? 'Email address copied' : ''}</span>
@@ -85,13 +85,13 @@ function ContactContent() {
       </div>
       <div className="contact-side">
         <a className="contact-tile" href="https://www.linkedin.com/in/raphealsuber/" target="_blank" rel="noopener">
-          <span className="console-label">LinkedIn</span><strong>in/raphealsuber</strong><b aria-hidden="true">↗</b>
+          <span className="console-label">LinkedIn</span><strong>in/raphealsuber</strong><b aria-hidden="true">↗&#xFE0E;</b>
         </a>
         <a className="contact-tile" href="https://github.com/manyworldss" target="_blank" rel="noopener">
-          <span className="console-label">GitHub</span><strong>manyworldss</strong><b aria-hidden="true">↗</b>
+          <span className="console-label">GitHub</span><strong>manyworldss</strong><b aria-hidden="true">↗&#xFE0E;</b>
         </a>
         <a className="contact-tile" href="assets/Rapheal-Suber-Resume.pdf" target="_blank" rel="noopener">
-          <span className="console-label">Resume</span><strong>Read the PDF</strong><b aria-hidden="true">↗</b>
+          <span className="console-label">Resume</span><strong>Read the PDF</strong><b aria-hidden="true">↗&#xFE0E;</b>
         </a>
       </div>
     </div>

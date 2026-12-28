@@ -34,7 +34,7 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 - `ui_kits/portfolio/currently.jsx`: the daily pick and the shelf of films, series, books, and records.
 - `ui_kits/portfolio/app.jsx`: About, Currently, and Contact.
 - `scripts/build-project-pages.js`: the case study template.
-- `js/top-bar.js`: the little console that hops along the menu, and the day and night switch. Every page uses it.
+- `js/top-bar.js`: the pause screen, which is the menu on a phone, and the dark mode switch. Opening it pauses the game, the films, and the moving pictures. Every page uses it.
 - `css/project-console.css` and `js/project-console.js`: case study styles, the film player, the moving pictures, and the larger view for screenshots.
 - `tokens/`: colors, type, and console styles.
 - `scripts/build-standalone.js`: page title, description, and social tags.

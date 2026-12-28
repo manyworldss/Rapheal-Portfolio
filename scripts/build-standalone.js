@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const Babel = require('@babel/standalone');
-const { loadWork, buildPages, asset, SITE } = require('./build-project-pages.js');
+const { loadWork, buildPages, asset, SITE, PAGE_COLOR } = require('./build-project-pages.js');
 const root = path.resolve(__dirname, '..');
 const R = f => fs.readFileSync(path.join(root, f), 'utf8');
 
@@ -48,7 +48,7 @@ function makeHtml(records) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${TITLE}</title>
 <meta name="description" content="${DESCRIPTION}">
-<meta name="theme-color" content="#dbe6ff">
+<meta name="theme-color" content="${PAGE_COLOR}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- Social sharing -->

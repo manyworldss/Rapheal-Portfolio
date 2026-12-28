@@ -29,7 +29,7 @@
    version for phones.
 
    Links at the top of a page:
-     tryUrl     something to use, shown as the yellow button (label: tryLabel)
+     tryUrl     something to use, shown as the main button (label: tryLabel)
      siteUrl    a website about the project
      repoUrl    the code */
 const WORK = [
