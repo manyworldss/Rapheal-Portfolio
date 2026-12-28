@@ -490,7 +490,7 @@ const WORK = [
     code: 'CS-06',
     title: 'Meg’s Creations',
     status: 'Freelance / In progress',
-    disciplines: ['UX Engineering', 'Product Design', 'Online shop'],
+    disciplines: ['UX Engineering', 'Product Design', 'Online Shop'],
     thumb: '../../assets/work/cards/megs-creations.webp',
     caseStudyUrl: 'megs-creations.html',
     short: 'A shop for a potter who outgrew Instagram',
