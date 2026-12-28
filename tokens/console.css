@@ -405,5 +405,5 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
   .shelf-plate{padding:14px 16px}.shelf-plate>div{flex-direction:column;align-items:flex-start}
 }
 /* On the narrowest phones the longest name still has to fit its label. */
-@media(max-width:350px){.slot{padding-inline:3px}.cart{padding-inline:4px}.cart-label strong{padding-inline:5px;font-size:12px}}
+@media(max-width:350px){.slot{padding-inline:3px}.cart{padding-inline:4px}.cart-label strong{padding-inline:5px;font-size:12px}.dock-copy .start-button{padding-inline:12px;letter-spacing:0}}
 @media print{.site-header,.dock-slots{display:none}}

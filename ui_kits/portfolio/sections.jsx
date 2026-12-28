@@ -331,7 +331,7 @@ function CaseStudies({ items }) {
         <div className="dock-body" key={item.id}>
           <div className="dock-copy">
             <h2>{item.title}</h2>
-            <p className="dock-tags">{item.disciplines.join(' / ')}</p>
+            <p className="dock-tags">{tagLine(item.disciplines)}</p>
             <p>{item.blurb}</p>
             <a className="start-button" href={item.caseStudyUrl} aria-label={'Read the ' + item.title + ' case study'}><span className="press" aria-hidden="true">▶&#xFE0E;</span> Read the case study</a>
           </div>

@@ -17,7 +17,7 @@ function load(name) {
 }
 const loadWork = () => load('work.jsx').WORK;
 /* The menu and the footer links, shared with the home page. */
-const { SITE_MENU, SITE_LINKS, SITE_SIGNATURE, menuItem, DAY_NIGHT } = load('site.jsx');
+const { SITE_MENU, SITE_LINKS, SITE_SIGNATURE, menuItem, DAY_NIGHT, tagLine } = load('site.jsx');
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /* Words on the page. "to-do" never breaks at its hyphen. */
 const words = v => esc(v).replace(/\bto-dos?\b/gi, '<span class="one-word">$&</span>');
@@ -148,7 +148,7 @@ function page(item, next) {
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('rs-mode')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="css/project-console.css"></head><body>
 <a class="skip-link" href="#article">Skip to the case study</a>
 ${siteHeader}
-<main class="project-article" id="article" data-project="${esc(item.id)}"><div class="article-heading"><p class="console-label">${esc(item.disciplines.join(' / '))}</p><h1>${esc(item.title)}</h1><p class="article-lede">${esc(item.blurb)}</p>${actions ? `<div class="article-actions">${actions}</div>` : ''}</div>
+<main class="project-article" id="article" data-project="${esc(item.id)}"><div class="article-heading"><p class="console-label">${esc(tagLine(item.disciplines))}</p><h1>${esc(item.title)}</h1><p class="article-lede">${esc(item.blurb)}</p>${actions ? `<div class="article-actions">${actions}</div>` : ''}</div>
 ${hero(item)}
 <dl class="article-meta">${item.meta.map(m => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>
 <div class="article-chapters">${item.chapters.map(chapter).join('\n')}</div>
