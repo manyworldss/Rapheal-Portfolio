@@ -178,7 +178,7 @@ dd{font-size:16px;line-height:1.5}
 /* Point at a note and the picture dims around the part it's about. */
 .spot{position:absolute;z-index:1;inset:0;overflow:hidden;opacity:0;transition:opacity .18s ease-out;pointer-events:none}
 .spot.on{opacity:1}
-.spot i{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:10px;box-shadow:0 0 0 3px var(--signal),0 0 0 2000px #0c0e14b8}
+.spot i{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:10px;box-shadow:0 0 0 3px var(--signal),0 0 0 2000px #0b0c0db8}
 @media(max-width:900px){.notes,.notes:has(>:nth-child(4)){grid-template-columns:1fr}.notes p{max-width:62ch}}
 @media(max-width:600px){.pin{left:var(--small-x);top:var(--small-y);width:24px;height:24px;font-size:13px}}
 .zoom:focus-visible{outline:3px solid var(--focus-ring);outline-offset:4px}
@@ -195,11 +195,13 @@ dd{font-size:16px;line-height:1.5}
 .project-article .console-button{display:inline-flex;align-items:center;text-decoration:none}
 
 .lightbox{margin:auto;max-width:min(96vw,1500px);max-height:96dvh;padding:14px;border:1px solid var(--border-strong);background:var(--bg-raised);color:var(--text)}
-.lightbox::backdrop{background:#05070fe6}
+.lightbox::backdrop{background:#08090ae6}
 .lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;justify-items:center}
 .lightbox .console-button{justify-self:end}
 .lightbox-scroll{overflow:auto;max-width:100%;min-height:0}
-.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 170px)}
+.lightbox.is-phone .lightbox-scroll{padding:1px}
+.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 100px - var(--words,70px))}
+.lightbox.is-phone img{border-radius:14.8%/6.8%;box-shadow:0 0 0 1px var(--border)}
 .lightbox p{margin:0;max-width:70ch;font-size:15px;line-height:1.5}
 
 @media(max-width:700px){

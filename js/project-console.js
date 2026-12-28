@@ -36,6 +36,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     box.classList.toggle('is-scene', isPart);
     caption.textContent = a.dataset.caption;
     box.showModal();
+    box.style.setProperty('--words', `${caption.offsetHeight}px`); // the picture gets the room its caption leaves
     scroll.scrollTo(0, 0);
   }));
 })();
