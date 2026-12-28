@@ -1,5 +1,12 @@
 startTopBar(document.querySelector('.site-header'));
 
+const isNight = () => document.documentElement.dataset.theme === 'dark';
+const onNight = (change) => {
+  let was = isNight();
+  new MutationObserver(() => { if (isNight() !== was) { was = !was; change(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+};
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
 // Click a screenshot to see it larger. A native dialog keeps focus inside,
 // closes on Escape, and puts focus back on the image that opened it.
 (() => {
@@ -21,7 +28,7 @@ startTopBar(document.querySelector('.site-header'));
     // On a phone, a wide scene only shows its middle. The whole one opens there too.
     const isPart = 'part' in a.dataset && matchMedia(a.querySelector('source').media).matches;
     img.onload = () => scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0);
-    img.src = a.href;
+    img.src = isNight() && a.dataset.night || a.href;
     img.alt = small.alt;
     img.width = small.getAttribute('width');
     img.height = small.getAttribute('height');
@@ -33,28 +40,159 @@ startTopBar(document.querySelector('.site-header'));
   }));
 })();
 
-// Point at a numbered note, or its number on the picture, to light up the part it's about.
-if (matchMedia('(hover:hover)').matches) document.querySelectorAll('.has-pins').forEach((picture) => {
-  const pins = [...picture.querySelectorAll('.pin')];
-  const notes = [...picture.closest('figure').querySelectorAll('.notes li')];
-  const spot = document.createElement('span');
-  spot.className = 'spot';
-  spot.innerHTML = '<i></i>';
-  picture.append(spot);
-  const light = (note) => {
-    const small = matchMedia('(max-width:600px)').matches;
-    const [left, top, right, bottom] = (small ? note.dataset.litSmall : note.dataset.lit).split(' ').map(Number);
-    const box = { l: left, t: top, w: right - left, h: bottom - top };
-    for (const key in box) spot.style.setProperty(`--${key}`, `${box[key]}%`);
-    // Nothing goes dark when the part itself is scrolled out of view.
-    const at = spot.firstElementChild.getBoundingClientRect();
-    if (at.bottom > 90 && at.top < innerHeight - 24) spot.classList.add('on');
+// Screenshots with numbered notes. Point at a note, or its number on the picture, to light up the part it's about.
+// The Birk ones also play by themselves: they're screens of a prototype on this site, so the prototype itself opens
+// over the screenshot and presses its own buttons (see demo/birk/picture.js). The screenshot stays underneath. It's
+// what shows until the prototype is ready, and all there is without JavaScript.
+(() => {
+  const small = matchMedia('(max-width:600px)'); // the same width at which the phone screenshots take over
+  const enlarged = document.querySelector('.lightbox');
+  const live = [];
+  let playing = null;
+
+  // One plays at a time, the one you can see the most of. None do while you read a note or look closer at a picture.
+  const choose = () => {
+    const can = (p) => p && p.ready && p.wanted && p.seen >= 0.4;
+    const busy = enlarged?.open || live.some((p) => p.held);
+    const next = busy ? null : can(playing) ? playing : live.filter(can).sort((a, b) => b.seen - a.seen)[0] || null;
+    if (next === playing) return;
+    playing?.tell({ play: false });
+    next?.tell({ play: true });
+    playing = next;
   };
-  notes.forEach((note, i) => [note, pins[i]].forEach((el) => {
-    el.addEventListener('mouseenter', () => light(note));
-    el.addEventListener('mouseleave', () => spot.classList.remove('on'));
-  }));
-});
+
+  function play(holder, pins, moved) {
+    const picture = holder.querySelector('.has-pins'), toggle = holder.nextElementSibling;
+    const auto = !calm && !navigator.connection?.saveData;
+    const p = { holder, wanted: auto, seen: 0, ready: false, held: false, parts: null, frame: null, size: null };
+    let pane;
+    p.tell = (message) => p.frame?.contentWindow?.postMessage(message, '*');
+    const fit = () => { if (p.frame) p.frame.style.transform = `scale(${pane.clientWidth / p.size[0]})`; };
+    const label = () => {
+      toggle.textContent = p.wanted ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-label', `${toggle.textContent} the picture`);
+      toggle.classList.toggle('is-waiting', p.wanted && !p.ready);
+    };
+    const open = () => {
+      if (p.frame) return;
+      const phone = picture.querySelector('source');
+      p.size = small.matches ? [390, Math.round(390 * phone.height / phone.width)] : [1200, 900];
+      pane = document.createElement('div');
+      pane.className = 'live-window';
+      p.frame = document.createElement('iframe');
+      p.frame.width = p.size[0];
+      p.frame.height = p.size[1];
+      p.frame.title = 'The same screen, playing by itself';
+      p.frame.tabIndex = -1;
+      p.frame.inert = true;
+      p.frame.setAttribute('aria-hidden', 'true');
+      p.frame.src = `${holder.dataset.live}&mode=${isNight() ? 'dark' : 'light'}`;
+      pane.append(p.frame);
+      holder.append(pane);
+      fit();
+    };
+    const shut = () => {
+      if (!p.frame) return;
+      pane.remove();
+      p.frame = p.parts = null;
+      p.ready = false;
+      holder.classList.remove('is-on');
+      picture.querySelectorAll('img').forEach((img) => { img.style.aspectRatio = ''; });
+      place();
+    };
+    // Each number goes where its part is now, and hides while something covers the part.
+    const place = () => {
+      const { width, height } = picture.getBoundingClientRect();
+      pins.forEach((pin, i) => {
+        const part = p.parts?.[i], [x, y] = part || [];
+        const was = [pin.offsetLeft, pin.offsetTop], hidden = pin.classList.contains('is-gone');
+        pin.classList.toggle('is-gone', !!p.parts && !part);
+        if (p.parts && !part) return;
+        pin.style.left = part ? `${x}%` : '';
+        pin.style.top = part ? `${y}%` : '';
+        const by = [was[0] - pin.offsetLeft, was[1] - pin.offsetTop];
+        if (width && height && !hidden && !calm && Math.hypot(...by) > 1) pin.animate({ transform: [`translate(${by[0]}px,${by[1]}px)`, 'none'] }, { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      });
+      moved();
+    };
+    p.hear = (data) => {
+      if (data.ready) {
+        p.ready = true;
+        p.tell({ dark: isNight() }); // the switch may have been pressed while it was loading
+        // Another browser may wrap a line differently and need a little more room than the screenshot has.
+        if (small.matches && Math.abs(data.size[1] - p.size[1]) > 1) {
+          p.size = data.size;
+          p.frame.height = p.size[1];
+          picture.querySelectorAll('img').forEach((img) => { img.style.aspectRatio = `${p.size[0]}/${p.size[1]}`; });
+        }
+        holder.classList.add('is-on');
+        label();
+        choose();
+      }
+      if ('show' in data) holder.classList.toggle('is-on', data.show);
+      p.parts = data.show === false ? null : data.parts; // the screenshot is showing, and its numbers have their own places
+      if (p.ready) place();
+    };
+    toggle.hidden = false;
+    label();
+    toggle.addEventListener('click', () => {
+      p.wanted = !p.wanted;
+      if (p.wanted) open();
+      label();
+      choose();
+    });
+    // Open it shortly before it scrolls into view, and start over once it's gone.
+    new IntersectionObserver(([entry]) => { if (entry.isIntersecting && p.wanted) open(); }, { rootMargin: '700px 0px' }).observe(holder);
+    new IntersectionObserver(([entry]) => {
+      p.seen = entry.intersectionRatio;
+      choose();
+      if (!p.seen) p.tell({ reset: true });
+    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(holder);
+    new ResizeObserver(fit).observe(holder);
+    small.addEventListener('change', () => { if (p.frame) { shut(); label(); choose(); open(); } });
+    onNight(() => p.tell({ dark: isNight() }));
+    live.push(p);
+    return p;
+  }
+  addEventListener('message', ({ source, data }) => { if (data?.picture) live.find((p) => p.frame?.contentWindow === source)?.hear(data); });
+  if (enlarged) new MutationObserver(choose).observe(enlarged, { attributes: true, attributeFilter: ['open'] });
+
+  document.querySelectorAll('.has-pins').forEach((picture) => {
+    const pins = [...picture.querySelectorAll('.pin')];
+    const notes = [...picture.closest('figure').querySelectorAll('.notes li')];
+    const holder = picture.closest('.live');
+    const spot = document.createElement('span');
+    spot.className = 'spot';
+    spot.innerHTML = '<i></i>';
+    picture.append(spot);
+    let lit = null; // the note someone is pointing at
+    const light = () => {
+      if (lit === null) return;
+      const { dataset } = notes[lit];
+      const [left, top, right, bottom] = moving?.parts?.[lit]?.slice(2) || (small.matches ? dataset.litSmall : dataset.lit).split(' ').map(Number);
+      const box = { l: left, t: top, w: right - left, h: bottom - top };
+      for (const key in box) spot.style.setProperty(`--${key}`, `${box[key]}%`);
+      // Nothing goes dark when the part itself is scrolled out of view.
+      const at = spot.firstElementChild.getBoundingClientRect();
+      spot.classList.toggle('on', at.bottom > 90 && at.top < innerHeight - 24);
+    };
+    const moving = holder && play(holder, pins, light);
+    const point = (i) => {
+      lit = i;
+      if (moving) {
+        moving.held = i !== null;
+        // The part may not be on this screen right now. The first screen has them all.
+        if (moving.held && moving.ready && !moving.parts?.[i]) moving.tell({ reset: true });
+        choose();
+      }
+      if (i === null) spot.classList.remove('on'); else light();
+    };
+    if (matchMedia('(hover:hover)').matches) notes.forEach((note, i) => [note, pins[i]].forEach((el) => {
+      el.addEventListener('mouseenter', () => point(i));
+      el.addEventListener('mouseleave', () => point(null));
+    }));
+  });
+})();
 
 // "All projects" goes back to this cartridge still loaded.
 try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().replace('.html', '')); } catch {}
@@ -68,8 +206,10 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
   const parts = [...figure.querySelectorAll('.film-parts button')];
   const starts = parts.map((part) => Number(part.dataset.at));
   let stopped = false; // someone paused it, so it stays paused
+  let left = null; // where it was, while the day film is being swapped for the night one or back
 
   const draw = () => {
+    if (left) return;
     const time = video.currentTime, end = video.duration || starts[starts.length - 1] + 10;
     const current = Math.max(0, starts.filter((start) => time >= start - 0.05).length - 1);
     parts.forEach((part, i) => {
@@ -82,7 +222,11 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
     play.setAttribute('aria-label', video.paused ? (video.ended ? 'Play the film again' : 'Play the film') : 'Pause the film');
   };
   const start = () => { stopped = false; figure.classList.remove('is-waiting'); video.play().catch(() => {}); };
-  const toggle = () => { if (video.paused) start(); else { stopped = true; video.pause(); } };
+  const toggle = () => {
+    if (left) { left.moving = !left.moving; stopped = !left.moving; figure.classList.toggle('is-playing', left.moving); } // it does this once the other film is in
+    else if (video.paused) start();
+    else { stopped = true; video.pause(); }
+  };
 
   video.controls = false;
   figure.querySelector('.film-bar').hidden = false;
@@ -90,7 +234,7 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
   play.addEventListener('click', toggle);
   video.addEventListener('click', () => { if (!document.fullscreenElement) toggle(); });
   // Jumping needs a server that can send part of a file. If this one can't, get the whole film first.
-  const jump = async (time) => {
+  const goTo = async (time) => {
     const canJump = video.seekable.length && video.seekable.end(video.seekable.length - 1) >= time;
     if (!canJump && video.readyState) {
       try {
@@ -99,9 +243,37 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
       } catch {}
     }
     video.currentTime = time;
-    start();
   };
-  parts.forEach((part, i) => part.addEventListener('click', () => jump(starts[i] + 0.01)));
+  parts.forEach((part, i) => part.addEventListener('click', async () => {
+    const time = starts[i] + 0.01;
+    if (left) { Object.assign(left, { time, moving: true }); return; }
+    await goTo(time);
+    start();
+  }));
+  // There's a film for day and one for night. Pressing the switch keeps your place in it.
+  if (video.dataset.night) onNight(async () => {
+    const here = left = left ? { ...left } : { time: video.currentTime, moving: !video.paused };
+    const happens = (name) => new Promise((go) => { video.addEventListener(name, go, { once: true }); setTimeout(go, 4000); });
+    if (here.time) { video.style.opacity = 0; await new Promise((go) => { setTimeout(go, 150); }); }
+    if (left !== here) return; // pressed again
+    [video.src, video.poster] = video.dataset[isNight() ? 'night' : 'day'].split(' ');
+    if (here.time) {
+      await happens('loadedmetadata');
+      let time;
+      do { // once, unless someone picks another part meanwhile
+        if (left !== here) return;
+        time = here.time;
+        const there = happens('seeked');
+        await goTo(time);
+        await there;
+      } while (time !== here.time);
+      if (left !== here) return;
+    }
+    if (here.moving) video.play().catch(() => {});
+    video.style.opacity = '';
+    left = null;
+    draw();
+  });
   if (video.requestFullscreen || video.webkitEnterFullscreen) {
     full.addEventListener('click', () => { start(); if (video.requestFullscreen) video.requestFullscreen(); else video.webkitEnterFullscreen(); });
     // Full screen has no room under the picture, so the browser's own controls take over there.
@@ -116,7 +288,8 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
   new IntersectionObserver(([entry]) => {
     if (document.fullscreenElement) return;
     const shows = entry.intersectionRatio >= 0.6;
-    if (shows && !stopped && !video.ended) video.play().catch(() => figure.classList.add('is-waiting'));
+    if (left) left.moving = shows && !stopped;
+    else if (shows && !stopped && !video.ended) video.play().catch(() => figure.classList.add('is-waiting'));
     else if (!shows) video.pause();
   }, { threshold: [0, 0.6] }).observe(video);
 })();

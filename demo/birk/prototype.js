@@ -32,6 +32,7 @@ const ICONS = {
   fell: 'M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z',
   rose: 'M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z',
   search: 'M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z',
+  moon: 'M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z',
   new: 'M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-19-17.38c-.13-.12-.26-.24-.38-.37A76,76,0,1,0,127,204h1a75.53,75.53,0,0,0,52.15-20.72,12,12,0,0,1,16.49,17.45A99.45,99.45,0,0,1,128,228h-1.37A100,100,0,1,1,198.51,57.06L220,76.72V56a12,12,0,0,1,24,0Z',
 };
 const icon = (name, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
@@ -85,7 +86,7 @@ function cases() {
   [rs] = [of('mark')];
   if (rs.length) {
     const r = rs[0], late = Math.round((r.done - r.due) / DAY);
-    out.push({ key: 'mark', level: 'ask', rows: rs, odd: ['due', 'done', 'mark'], keep: ['due', 'done', 'mark'], tag: 'The row disagrees with itself', item: 'Marked on time, shipped late', sub: `${r.who}, row ${r.row}`,
+    out.push({ key: 'mark', level: 'ask', rows: rs, odd: ['due', 'done', 'mark'], keep: ['due', 'done', 'mark'], tag: 'Mark doesn’t match', item: 'Marked on time, shipped late', sub: `${r.who}, row ${r.row}`,
       title: `Marked ON-TIME, but it shipped ${late} days late`, what: 'The dates and the mark don’t agree. For now it counts as on time, the way it was typed.',
       suggest: 'Count it as late', why: [`It was due ${fullDay(r.due)}, and it shipped ${fullDay(r.done)}.`, 'When both dates are filled in, the tool goes by the dates.'],
       best: 'late', go: 'Count it as late', others: [['typed', 'Keep it as on time']], done: v => v === 'late' ? `Row ${r.row} now counts as late` : `Row ${r.row} stays on time`, where: `${r.who}. Due ${day(r.due)}, shipped ${day(r.done)}` });
@@ -194,7 +195,7 @@ function spark(measure, entries, { width = 148, height = 38, focus = NOV } = {})
   return `<figure><svg width="100%" viewBox="0 0 ${width} ${height}" role="img" aria-label="${M.name} from January to November: ${v.map((p, i) => `${short(i)} ${percent(p, M.digits)}`).join(', ')}">
     ${M.target === null ? '' : `<path d="M${px} ${y(M.target).toFixed(1)}H${width - px}" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="2.5 3" opacity=".75"/>`}
     <path d="M${v.map((p, i) => `${x(i).toFixed(1)} ${y(p).toFixed(1)}`).join('L')}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-    ${low ? `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" rx="1.6" transform="rotate(45 ${cx} ${cy})" fill="var(--bad)" stroke="var(--panel)" stroke-width="1.6"/>` : `<circle cx="${cx}" cy="${cy}" r="4.1" fill="currentColor" stroke="var(--panel)" stroke-width="1.6"/>`}</svg></figure>`;
+    ${low ? `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" rx="1.6" transform="rotate(45 ${cx} ${cy})" fill="var(--mark-bad)" stroke="var(--panel)" stroke-width="1.6"/>` : `<circle cx="${cx}" cy="${cy}" r="4.1" fill="currentColor" stroke="var(--panel)" stroke-width="1.6"/>`}</svg></figure>`;
 }
 
 /* Rows from the log, drawn like the spreadsheet they came from */
@@ -244,10 +245,10 @@ function monthPage() {
 function filesStep() {
   const m = me(), L = log(), read = m.files === 'read', busy = m.files === 'busy', done = L.rows.filter(r => r.done).map(r => r.done), first = Math.min(...done), last = Math.max(...done);
   const file = (name, title, what) => `<li class="panel ${read ? 'read' : ''}">${icon(read ? 'good' : 'sheet', 30)}<h2>${read ? esc(name) : title}</h2><p>${what}</p></li>`;
-  const kinds = [['out', 'Shipments to customers'], ['in', 'Orders from suppliers'], ['skip', 'Rows that aren’t either, like month headings']].map(([k, t]) => [L.rows.filter(r => r.kind === k).length, t]);
+  const kinds = [['out', 'Shipments to customers<i class="out" aria-hidden="true"></i>'], ['in', 'Orders from suppliers<i class="in" aria-hidden="true"></i>'], ['skip', 'Rows that aren’t either, like month headings']].map(([k, t]) => [L.rows.filter(r => r.kind === k).length, t]);
   const each = MONTHS.map((_, i) => ['out', 'in'].map(k => L.rows.filter(r => r.month === i && r.kind === k).length)), tall = Math.max(...each.map(([a, b]) => a + b));
   return `<ul class="files">${file(L.lot, 'The lot log', 'Everything shipped to customers and everything that came in from suppliers.')}${file(L.rma, 'The returns log', 'Everything customers sent back and everything rejected on arrival.')}</ul>
-  ${read ? `<section class="found panel"><div><h2>${num(L.rows.length + L.returns)} rows, ${day(first)} to ${day(last)}</h2><dl>${[...kinds, [L.returns, 'Returns and rejections']].map(([n, t]) => `<div><dt>${t}</dt><dd class="num">${num(n)}</dd></div>`).join('')}</dl></div><ol class="cols" aria-label="Shipments and orders each month">${each.map(([a, b], i) => `<li><span aria-hidden="true">${b ? `<i style="height:${b / tall * 100}%"></i>` : ''}${a ? `<i style="height:${a / tall * 100}%"></i>` : ''}</span>${short(i)}<span class="sr">${a} shipments and ${b} orders</span></li>`).join('')}</ol></section>` : ''}
+  ${read ? `<section class="found panel"><div><h2>${num(L.rows.length + L.returns)} rows, ${day(first)} to ${day(last)}</h2><dl>${[...kinds, [L.returns, 'Returns and rejections']].map(([n, t]) => `<div><dt>${t}</dt><dd class="num">${num(n)}</dd></div>`).join('')}</dl></div><ol class="cols" aria-label="Shipments and orders each month">${each.map(([a, b], i) => `<li><span aria-hidden="true">${b ? `<i class="in" style="height:${b / tall * 100}%"></i>` : ''}${a ? `<i class="out" style="height:${a / tall * 100}%"></i>` : ''}</span>${short(i)}<span class="sr">${a} shipments and ${b} orders</span></li>`).join('')}</ol></section>` : ''}
   <div class="under"><p class="note">${read ? `Only ${SITES[S.site].name} logs work here. A file from the other site is turned away, so the two never mix.` : 'This prototype always opens the same made up logs. Nothing on your computer is read.'}</p>${read ? `<button type="button" class="btn go" data-go-step="1">Pick the month ${icon('next', 15)}</button>` : `<button type="button" class="btn go" data-act="read" ${busy ? 'disabled' : ''}>${icon('sheet')}${busy ? 'Reading the logs' : 'Open the sample logs'}</button>`}</div>`;
 }
 
@@ -263,18 +264,18 @@ function outlierStep(st) {
   const g = sorted(), m = me();
   const rowsIn = l => l.reduce((n, c) => n + c.rows.length, 0);
   const auto = rowsIn(g.auto), out = rowsIn(g.out), ask = rowsIn(st.ask), look = rowsIn(st.look), mine = rowsIn(st.mine), asIs = g.rows.length - auto - out - ask - look - mine;
-  const parts = [['as', asIs, 'counted as written'], ['auto', auto, 'fixed for you'], ['out', out, 'left out'], ['yours', mine, 'fixed by you'], ['look', look, 'to double check'], ['ask', ask, `waiting on your ${st.ask.length === 1 ? 'answer' : `${st.ask.length} answers`}`]].filter(p => p[1]);
+  const parts = [['as', asIs, 'counted as written'], ['auto', auto, 'fixed for you'], ['out', out, 'left out'], ['yours', mine, 'fixed by you'], ['look', look, 'to double check'], ['ask', ask, `waiting on ${ask === st.ask.length ? 'you' : st.ask.length === 1 ? 'your answer' : `your ${st.ask.length} answers`}`]].filter(p => p[1]);
   const items = [...st.all, ...g.auto, ...g.out], id = c => c.key || c.id;
   const cur = items.find(c => id(c) === m.at) || st.open[0];
   const entry = (c, title = c.item, sub = c.sub, cls = '') => `<li><button type="button" class="${cls}" data-open="${esc(id(c))}" ${cur && id(cur) === id(c) ? 'aria-current="true"' : ''}><b>${esc(title)}</b><small>${esc(sub)}${m.skipped.has(c.key) && !m.fixes.has(c.key) ? '. Skipped for now' : ''}</small>${icon('right', 13)}</button></li>`;
-  const group = (name, cls, title, hint, cs, f) => cs.length ? `<section><h3 class="${cls}">${icon(name, 17)}${title}<span class="num">${cs.length}</span></h3><p class="hint">${hint}</p><ul>${cs.map(f || (c => entry(c))).join('')}</ul></section>` : '';
+  const group = (name, cls, title, hint, cs, f) => cs.length ? `<section><h3 class="${cls}">${icon(name, 17)}${title}<span class="num">${cs.length}</span></h3>${hint && `<p class="hint">${hint}</p>`}<ul>${cs.map(f || (c => entry(c))).join('')}</ul></section>` : '';
   const fold = (name, title, hint, cs, n) => cs.length ? `<section><details ${cur && cs.includes(cur) ? 'open' : ''}><summary><span class="sr"></span>${`<i class="is-off">${icon(name, 17)}</i>`}${title}<span class="num">${n}${icon('down', 12)}</span></summary><p class="hint">${hint}</p><ul>${cs.map(c => entry(c)).join('')}</ul></details></section>` : '';
   return `<section class="sorted panel"><p><b>An outlier is a row the tool can’t count for sure.</b> It doesn’t guess. It suggests a fix and waits for your answer.</p>
     <div class="bar" aria-hidden="true">${parts.map(p => `<i class="k-${p[0]}" style="flex:${p[1]} 1 0"></i>`).join('')}</div><ul class="key" aria-label="How November’s rows were sorted"><li class="all-rows num">${g.rows.length} rows in November:</li>${parts.map(p => `<li><i class="k-${p[0]}" aria-hidden="true"></i><span><b class="num">${p[1]}</b> ${p[2]}</span></li>`).join('')}</ul></section>
   <div class="desk ${m.peek ? 'at-case' : 'at-list'}"><nav class="queue panel" aria-label="Outliers">
     ${group('ask', 'is-bad', 'Needs you', 'It can’t tell. Pick a fix, or skip it.', st.ask)}
     ${group('look', 'is-warn', 'Double check', 'Counted, but something looks off.', st.look)}
-    ${group('good', 'is-good', 'Fixed by you', 'Undo any of these until you close.', st.mine, c => entry(c, c.done(m.fixes.get(c.key)), c.where, m.just === c.key ? 'fresh' : ''))}
+    ${group('good', 'is-good', 'Fixed by you', '', st.mine, c => entry(c, c.done(m.fixes.get(c.key)), c.where, m.just === c.key ? 'fresh' : ''))}
     ${fold('auto', 'Fixed for you', 'Sorted by a rule you’ve used before.', g.auto, auto)}
     ${fold('out', 'Left out on purpose', 'These were never orders or shipments.', g.out, out)}
   </nav><button type="button" class="back" data-act="list">${icon('left', 14)}All outliers</button>${cur ? caseView(cur, st) : `<section class="clear panel">${icon('good', 38)}<h2 tabindex="-1">That’s all of them</h2><p>Every row in November is either counted or left out for a reason. ${st.mine.length ? `You made ${many(st.mine.length, 'decision')}, and you’ll look them over before the month closes.` : ''}</p><button type="button" class="btn go" data-go-step="3">Check the numbers ${icon('next', 15)}</button></section>`}</div>`;
@@ -296,15 +297,15 @@ function caseView(c, st) {
     : `<div class="settled">${icon('good', 20)}<span>${m.closed ? 'November is closed, so this is kept.' : 'You can undo this until November is closed.'}</span>${m.closed ? '' : `<button type="button" class="btn" data-undo="${c.key}">${icon('undo', 15)}Undo</button>`}</div>`}</section>`;
 }
 
-/* One plain sentence on what's behind a number */
+/* One plain sentence on what's behind a number. A short second sentence starts on its own line rather than leave its number behind. */
 function behind(measure, entries, opts = november) {
   const M = MEASURES[measure], t = tally(entries, measure, opts), by = {};
   for (const e of entries) if (e.kind === M.kind && e.month >= opts.from && e.month <= opts.to) by[e.who] = (by[e.who] || 0) + (M.quality ? e.bad : e.late ? 1 : 0);
   const [who, n] = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
   const out = M.kind === 'out';
-  if (!t.miss) return M.quality ? `${num(t.all)} parts ${out ? 'delivered. None came back.' : 'came in. None were rejected.'}` : `All ${num(t.all)} ${out ? 'shipments left' : 'orders came in'} on time.`;
+  if (!t.miss) return M.quality ? `${num(t.all)} parts ${out ? 'delivered. None&nbsp;came&nbsp;back.' : 'came in. None&nbsp;were&nbsp;rejected.'}` : `All ${num(t.all)} ${out ? 'shipments left' : 'orders came in'} on time.`;
   const first = M.quality ? `${num(t.miss)} of ${num(t.all)} parts ${out ? 'came back' : 'were rejected'}.` : `${num(t.miss)} of ${num(t.all)} ${out ? 'shipments left' : 'orders came in'} late.`;
-  return `${first} ${n === t.miss ? (n === 1 ? 'It was' : 'All of them were') : `${n} ${n === 1 ? 'was' : 'were'}`} ${out ? 'for' : 'from'} ${esc(nice(who))}.`;
+  return `${first} ${n === t.miss ? (n === 1 ? 'It was' : 'All of them were') : `${n}&nbsp;${n === 1 ? 'was' : 'were'}`}&nbsp;${out ? 'for' : 'from'} ${esc(nice(who))}.`;
 }
 
 function closeStep(st) {
@@ -354,14 +355,15 @@ function customerRows(e, r) {
 /* The months, each hanging from the target line or standing on it */
 function monthsPlot(entries, { width, height = 218, who, print = false, focus = null, top = 100 }) {
   const target = MEASURES.customerTime.target, t = MONTHS.slice(0, NOV + 1).map((_, m) => tally(entries, 'customerTime', { from: m, to: m, who }));
-  const low = Math.min(...t.map(x => x.pct ?? 100), target), floor = Math.min(88, Math.floor((low - 1) / 2) * 2), l = 36, r = 12, b = 26, a = 14;
+  const l = 36, r = 12, b = 26, a = 14, low = Math.min(...t.map(x => x.pct ?? 100), target);
+  const room = 18 / (height - a - b), floor = Math.min(88, Math.floor((low - 1) / 2) * 2, Math.floor((low - room * top) / (1 - room))); // room for the lowest month’s number above the names
   const gap = (width - l - r) / 12, x = m => l + gap * (m + .5), y = p => a + (height - a - b) * (top - p) / (top - floor);
-  const ink = { ok: print ? '#2f5fd0' : 'var(--accent)', bad: print ? '#b3301c' : 'var(--bad)', grid: print ? '#e6e8ee' : 'var(--line)', target: print ? '#5a6170' : 'var(--ink-2)' };
+  const ink = { ok: print ? '#2f5fd0' : 'var(--mark-ok)', bad: print ? '#b3301c' : 'var(--mark-bad)', grid: print ? '#e6e8ee' : 'var(--line)', target: print ? '#5a6170' : 'var(--ink-2)' };
   const ticks = [100, 95, 90, 85, 80].filter(p => p >= floor);
   return `<svg width="${print ? '100%' : width}" ${print ? '' : `height="${height}"`} viewBox="0 0 ${width} ${height}" role="img" aria-label="On time delivery by month: ${t.map((v, m) => `${short(m)} ${percent(v.pct, 1)}`).join(', ')}">
     ${ticks.map(p => `<path d="M${l} ${y(p).toFixed(1)}H${width - r}" stroke="${p === target ? ink.target : ink.grid}" stroke-width="${p === target ? 1.4 : 1}"/><text x="${l - 9}" y="${(y(p) + 4).toFixed(1)}" text-anchor="end" class="${p === target ? 't' : ''}">${p}%</text>`).join('')}
     <text x="${width - r}" y="${(y(target) - 7).toFixed(1)}" text-anchor="end" class="t">Target</text>
-    ${t.map((v, m) => { const miss = v.pct < target, open = !print && m === NOV && !me().closed, cy = y(v.pct ?? target), c = miss ? ink.bad : ink.ok, cx = x(m); return v.pct === null ? '' : `<g data-month="${m}" opacity="${focus !== null && focus !== m ? .35 : 1}"><path d="M${cx.toFixed(1)} ${y(target).toFixed(1)}V${cy.toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".38"/>${miss ? `<rect x="${(cx - 5.2).toFixed(1)}" y="${(cy - 5.2).toFixed(1)}" width="10.4" height="10.4" rx="2" transform="rotate(45 ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${open ? '#fff' : c}" stroke="${c}" stroke-width="2"/>` : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.6" fill="${open ? '#fff' : c}" stroke="${c}" stroke-width="2"/>`}${miss ? `<text x="${cx.toFixed(1)}" y="${(cy + 22).toFixed(1)}" text-anchor="middle" class="v ${print ? '' : 'bad'}">${percent(v.pct, 1)}</text>` : ''}</g>`; }).join('')}
+    ${t.map((v, m) => { const miss = v.pct < target, open = !print && m === NOV && !me().closed, cy = y(v.pct ?? target), c = miss ? ink.bad : ink.ok, cx = x(m); return v.pct === null ? '' : `<g data-month="${m}" opacity="${focus !== null && focus !== m ? .35 : 1}"><path d="M${cx.toFixed(1)} ${y(target).toFixed(1)}V${cy.toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".38"/>${miss ? `<rect x="${(cx - 5.2).toFixed(1)}" y="${(cy - 5.2).toFixed(1)}" width="10.4" height="10.4" rx="2" transform="rotate(45 ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="2"/>` : `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.6" fill="${open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="2"/>`}${miss ? `<text x="${cx.toFixed(1)}" y="${(cy + 22).toFixed(1)}" text-anchor="middle" class="v ${print ? '' : 'bad'}">${percent(v.pct, 1)}</text>` : ''}</g>`; }).join('')}
     ${MONTHS.map((_, m) => `<text x="${x(m).toFixed(1)}" y="${height - 5}" text-anchor="middle" ${m === focus ? 'class="t"' : ''}>${gap < 32 ? short(m)[0] : short(m)}</text>`).join('')}
     ${print ? '' : t.map((v, m) => `<rect data-hit="${m}" x="${(x(m) - gap / 2).toFixed(1)}" y="0" width="${gap.toFixed(1)}" height="${height}" fill="transparent" style="cursor:pointer"/>`).join('')}</svg>`;
 }
@@ -407,7 +409,7 @@ function papers(final) {
     each = `<h3>By ${kind}</h3><table><thead><tr><th scope="col">${supply ? 'Supplier' : 'Customer'}</th><th scope="col">${supply ? 'Orders' : 'Shipments'}</th><th scope="col">Late</th><th scope="col">On time</th><th scope="col">Parts</th><th scope="col">${supply ? 'Rejected' : 'Returned'}</th><th scope="col">Quality</th></tr></thead><tbody>${names.map(([who, t, q]) => `<tr><th scope="row">${esc(nice(who))}</th><td>${t.all}</td><td>${t.miss}</td><td class="${!supply && t.pct < target ? 'low' : ''}">${percent(t.pct, 1)}</td><td>${num(q.all)}</td><td>${q.miss}</td><td>${percent(q.pct, 2)}</td></tr>`).join('')}</tbody></table>`;
   }
   const main = supply ? 'supplier' : 'customer', T = tally(e, main + 'Time', opts), Q = tally(e, main + 'Quality', opts);
-  const lede = `<p class="lede">${supply ? `Suppliers delivered ${num(T.all - T.miss)} of ${num(T.all)} orders on time, and ${num(Q.miss)} of ${num(Q.all)} parts were rejected on arrival.` : `${num(T.all - T.miss)} of ${num(T.all)} shipments left on time, which is ${percent(T.pct, 1)} against a target of ${target}%. ${num(Q.miss)} of the ${num(Q.all)} parts delivered came back.`}</p>`;
+  const lede = `<p class="lede">${supply ? `Suppliers delivered ${num(T.all - T.miss)} of ${num(T.all)} orders on time, and ${num(Q.miss)} of ${num(Q.all)} parts were rejected on arrival.` : `${num(T.all - T.miss)} of ${num(T.all)} shipments left on time, which is ${percent(T.pct, 1)} against a target of ${target}%. ${num(Q.miss)}&nbsp;of&nbsp;the&nbsp;${num(Q.all)} parts delivered came back.`}</p>`;
   const pages = [`${head}${lede}${results}${chart}${each}`];
   if (A.months) pages.push(`${head}<h3>Month by month</h3><table><thead><tr><th scope="col">Month</th><th scope="col">${supply ? 'Orders' : 'Shipments'}</th><th scope="col">Late</th><th scope="col">On time</th><th scope="col">Parts</th><th scope="col">${supply ? 'Rejected' : 'Returned'}</th><th scope="col">Quality</th></tr></thead><tbody>${MONTHS.map((m, i) => { if (i < span.from || i > span.to) return ''; const at = { from: i, to: i, who: one }, t = tally(e, main + 'Time', at), q = tally(e, main + 'Quality', at); return `<tr><th scope="row">${m}</th><td>${t.all}</td><td>${t.miss}</td><td class="${!supply && t.pct !== null && t.pct < target ? 'low' : ''}">${percent(t.pct, 1)}</td><td>${num(q.all)}</td><td>${q.miss}</td><td>${percent(q.pct, 2)}</td></tr>`; }).join('')}</tbody></table>
     <h3>How these are counted</h3><p style="max-width:74cqw">${supply ? 'An order is on time when it arrives on or before the date it was due.' : 'A shipment is on time when it leaves on or before the date it was due.'} Quality is the share of parts that weren’t ${supply ? 'rejected on arrival' : 'sent back'}. Any row the tool couldn’t sort was settled by a person before the month was closed.</p>`);
@@ -451,7 +453,7 @@ function draw({ top = false, focus } = {}) {
   app.innerHTML = `<aside class="side"><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M10 7.6h5.1c2.3 0 3.7 1.2 3.7 3 0 1.3-.7 2.3-1.9 2.7 1.6.3 2.6 1.4 2.6 3.1 0 2.2-1.6 3.6-4.2 3.6H10zm2.6 5h2c1 0 1.6-.5 1.6-1.4s-.6-1.4-1.6-1.4h-2zm0 5.3h2.3c1.2 0 1.8-.6 1.8-1.6s-.6-1.6-1.8-1.6h-2.3z" fill="var(--side)"/></svg>Birk Metrics</div>
     <div class="sites" role="group" aria-label="Site">${Object.keys(SITES).map(k => `<button type="button" data-k="site${k}" data-site-to="${k}" aria-pressed="${k === S.site}">${SITES[k].name}</button>`).join('')}</div>
     <nav class="nav" aria-label="Pages">${PAGES.map(p => p ? `<button type="button" data-k="page${p[0]}" data-page="${p[0]}" ${p[0] === S.page ? 'aria-current="page"' : ''}>${icon(p[1], 20)}${p[2]}${p[0] === 'month' && n ? `<span class="count num">${n}<span class="sr"> outliers need you</span></span>` : ''}</button>` : '<hr>').join('')}</nav>
-    <div class="side-end"><button type="button" class="bigger" data-k="big" data-act="bigger" aria-pressed="${!!S.big}"><b aria-hidden="true">Aa</b>Larger text<i aria-hidden="true"></i></button><p class="private">${icon('lock', 17)}<span>Everything stays on this computer. Nothing is uploaded.</span></p></div></aside>
+    <div class="side-end"><button type="button" class="flip" data-k="dark" data-act="dark" aria-pressed="${isDark()}">${icon('moon', 20)}Dark mode<i aria-hidden="true"></i></button><button type="button" class="flip" data-k="big" data-act="bigger" aria-pressed="${!!S.big}"><b aria-hidden="true">Aa</b>Larger text<i aria-hidden="true"></i></button><p class="private">${icon('lock', 17)}<span>Everything stays on this computer. Nothing is uploaded.</span></p></div></aside>
     <main class="main ${S.big ? 'big' : ''}">${S.page !== 'month' && S.page !== 'help' && me().files !== 'read' ? emptyPage(PAGES.find(p => p && p[0] === S.page)[2]) : { month: monthPage, history: historyPage, rows: rowsPage, help: helpPage, performance: performancePage, audit: auditPage }[S.page]()}</main>`;
   plot();
   const main = document.querySelector('.main');
@@ -481,6 +483,13 @@ function plot() {
 }
 
 const narrow = () => innerWidth <= 860;
+/* The portfolio and the prototype share one setting, so it's the same on both. */
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+function setDark(on) {
+  document.documentElement.dataset.theme = on ? 'dark' : 'light';
+  document.querySelector('meta[name="theme-color"]').content = on ? '#11151d' : '#f3f5f8';
+  for (const b of document.querySelectorAll('[data-act="dark"]')) b.setAttribute('aria-pressed', on);
+}
 const say = (text, action = '') => { toast.innerHTML = `${icon('good', 20)}<span>${text}</span>${action}`; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 5200); };
 const next = () => { const st = status(), order = [...st.ask, ...st.look], left = order.filter(c => !me().skipped.has(c.key)); return (left[0] || order[0])?.key || null; };
 
@@ -498,10 +507,15 @@ const ACTIONS = {
   read() { const m = me(); m.files = 'busy'; draw(); setTimeout(() => { m.files = 'read'; draw({ focus: S.page === 'month' ? '.under .go' : 'h1' }); say(`${num(log().rows.length + log().returns)} rows read from two logs.`); }, 700); },
   skip() { const m = me(), k = m.at || next(); m.skipped.add(k); const st = status(), order = [...st.ask, ...st.look].map(c => c.key), i = order.indexOf(k); m.at = order[(i + 1) % order.length]; m.moved = true; draw(narrow() ? { top: true, focus: '.case h2' } : { focus: '.case .go' }); },
   list() { const m = me(), k = m.at; m.peek = false; draw({ top: true, focus: k ? `.queue [data-open="${CSS.escape(k)}"]` : 'h1' }); },
-  review() { dialog.innerHTML = reviewBody(); dialog.showModal(); dialog.querySelector('[data-act="close"]').focus(); },
+  review() {
+    dialog.innerHTML = reviewBody(); dialog.style.marginTop = ''; dialog.showModal();
+    dialog.style.marginTop = `${dialog.offsetTop}px`; // undoing makes the list shorter, and the next Undo should land under the pointer
+    dialog.querySelector('[data-act="close"]').focus();
+  },
   close() { const m = me(); dialog.close(); m.closed = true; m.stamped = true; draw({ focus: '.closer .go' }); m.stamped = false; say('November is closed.'); },
   reopen() { me().closed = false; draw({ focus: '.closer .go' }); },
   print() { window.print(); },
+  dark() { setDark(!isDark()); try { localStorage.setItem('rs-mode', document.documentElement.dataset.theme); } catch {} },
   bigger() { S.big = !S.big; draw(); },
   more() { S.rows += 30; document.getElementById('rows').innerHTML = rowsTable(); },
 };
@@ -542,6 +556,7 @@ addEventListener('beforeprint', () => {
   prints.innerHTML = pages.map((_, i) => reportPage(pages, i)).join('');
 });
 addEventListener('afterprint', () => { prints.innerHTML = ''; });
-addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; plot(); } });
+addEventListener('resize', () => { dialog.style.marginTop = ''; if (innerWidth !== wide) { wide = innerWidth; plot(); } });
 
 draw();
+setDark(isDark());

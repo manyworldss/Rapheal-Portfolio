@@ -47,14 +47,18 @@ const img = (src, alt, eager, cls) => {
   return `<img${cls ? ` class="${cls}"` : ''} src="${s}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'}>`;
 };
 /* A picture with a second version for small screens, where the full one would be too small to read. */
-const picture = (g, eager) => {
+const picture = (g, eager, cls = '') => {
   if (!g.small) return img(g.src, g.alt, eager);
   const s = asset(g.small), [w, h] = size(s);
-  return `<picture><source media="(max-width:600px)" srcset="${s}" width="${w}" height="${h}">${img(g.src, g.alt, eager)}</picture>`;
+  return `<picture${cls}><source media="(max-width:600px)" srcset="${s}" width="${w}" height="${h}">${img(g.src, g.alt, eager)}</picture>`;
 };
+/* And one that also has a version for dark mode. Only the one on screen is downloaded. */
+const dayAndNight = (g, eager) => g.night
+  ? picture(g, eager, ' class="if-light"') + picture({ ...g, ...g.night }, false, ' class="if-dark"')
+  : picture(g, eager);
 /* A plain link to the image, so it still works without JavaScript. */
 const zoom = (g, cls = '', eager = false, over = '') =>
-  `<a class="zoom${cls}" href="${asset(g.src)}" data-caption="${esc(g.caption || g.alt)}"${g.part ? ' data-part' : ''} aria-label="Enlarge: ${esc(g.label || g.alt)}">${picture(g, eager)}${over}</a>`;
+  `<a class="zoom${cls}" href="${asset(g.src)}"${g.night ? ` data-night="${asset(g.night.src)}"` : ''} data-caption="${esc(g.caption || g.alt)}"${g.part ? ' data-part' : ''} aria-label="Enlarge: ${esc(g.label || g.alt)}">${dayAndNight(g, eager)}${over}</a>`;
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
 /* A short silent loop. It plays when it's on screen and motion is allowed. */
@@ -62,14 +66,16 @@ const clip = g => {
   const [w, h] = size(asset(g.poster));
   return `<div class="phone"><video data-clip muted loop playsinline preload="none" width="${w}" height="${h}" poster="${asset(g.poster)}"${g.still ? ` data-still="${asset(g.still)}"` : ''} aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
 };
-const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? '<button type="button" class="clip-toggle" hidden>Pause</button>' : ''}</figure>`;
+const clipToggle = '<button type="button" class="clip-toggle" hidden>Pause</button>';
+const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? clipToggle : ''}</figure>`;
 /* A screenshot can carry numbered notes. The number sits on the picture and again next to its words.
    `at` is where it sits and `lit` is the part it's about (left, top, right, bottom), in percent of the
    picture. Phones get a different picture of the same screen, so they have their own places. */
 const pin = (n, i) => `<b class="pin" style="--x:${n.at[0]}%;--y:${n.at[1]}%;--small-x:${n.small.at[0]}%;--small-y:${n.small.at[1]}%">${i + 1}</b>`;
 const shot = g => g.notes ? zoom(g, ' has-pins', false, g.notes.map(pin).join('')) : g.narrow ? `<div class="stage">${zoom(g)}</div>` : zoom(g);
 const notes = list => `<ol class="notes" role="list">${list.map(n => `<li data-lit="${n.lit.join(' ')}" data-lit-small="${n.small.lit.join(' ')}"><p>${words(n.text)}</p></li>`).join('')}</ol>`;
-const screenFigure = g => `<figure class="screen-figure">${shot(g)}<figcaption>${words(g.caption)}${g.notes ? notes(g.notes) : ''}</figcaption></figure>`;
+/* A `live` screenshot is only what shows first. js/project-console.js lays the real page over it and plays it. */
+const screenFigure = g => `<figure class="screen-figure">${g.live ? `<div class="live" data-live="${esc(g.live)}">${shot(g)}</div>${clipToggle}` : shot(g)}<figcaption>${words(g.caption)}${g.notes ? notes(g.notes) : ''}</figcaption></figure>`;
 
 /* How many each one got right, out of the same set. One block is one try. Every row also says its
    number, so the blocks are only there to be looked at. */
@@ -80,6 +86,7 @@ const parts = {
   decisions: v => `<div class="decisions">${v.map(d => `<div><h3>${words(d.title)}</h3><p>${words(d.desc)}</p></div>`).join('')}</div>`,
   results,
   phones: v => `<div class="phones stage">${v.map(phoneFigure).join('')}</div>`,
+  screensIntro: v => `<p class="gallery-intro">${words(v)}</p>`,
   screens: v => `<div class="article-gallery">${v.map(screenFigure).join('')}</div>`,
 };
 function chapter(c) {
@@ -93,11 +100,14 @@ ${Object.keys(c).filter(k => parts[k]).map(k => parts[k](c[k])).join('\n')}</sec
 }
 
 /* The demo film. Its own buttons sit under the picture, so nothing covers it, and each part has a name
-   you can jump to. Without JavaScript the browser's controls are used instead. */
+   you can jump to. Without JavaScript the browser's controls are used instead. Nothing is downloaded until
+   the line after it has picked day or night, and that happens before anything is drawn, so nobody reading
+   at night gets a white flash. */
 const film = item => {
-  const [w, h] = size(asset(item.heroPoster));
+  const [w, h] = size(asset(item.heroPoster)), night = item.heroNight;
+  if (night && String(size(asset(night.poster))) !== `${w},${h}`) throw new Error(`${item.id}: the day and night films aren't the same size`);
   const icon = d => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `<figure class="article-hero film"><div class="film-frame"><video data-demo controls playsinline muted preload="metadata" width="${w}" height="${h}" poster="${asset(item.heroPoster)}" aria-label="${esc(item.title)} demo film"><source src="${asset(item.heroVideo)}" type="video/mp4"></video></div>
+  return `<figure class="article-hero film"><div class="film-frame"><video data-demo controls playsinline muted preload="${night ? 'none' : 'metadata'}" width="${w}" height="${h}" src="${asset(item.heroVideo)}" poster="${asset(item.heroPoster)}"${night ? ` data-day="${asset(item.heroVideo)} ${asset(item.heroPoster)}" data-night="${asset(night.video)} ${asset(night.poster)}"` : ''} aria-label="${esc(item.title)} demo film"></video>${night ? `<script>{const v=document.currentScript.previousElementSibling;if(document.documentElement.dataset.theme==='dark')[v.src,v.poster]=v.dataset.night.split(' ');v.preload='metadata'}</script>` : ''}</div>
 <div class="film-bar" role="group" aria-label="Film controls" hidden><button type="button" class="film-play" aria-label="Play the film">${icon('M8 5v14l11-7z').replace('<svg', '<svg class="on-pause"')}${icon('M7 5h4v14H7zM13 5h4v14h-4z').replace('<svg', '<svg class="on-play"')}</button><ol class="film-parts" role="list">${item.heroParts.map(([at, name]) => `<li><button type="button" data-at="${at}"><i></i><span>${esc(name)}</span></button></li>`).join('')}</ol><button type="button" class="film-full" aria-label="Watch it full screen">${icon('M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z')}</button><p class="film-now" aria-hidden="true"></p></div>
 <figcaption>${words(item.heroCaption)}</figcaption></figure>`;
 };

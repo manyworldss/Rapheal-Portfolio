@@ -4,7 +4,7 @@
    the shelf. `scripts/build-project-pages.js` turns `chapters` into the six
    case study pages, so every page shares one template and one set of facts.
 
-   Chapter fields. The last four are drawn in the order you list them:
+   Chapter fields. Everything after body is drawn in the order you list it:
      title      the heading
      body       paragraphs (strings) and lists (arrays of strings)
      decisions  [{ title, desc }]
@@ -12,14 +12,19 @@
                 A film has { video, poster, still? } instead of src. `still` is
                 the frame shown when motion is off. `island: true` draws the
                 camera cutout if the picture doesn't have one.
-     screens    [{ src, alt, caption, narrow?, small?, notes? }] wider screenshots.
-                `small` is the phone version. `notes` are numbers on the picture
-                with their words underneath (see the Birk record).
+     screensIntro  one line above the screenshots
+     screens    [{ src, alt, caption, narrow?, small?, night?, live?, notes? }]
+                wider screenshots. `small` is the phone version, and `night` is
+                { src, small } for dark mode. `notes` are numbers on the picture
+                with their words underneath. `live` is a page on this site that
+                shows the same screen and plays it by itself, on top of the
+                picture (see the Birk record and demo/birk/picture.js).
      results    { title, of, rows: [{ k, v, best? }], note }  how many each one
                 got right, out of the same set
 
    The picture at the top is one of hero, heroVideo, heroPhones, or heroScene.
-   A heroVideo needs heroParts: where each part starts, and its name.
+   A heroVideo needs heroParts: where each part starts, and its name. It can
+   have a heroNight, { video, poster }, for dark mode. Keep both the same length.
    heroScene is one picture for light and one for dark, each with a `small`
    version for phones.
 
@@ -41,6 +46,7 @@ const WORK = [
     tryUrl: 'demo/birk/index.html',
     heroVideo: '../../assets/work/birk/demo.mp4',
     heroPoster: '../../assets/work/birk/demo-poster.webp',
+    heroNight: { video: '../../assets/work/birk/demo-night.mp4', poster: '../../assets/work/birk/demo-poster-night.webp' },
     // Where each part of the film starts, in seconds
     heroParts: [[0, 'Read the logs'], [9.9, 'Sort the outliers'], [39.8, 'Check and close'], [53.9, 'See the year'], [60.6, 'Make the audit PDF']],
     heroCaption: 'One month in Birk Metrics, start to finish. It’s 70 seconds long and has no sound. I built the first version fast, so I redesigned the screens for this page. The steps are the same ones the team uses. Every customer, supplier, and row is made up, and real company data stays on company computers.',
@@ -83,9 +89,12 @@ const WORK = [
           { title: 'Two sites, kept apart', desc: 'Files are checked before every save, so one site’s data never lands in the other’s.' },
           { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a manager guide, and plain messages explain what to do next.' },
         ],
+        screensIntro: 'The pictures below are the prototype itself, each one showing a step. To try it, use the button at the top.',
         screens: [
           {
             src: '../../assets/work/birk/outliers.webp', small: '../../assets/work/birk/outliers-phone.webp',
+            night: { src: '../../assets/work/birk/outliers-night.webp', small: '../../assets/work/birk/outliers-phone-night.webp' },
+            live: 'demo/birk/index.html?picture=outliers',
             alt: 'The Outliers step in Birk Metrics. A bar shows how November’s 163 rows were counted, and a list holds the ones that need a person. The open one asks who ORION ANODIZE is, with three rows from the log, a suggested fix, and what that fix would change.',
             caption: 'Sorting the outliers. An outlier is a row the tool can’t count for sure, like a name it doesn’t know or a missing date. It never guesses, so a person decides each one.',
             notes: [
@@ -97,6 +106,8 @@ const WORK = [
           },
           {
             src: '../../assets/work/birk/close.webp', small: '../../assets/work/birk/close-phone.webp',
+            night: { src: '../../assets/work/birk/close-night.webp', small: '../../assets/work/birk/close-phone-night.webp' },
+            live: 'demo/birk/index.html?picture=close',
             alt: 'The Check and close step, with four measures for November. Customer on time delivery is 91.4%, which is 3.6 under its target, and customer quality meets its target. Next to them are stamps for each closed month and a short list of what’s ready.',
             caption: 'Checking the numbers before closing the month. Every number says what’s behind it, so a bad one is easy to explain.',
             notes: [
@@ -107,16 +118,20 @@ const WORK = [
           },
           {
             src: '../../assets/work/birk/review.webp', small: '../../assets/work/birk/review-phone.webp',
+            night: { src: '../../assets/work/birk/review-night.webp', small: '../../assets/work/birk/review-phone-night.webp' },
+            live: 'demo/birk/index.html?picture=review',
             alt: 'A window listing the six decisions made for November. Each one says what was decided and how far the number moved, and has its own Undo button.',
             caption: 'Before the month closes, every decision gets one more look.',
             notes: [
-              { text: 'What was decided, and the row it came from.', at: [17.5, 40.2], lit: [19.1, 38.3, 52.3, 44.3], small: { at: [4.5, 29.3], lit: [6.8, 27.7, 66.7, 34.7] } },
-              { text: 'How far it moved the number. This one made November look worse, and it’s still the right number.', at: [51.2, 41.3], lit: [52.6, 38.2, 72, 44.4], small: { at: [4.5, 36.6], lit: [6.8, 34, 93.2, 39.3] } },
-              { text: 'Every decision has its own Undo.', at: [82.5, 41.3], lit: [72.3, 38.4, 80.9, 44.2], small: { at: [95.5, 31.2], lit: [66.7, 28.4, 93.2, 34] } },
+              { text: 'What was decided, and the row it came from.', at: [17.5, 40.2], lit: [19.1, 38.3, 52.3, 44.3], small: { at: [4.1, 29.3], lit: [6.4, 27.7, 67.1, 34.7] } },
+              { text: 'How far it moved the number. This one made November look worse, and it’s still the right number.', at: [51.2, 41.3], lit: [52.6, 38.3, 72, 44.4], small: { at: [4.1, 36.6], lit: [6.4, 34, 93.6, 39.3] } },
+              { text: 'Every decision has its own Undo.', at: [82.5, 41.3], lit: [72.3, 38.4, 80.9, 44.2], small: { at: [95.9, 31.2], lit: [67.1, 28.4, 93.6, 34] } },
             ],
           },
           {
             src: '../../assets/work/birk/audit.webp', small: '../../assets/work/birk/audit-phone.webp',
+            night: { src: '../../assets/work/birk/audit-night.webp', small: '../../assets/work/birk/audit-phone-night.webp' },
+            live: 'demo/birk/index.html?picture=audit',
             alt: 'The Audit PDF page. The settings pick the months, who it’s about, and what goes in. The report next to them shows results against targets, a chart by month, and a table of customers.',
             caption: 'The Audit PDF. Pick the months and who it’s about, and the page on screen is the page the auditors get.',
             notes: [

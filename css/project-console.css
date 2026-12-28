@@ -13,7 +13,7 @@ figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-mut
 .article-hero img,.article-hero video{width:100%;height:auto;display:block;border:1px solid var(--border-strong)}
 /* The demo film, with its controls underneath. */
 .film-frame{position:relative}
-.film-frame video{cursor:pointer}
+.film-frame video{cursor:pointer;transition:opacity .15s}
 .film-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 18px;align-items:start;padding:16px 0 6px}
 .film-bar[hidden]{display:none}
 .film-play{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid var(--button-edge);border-radius:50%;background:var(--button);color:var(--button-ink)}
@@ -110,7 +110,8 @@ dd{font-size:16px;line-height:1.5}
   .hero-art{flex:1 0 100%}
   .has-art .phone{flex:0 1 calc(50% - 6px)}
 }
-.clip-toggle{display:block;margin:12px 4px 0;padding:0 16px;min-height:44px;border:1px solid color-mix(in srgb,var(--stage-ink) 60%,transparent);color:var(--stage-ink);font-family:var(--font-mono);font-size:13px}
+.clip-toggle{display:block;margin:12px 4px 0;padding:0 16px;min-width:82px;min-height:44px;border:1px solid color-mix(in srgb,var(--stage-ink) 60%,transparent);color:var(--stage-ink);font-family:var(--font-mono);font-size:13px}
+.clip-toggle[hidden]{display:none}
 .clip-toggle:hover{background:color-mix(in srgb,var(--stage-ink) 12%,transparent)}
 .phones+.decisions{margin-top:40px}
 
@@ -148,11 +149,24 @@ dd{font-size:16px;line-height:1.5}
 .screen-figure .stage .zoom{width:100%;max-width:640px}
 .zoom{cursor:zoom-in}
 
+.gallery-intro{margin-top:38px;padding:26px max(0px,100% - 70ch) 0 0;border-top:1px solid var(--border);font-size:17px;line-height:1.65;color:var(--text);text-wrap:pretty}
+.gallery-intro+.article-gallery{margin-top:26px}
+
+/* A screenshot that plays by itself. The real page lies over it, scaled to fit, and lets every click through. */
+.live{position:relative;isolation:isolate}
+.live-window{position:absolute;inset:1px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s ease-out}
+.live.is-on .live-window{opacity:1}
+.live-window iframe{display:block;border:0;transform-origin:0 0}
+.screen-figure .clip-toggle{--stage-ink:var(--text-strong);float:right;margin:12px 0 0 24px}
+.clip-toggle.is-waiting{visibility:hidden}
+@media(max-width:600px){.screen-figure .clip-toggle{float:none;margin-left:0}}
+
 /* Numbered notes. The yellow button on the picture is the same one next to the words. */
 .screen-figure:has(.notes){margin-bottom:64px}
 .has-pins{position:relative;display:block}
 .pin,.notes li::before{box-sizing:border-box;display:grid;place-items:center;width:28px;height:28px;border:2px solid #16255e;border-radius:50%;background:#ffcf3f;color:#0d1014;font:600 14px/1 var(--font-mono)}
-.pin{position:absolute;z-index:1;left:var(--x);top:var(--y);translate:-50% -50%;box-shadow:0 0 0 2px #fff}
+.pin{position:absolute;z-index:2;left:var(--x);top:var(--y);translate:-50% -50%;box-shadow:0 0 0 2px #fff;transition:opacity .18s,visibility .18s}
+.pin.is-gone{opacity:0;visibility:hidden}
 .screen-figure:has(.notes) figcaption{max-width:none;font-size:17px;color:var(--text-strong)}
 .notes{list-style:none;counter-reset:note;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px clamp(24px,3.4vw,44px);margin:20px 0 0;padding:0}
 .notes:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -160,7 +174,7 @@ dd{font-size:16px;line-height:1.5}
 .notes li::before{content:counter(note)}
 .notes p{max-width:46ch;padding-top:2px;text-wrap:pretty}
 /* Point at a note and the picture dims around the part it's about. */
-.spot{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .18s ease-out;pointer-events:none}
+.spot{position:absolute;z-index:1;inset:0;overflow:hidden;opacity:0;transition:opacity .18s ease-out;pointer-events:none}
 .spot.on{opacity:1}
 .spot i{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--h);border-radius:10px;box-shadow:0 0 0 3px #ffcf3f,0 0 0 2000px #0b1130b8}
 @media(max-width:900px){.notes,.notes:has(>:nth-child(4)){grid-template-columns:1fr}.notes p{max-width:62ch}}
