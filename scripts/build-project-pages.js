@@ -1,6 +1,6 @@
 /* ============================================================
    build-project-pages.js
-   Turns the records in ui_kits/portfolio/work.jsx into the six
+   Turns the records in ui_kits/portfolio/work.jsx into the
    case study pages. One template, so the pages can't drift apart.
 
    Runs as part of: node scripts/build-standalone.js

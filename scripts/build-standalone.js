@@ -3,7 +3,7 @@
    Builds the whole site from ui_kits/portfolio and tokens:
    1) index.html: the home page. JSX is compiled here, so visitors
       don't download a compiler or depend on a third party script host.
-   2) The six case study pages (see build-project-pages.js).
+   2) The case study pages (see build-project-pages.js).
    3) Rapheal-Portfolio/: small redirects, so old links keep working.
 
    First time:  npm install --prefix scripts

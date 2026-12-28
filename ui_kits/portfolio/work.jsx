@@ -1,7 +1,7 @@
 /* Canonical project records.
    Order here is the order on the shelf, and the CS codes follow it.
    `scripts/build-standalone.js` uses the short fields for the home screen and
-   the shelf. `scripts/build-project-pages.js` turns `chapters` into the six
+   the shelf. `scripts/build-project-pages.js` turns `chapters` into the
    case study pages, so every page shares one template and one set of facts.
 
    Chapter fields. Everything after body is drawn in the order you list it:
@@ -547,6 +547,86 @@ const WORK = [
       },
     ],
     stack: ['Swift', 'SwiftUI'],
+  },
+  {
+    id: 'megs-creations',
+    code: 'CS-07',
+    title: 'Meg’s Creations',
+    status: 'Freelance / In progress',
+    disciplines: ['UX Engineering', 'Product Design', 'Online shop'],
+    thumb: '../../assets/work/cards/megs-creations.webp',
+    caseStudyUrl: 'megs-creations.html',
+    short: 'A shop for a potter who outgrew Instagram',
+    blurb: 'I designed and built a pottery shop where you can buy a piece that’s ready made, or mock up your own and send it to the person who’ll make it.',
+    hero: '../../assets/work/megs-creations/shop.webp',
+    heroAlt: 'The top of Meg’s Creations. A mug, bowl, planter, plate and vase sit on a shelf inside a scalloped pink frame, with two buttons: Shop ready made and Make it custom.',
+    heroCaption: 'The first screen. The pots here are stand ins until Meg’s own photos go in.',
+    meta: [
+      { k: 'Role', v: 'UX Engineer, design and build' },
+      { k: 'Client', v: 'Meg’s Creations, handmade pottery' },
+      { k: 'Year', v: '2026' },
+      { k: 'Status', v: 'Shop and custom requests built. Photos and payments come next.' },
+    ],
+    chapters: [
+      {
+        title: 'Instagram got to be too much',
+        body: [
+          'Meg started making pottery in 2022. She got good at it, and she needed somewhere to point her customers.',
+          'For a while that was only Instagram, and it became too much to handle. So we built her a place of her own.',
+        ],
+      },
+      {
+        title: 'Two ways to order',
+        body: [
+          'Some people want a piece that’s already made. Others want something that doesn’t exist yet. A lot of Meg’s work is custom, and she gets asked to make just about anything.',
+          'The first screen has one button for each, and what’s on sale comes right after.',
+        ],
+        phones: [
+          { src: '../../assets/work/megs-creations/home.webp', alt: 'The shop on a phone. One of a kind pottery, made by Meg, with two buttons and five pots on two shelves labeled mugs, bowls, vases, planters and plates.', label: 'Start', caption: 'The pots are links too. Tap the mug to see the mugs.' },
+          { src: '../../assets/work/megs-creations/piece.webp', alt: 'A pink mug with white flowers in a scalloped frame. Under it are the name, a sale price, and buttons for Add to bag and Buy now.', label: 'Ready made', caption: 'Drag the piece to see all the way around it. If it’s close but not quite right, one link takes it to custom.' },
+        ],
+      },
+      {
+        title: 'Show her what you mean',
+        body: [
+          'A custom piece is hard to describe in a message. “A green mug with flowers” could be a lot of different mugs.',
+          'So I built a mock maker. You choose what you want made, color each part from 18 glazes, and add a pattern. It’s 3D, so you can turn it around as you go.',
+        ],
+        phones: [
+          { video: '../../assets/work/megs-creations/mock.mp4', poster: '../../assets/work/megs-creations/mock-poster.jpg', still: '../../assets/work/megs-creations/mock.webp', alt: 'The mock maker on a phone. A mug becomes a spoon rest, its middle turns lilac and its rim cobalt, the flowers change to leaves, and Shuffle tries a new mix of colors.', caption: 'A mug becomes a spoon rest, then gets its own colors and pattern. Shuffle is there for anyone who doesn’t know where to start.' },
+        ],
+        screens: [
+          { src: '../../assets/work/megs-creations/custom.webp', alt: 'The mock maker on a computer. A cream pitcher with an aqua dip and blue flowers on a wooden stand, next to choices for the piece, its colors and its pattern.', caption: 'On a computer, the piece and the choices sit side by side.' },
+        ],
+      },
+      {
+        title: 'One clear request',
+        body: [
+          'When it looks right, the site writes the request for you. It lists the piece, the size, each color and your idea, with a link that opens the same mock.',
+          'You can email it, or copy it into a text.',
+        ],
+        phones: [
+          { src: '../../assets/work/megs-creations/request.webp', alt: 'Your request. A violet and plum spoon rest with its size, colors, pattern and idea listed, and buttons for Email it to Meg and Copy my request.', caption: 'A sample request. Meg gets the same details in the same order every time.' },
+        ],
+      },
+      {
+        title: 'What I kept in mind',
+        decisions: [
+          { title: 'It’s a loose mock', desc: 'Real glazes shift in the kiln, so the page says that and doesn’t promise an exact match.' },
+          { title: 'The piece stays in view', desc: 'On a phone it stays at the top while you choose, so you see every change as you make it.' },
+          { title: 'Two pages', desc: 'One for the shop and one for the piece you’re looking at. There isn’t much to learn.' },
+          { title: 'It looks like her', desc: 'Her business card is in there, in the same frame as the pots. It flips over when you tap it.' },
+        ],
+      },
+      {
+        title: 'Where it stands',
+        body: [
+          'Meg has one place to send people now, and custom requests reach her already organized.',
+          'There’s still work to do. The pots, prices and sale on these screens are samples until her photos go in, and checkout stops before payment.',
+        ],
+      },
+    ],
+    stack: ['HTML, CSS and JavaScript', 'WebGL', 'Claude'],
   },
 ];
 Object.assign(window, { WORK });

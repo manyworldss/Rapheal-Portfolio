@@ -278,7 +278,7 @@ function Hero({ onOpen }) {
   </section>;
 }
 
-/* Case studies are cartridges standing in a six slot console. Pushing one down
+/* Case studies are cartridges standing in a console, one slot each. Pushing one down
    loads it on the screen. Pressing the loaded one again opens it. */
 const LAST_CART = 'rs-cart';
 function CaseStudies({ items }) {
