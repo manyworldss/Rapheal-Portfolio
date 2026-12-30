@@ -5,6 +5,7 @@
       don't download a compiler or depend on a third party script host.
    2) The case study pages (see build-project-pages.js).
    3) Small redirects, so old links keep working.
+   The cursors come first (see build-cursors.js), because the styles need them.
 
    First time:  npm install --prefix scripts
    Build:       node scripts/build-standalone.js
@@ -13,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const Babel = require('@babel/standalone');
 const { loadWork, buildPages, asset, SITE, PAGE_COLOR } = require('./build-project-pages.js');
+const { buildCursors } = require('./build-cursors.js');
 const root = path.resolve(__dirname, '..');
 const R = f => fs.readFileSync(path.join(root, f), 'utf8');
 
@@ -20,8 +22,9 @@ const TITLE = 'Rapheal Suber: UX Engineer and Product Designer';
 const DESCRIPTION = 'I’m a UX engineer and product designer. I learn how people work, then I design and build around that.';
 
 // ---- CSS: combine tokens + base, with one font import at the top ----
+buildCursors();
 const css = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');\n\n`
-  + ['colors', 'typography', 'spacing', 'motion', 'base', 'console', 'phone'].map(n => R(`tokens/${n}.css`)).join('\n\n')
+  + ['colors', 'typography', 'spacing', 'motion', 'base', 'cursor', 'console', 'phone'].map(n => R(`tokens/${n}.css`)).join('\n\n')
       .replace(/@import\s+url\([^)]+\);/g, '');
 
 // ---- The home page only needs the shelf fields, not the full case studies ----

@@ -206,7 +206,7 @@ const COLUMNS = {
 };
 const cell = (r, k) => k === 'due' && r.auto === 'date' && r.due ? `${short(monthOf(r.due))}. ${date(r.due).getUTCDate()}` : k === 'due' || k === 'done' ? (r[k] ? typed(r[k]) : '') : k === 'mark' ? (r.skip === 'canceled' ? 'CANCELED' : r.skip === 'sample' ? 'SAMPLE' : r.mark || '') : r[k] ?? '';
 function sheet(rows, { odd = [], near = [], columns, extra, keep } = {}) {
-  const cols = (columns || COLUMNS[rows[0].kind === 'out' ? 'out' : 'in']).map(([k, name, cls = '']) => [k, name, `${cls}${keep && !keep.includes(k) ? ' wide' : ''}`.trim()]);
+  const cols = (columns || COLUMNS[rows[0].kind === 'out' ? 'out' : 'in']).map(([k, name, cls = '']) => [k, name, `${cls}${k === 'name' ? ' name' : ''}${keep && !keep.includes(k) ? ' wide' : ''}`.trim()]);
   const all = [...rows, ...near].sort((a, b) => a.row - b.row), marked = rows.length;
   return `<div class="sheet" tabindex="0" role="group" aria-label="Rows from the log"><table><thead><tr><th scope="col"><span class="sr">Row</span></th>${cols.map(c => `<th scope="col" class="${c[2] || ''}">${c[1]}</th>`).join('')}${extra ? `<th scope="col">${extra[0]}</th>` : ''}</tr></thead><tbody>${all.map(r => {
     const i = rows.indexOf(r);
@@ -468,7 +468,7 @@ function draw({ top = false, focus } = {}) {
 function plot() {
   for (const el of app.querySelectorAll('[data-plot]')) {
     const e = now(), focus = S.period === 'year' ? null : +S.period;
-    el.innerHTML = monthsPlot(e, { width: Math.max(300, el.clientWidth), focus }) + '<div class="tip" aria-hidden="true"></div>';
+    el.innerHTML = monthsPlot(e, { width: Math.max(230, el.clientWidth), focus }) + '<div class="tip" aria-hidden="true"></div>';
     const tip = el.querySelector('.tip');
     el.onpointerleave = () => tip.classList.remove('on');
     el.onpointermove = ev => {

@@ -278,7 +278,7 @@ function RallyGame({ onOpen, pad, speaker, phone }) {
 /* Three projects one click from the home screen. */
 const START_WITH = ['birk', 'prox', 'runa'];
 const HOME_INTRO = 'I learn how people work, then I design and build around that. My background is in human factors.';
-const CONSOLE_KEYS = { work: WORK.length + ' projects', about: 'Where I’ve worked', currently: 'Films, books and music', contact: 'Email is best' };
+const CONSOLE_KEYS = { work: WORK.length + ' projects', about: 'Where I’ve worked', currently: 'Films, books, and music', contact: 'Email is best' };
 
 function Hero({ onOpen }) {
   const featured = START_WITH.map(id => WORK.find(w => w.id === id));
@@ -287,7 +287,7 @@ function Hero({ onOpen }) {
     <div className="handheld">
       <div className="lcd-screen">
         <Pixels from={[0.5, 0.5]} />
-        <div className="lcd-status" data-lit><span>Player 01</span><span><Led />Open to work</span></div>
+        <div className="lcd-status" data-lit><span>Player 1</span><span><Led />Open to work</span></div>
         <div className="lcd-content" data-lit>
           <div className="lcd-copy"><p className="console-label">Hello, I’m</p><h1 tabIndex="-1">Rapheal<br/>Suber<span className="pixel-cursor" aria-hidden="true">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">{HOME_INTRO}</p><a className="start-button" {...viewLink('work', onOpen)}><span className="press" aria-hidden="true">▶&#xFE0E;</span> See my work</a></div>
           <nav className="lcd-featured" aria-label="Start with these projects">{featured.map(w=><a key={w.id} href={w.caseStudyUrl}><img src={w.thumb} alt="" width="1400" height="636" /><strong>{w.title}</strong><span>{w.short}</span><b aria-hidden="true">→</b></a>)}</nav>
@@ -300,33 +300,99 @@ function Hero({ onOpen }) {
   </section>;
 }
 
-/* Case studies are cartridges standing in a console, one slot each. Pushing one down
-   loads it on the screen. Pressing the loaded one again opens it. */
+/* Case studies are cartridges. The console has one slot, so one is in it and the rest stand on a
+   shelf. Pick one and it goes in, and the one that was in there goes back to its place. With a
+   mouse you can also take one and put it in yourself. */
 const LAST_CART = 'rs-cart';
+const CartFace = ({ it, name = it.title, picture }) => <React.Fragment>
+  <span className="cart-grip" aria-hidden="true" />
+  <span className="cart-label">
+    <strong>{name}</strong>
+    {picture && <img src={it.thumb} alt="" width="1400" height="636" draggable="false" />}
+  </span>
+  <span className="cart-arrow" aria-hidden="true">▼&#xFE0E;</span>
+  <span className="cart-pins" aria-hidden="true" />
+</React.Fragment>;
+
+/* The way there. By now both cartridges are where they end up, so this only plays how they got
+   there: up over the slot and in, or out of the slot and back down. `was` is where they were. */
+const OPEN = 'inset(-14px)', ON_TOP = { zIndex: 4 };
+function flyCarts(port, home, was) {
+  const cart = port.firstElementChild, end = cart.getBoundingClientRect(), deep = end.height - port.clientHeight;
+  const from = (box, to) => [box.left - to.left, box.top - to.top, box.width / to.width];
+  const at = ([x, y, size], up = 0) => `translate(${x}px,${y - up}px) scale(${size})`;
+  const shut = `inset(-14px -14px ${deep}px)`, over = deep + 14, options = { duration: 360, id: 'fly' };
+  cart.animate([
+    { ...ON_TOP, transform: at(from(was.shelf, end)), clipPath: OPEN, easing: 'cubic-bezier(.45,0,.35,1)' },
+    { ...ON_TOP, transform: at([0, 0, 1], over), clipPath: OPEN, offset: 0.55, easing: 'cubic-bezier(.5,0,.9,.7)' },
+    { ...ON_TOP, transform: 'none', clipPath: shut },
+  ], options);
+  const place = home.getBoundingClientRect(), way = from(was.slot, place);
+  home.animate(was.flying ? [{ ...ON_TOP, transform: at(way) }, { ...ON_TOP, transform: 'none' }] : [
+    { ...ON_TOP, transform: at(way), clipPath: `inset(-14px -14px ${deep / way[2]}px)`, easing: 'cubic-bezier(.2,.6,.4,1)' },
+    { ...ON_TOP, transform: at(way, over), clipPath: OPEN, offset: 0.28, easing: 'cubic-bezier(.25,.3,.25,1)' },
+    { ...ON_TOP, transform: 'none', clipPath: OPEN },
+  ], { ...options, easing: was.flying ? 'cubic-bezier(.3,0,.2,1)' : 'linear' });
+}
+
 function CaseStudies({ items, phone, onBack }) {
   const [active, setActive] = useStateS(() => {
     let id = null;
     try { id = sessionStorage.getItem(LAST_CART); } catch (e) {}
     return Math.max(0, items.findIndex((it) => it.id === id));
   });
-  const carts = React.useRef([]);
+  const carts = React.useRef([]), port = React.useRef(null), swap = React.useRef(null);
   const item = items[active];
+  const open = () => { location.href = item.caseStudyUrl; };
   const load = (i, focus) => {
+    if (i === active) return;
+    const cart = port.current.firstElementChild;
+    swap.current = { out: active, slot: cart.getBoundingClientRect(), shelf: carts.current[i].getBoundingClientRect(), flying: cart.getAnimations().some((one) => one.id === 'fly') };
     setActive(i);
     try { sessionStorage.setItem(LAST_CART, items[i].id); } catch (e) {}
-    if (focus) carts.current[i].focus();
+    if (focus) carts.current[i].focus({ preventScroll: true });
+    // In a short window the shelf is a scroll away from the screen, so go back up to it.
+    if (!phone && port.current.parentElement.getBoundingClientRect().top < 60) window.scrollTo({ top: 0, behavior: light.calm.matches ? 'instant' : 'smooth' });
   };
-  // What's on the screen comes from the cartridge that was pushed in.
-  const underCart = (screen) => {
-    const cart = carts.current[active].getBoundingClientRect();
-    return [(cart.left + cart.width / 2 - screen.left) / screen.width, 0];
-  };
+  const swapped = swap.current;
+  React.useLayoutEffect(() => {
+    if (swapped && !light.calm.matches) flyCarts(port.current, carts.current[swapped.out], swapped);
+    swap.current = null;
+  }, [active]);
+
   const next = (by) => (active + by + items.length) % items.length;
   const onKey = (e) => {
     const to = { ArrowRight: next(1), ArrowLeft: next(-1), Home: 0, End: items.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
     load(to, true);
+  };
+  // Taking one with the mouse. Let go anywhere over the console and it goes in, or else it goes back.
+  const take = (i) => (e) => {
+    if (e.pointerType !== 'mouse' || e.button || i === active) return;
+    const cart = carts.current[i], shell = port.current.parentElement, [x, y] = [e.clientX, e.clientY];
+    let held = false;
+    const over = (e) => { const box = shell.getBoundingClientRect(); return e.clientX > box.left && e.clientX < box.right && e.clientY < box.bottom; };
+    const move = (e) => {
+      held = held || Math.hypot(e.clientX - x, e.clientY - y) > 6;
+      if (!held) return;
+      cart.classList.add('is-held');
+      cart.style.translate = `${e.clientX - x}px ${e.clientY - y}px`;
+      shell.classList.toggle('is-near', over(e));
+    };
+    const drop = (e) => {
+      ['pointermove', 'pointerup', 'pointercancel'].forEach((name, n) => removeEventListener(name, n ? drop : move));
+      if (!held) return;
+      // It was carried, so the click that comes after this isn't one.
+      const quiet = (e) => { e.preventDefault(); e.stopPropagation(); };
+      addEventListener('click', quiet, true);
+      setTimeout(() => removeEventListener('click', quiet, true));
+      if (e.type === 'pointerup' && over(e)) load(i);
+      cart.classList.remove('is-held');
+      shell.classList.remove('is-near');
+      cart.style.translate = '';
+    };
+    ['pointermove', 'pointerup', 'pointercancel'].forEach((name, n) => addEventListener(name, n ? drop : move));
   };
   // On a phone the pad goes from one cartridge to the next, and so does a swipe over the screen.
   const link = React.useRef(null), swipe = useSwipe((by) => load(next(by)));
@@ -335,34 +401,30 @@ function CaseStudies({ items, phone, onBack }) {
     a: () => link.current.click(),
     b: onBack,
   });
-  return <section className="dock">
-    <div className="dock-slots" style={{ '--slots': items.length }} role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
-      {items.map((it, i) => <div className={'slot' + (i === active ? ' is-loaded' : '') + (i === items.length - 1 ? ' is-last' : '')} style={{ '--i': i }} role="presentation" data-project={it.id} key={it.id}>
-        <div className="slot-well" role="presentation">
-          <button type="button" role="tab" id={'cart-' + it.id} ref={(el) => { carts.current[i] = el; }} className="cart"
-            aria-selected={i === active} aria-controls="dock-screen" tabIndex={i === active ? 0 : -1}
-            onClick={() => { if (i === active) location.href = it.caseStudyUrl; else load(i); }}>
-            <span className="cart-grip" aria-hidden="true" />
-            <span className="cart-label">
-              <span className="cart-code">{it.code}</span>
-              <strong>{phone ? <React.Fragment>{it.title.split(' ')[0]}<span className="sr-only">{it.title.slice(it.title.split(' ')[0].length)}</span></React.Fragment> : it.title}</strong>
-              {!phone && <img src={it.thumb} alt="" width="1400" height="636" />}
-            </span>
-            <span className="cart-arrow" aria-hidden="true">▼</span>
-            <span className="cart-pins" aria-hidden="true" />
-            {i === active && <span className="sr-only">, loaded. Press again to open the case study.</span>}
-          </button>
-        </div>
-        <span className="slot-led" aria-hidden="true" />
-      </div>)}
-      {/* A small window shows rows of three. Empty slots finish the last one. */}
-      {Array.from({ length: (3 - items.length % 3) % 3 }, (_, i) => <span className="slot is-empty" aria-hidden="true" key={i}><span className="slot-led" /></span>)}
-    </div>
+
+  const short = (it) => it.title.split(' ')[0];
+  const shelf = <div className="cart-shelf" role="tablist" aria-label="Case study cartridges" onKeyDown={onKey}>
+    {items.map((it, i) => <div className={'cart-place' + (i === active ? ' is-out' : '')} role="presentation" data-project={it.id} key={it.id}>
+      <button type="button" role="tab" id={'cart-' + it.id} ref={(el) => { carts.current[i] = el; }} className="cart"
+        aria-selected={i === active} aria-controls="dock-screen" tabIndex={i === active ? 0 : -1}
+        onPointerDown={take(i)} onClick={(e) => { if (i !== active) load(i); else if (!e.detail) open(); }}>
+        <CartFace it={it} picture={!phone} name={phone && <React.Fragment>{short(it)}<span className="sr-only">{it.title.slice(short(it).length)}</span></React.Fragment> || undefined} />
+        {i === active && <span className="sr-only">, loaded. Press again to open the case study.</span>}
+      </button>
+    </div>)}
+    {!phone && <span className="shelf-tag" aria-hidden="true">Pick a cartridge</span>}
+  </div>;
+
+  return <section className="dock" style={{ '--carts': items.length }}>
     <div className="handheld dock-console">
-      {phone && <div className="lcd-status"><span>{item.status}</span><span><Led />Slot {pad2(active + 1)} loaded</span></div>}
+      <div className="port" ref={port} data-project={item.id}>
+        <a className="cart" key={item.id} href={item.caseStudyUrl} tabIndex="-1" aria-hidden="true" draggable="false"><CartFace it={item} picture={!phone} /></a>
+      </div>
+      <span className="port-led" key={item.id + '-led'} aria-hidden="true" />
+      {phone && <div className="lcd-status"><span>{item.status}</span><span><Led />{active + 1} of {items.length}</span></div>}
       <div className="lcd-screen lcd-live dock-screen" id="dock-screen" role="tabpanel" aria-labelledby={'cart-' + item.id} {...(phone ? swipe : {})}>
-        <Pixels wave={item.id} from={underCart} after={phone ? 30 : 90} />
-        {!phone && <div className="lcd-status" data-lit><span>{item.status}</span><span><Led />Slot {pad2(active + 1)} loaded</span></div>}
+        <Pixels wave={item.id} from={[0.5, 0]} after={swapped ? 220 : phone ? 30 : 90} />
+        {!phone && <div className="lcd-status" data-lit><span>{item.status}</span><span><Led />{active + 1} of {items.length}</span></div>}
         {phone ? <a className="dock-body" key={item.id} data-lit ref={link} href={item.caseStudyUrl} draggable="false">
           <img src={item.thumb} alt="" width="1400" height="636" draggable="false" />
           <h2>{item.title}</h2>
@@ -378,8 +440,10 @@ function CaseStudies({ items, phone, onBack }) {
           </div>
           <a className="dock-art" href={item.caseStudyUrl} tabIndex="-1" aria-hidden="true"><img src={item.thumb} alt="" width="1400" height="636" /></a>
         </div>}
+        {phone && shelf}
       </div>
     </div>
+    {!phone && shelf}
     {!phone && <div className="case-list">
       <h2>Or go straight to one</h2>
       <ul>{items.map((it) => <li key={it.id}><a href={it.caseStudyUrl}><img src={it.thumb} alt="" width="1400" height="636" /><strong>{it.title}</strong><b aria-hidden="true">→</b><span>{it.short}</span><i>{it.disciplines.join(', ')}</i></a></li>)}</ul>

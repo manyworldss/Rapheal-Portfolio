@@ -1,6 +1,6 @@
 # Rapheal Suber: Portfolio
 
-My portfolio site. I'm a UX engineer and product designer with a background in human factors. The home page looks like a handheld game console, and each case study is a cartridge you push into it. On a phone, the phone is the console.
+My portfolio site. I'm a UX engineer and product designer with a background in human factors. The home page looks like a handheld game console, and each case study is a cartridge you put in it. On a phone, the phone is the console.
 
 Projects, in order: Birk Metrics, Prox, Runa, Reach, Celio, and Meg’s Creations.
 
@@ -28,9 +28,9 @@ node scripts/build-standalone.js
 
 Don't edit the HTML files at the root by hand. The build writes `index.html`, the case study pages, and the small redirects that keep old links working. It stops with a list if a page points to a file that isn't there.
 
-- `ui_kits/portfolio/work.jsx`: every project, in cartridge order. The home page, the cartridge dock, and the case study pages all read from it, so a fact only has to change in one place.
+- `ui_kits/portfolio/work.jsx`: every project, in cartridge order. The home page, the shelf of cartridges, and the case study pages all read from it, so a fact only has to change in one place.
 - `ui_kits/portfolio/site.jsx`: the menu and its pixel drawings, the footer links, and the email address. Every page reads from it. The drawings are plain text, one letter per pixel, so you can redraw them right there.
-- `ui_kits/portfolio/sections.jsx`: the menu, the home screen, the cartridge dock, and the game.
+- `ui_kits/portfolio/sections.jsx`: the menu, the home screen, the cartridges, and the game.
 - `ui_kits/portfolio/phone.jsx`: the same pages on a phone, with a screen on top and buttons that work under it.
 - `ui_kits/portfolio/currently.jsx`: the daily pick and the shelf of films, series, books, and records.
 - `ui_kits/portfolio/covers.jsx`: draws the covers on the shelf in pixels, and plays the previews.
@@ -41,6 +41,7 @@ Don't edit the HTML files at the root by hand. The build writes `index.html`, th
 - `js/reader.js`: a case study on a phone, one chapter at a time.
 - `css/project-console.css` and `js/project-console.js`: case study styles, the film player, the moving pictures, and the larger view for screenshots.
 - `tokens/`: colors, type, and console styles. The console's own colors are the first lines of `tokens/console.css`. Green is the light of the console, and orange means press this. Dark comes first, because that's how the site opens. Light is for anyone who picks it, and it's remembered. `tokens/phone.css` is how the site looks on a phone.
+- `scripts/build-cursors.js`: the cursors. The drawings are plain text too, one letter per pixel. The build turns them into `tokens/cursor.css`.
 - `scripts/build-standalone.js`: page title, description, and social tags.
 - `favicon.svg` and `assets/home-screen.png`: the icon in a tab, and the one you get when you add the site to a phone's Home Screen.
 
@@ -72,10 +73,10 @@ To let people play it, add a line to `CLIP_OF`. For a film or a show, that's the
 - Prox: captured from `demo/prox/`, a newer looking version of my onboarding prototype with the same flow and made up data. The older one is `demo/prox-onboarding-demo.html`. `demo/prox/CREDITS.md` lists the pictures, icons, and font it uses.
 - Runa: the pictures and films from the README in Runa's own repository, with a made up week. The "Before" screen is from an earlier build.
 - Reach: the live prototype, with synthetic patients.
-- Celio: real screens from the app, with fictional text. I set the status bars to 9:41 and finished the bottom edge where a screenshot stopped mid box.
+- Celio: real screens from the app, in light and dark. Its own build takes them in the iPhone simulator. The films are screen recordings from the same place, cut shorter. The dark one of the questions is made of three screenshots. `demo/celio/` is a playable copy of the app for the web, with its own guide and story, and the “Hear the card” part of the case study plays inside it. AI made the voice and the translations, so the page has to keep saying that. `demo/celio/CREDITS.md` lists the fonts it uses.
 - The shelf: small gray versions of the real posters and covers, from The Movie Database, Wikipedia, and Open Library. They belong to the people who made them, and each title links to where you can find it. The middle of My Beautiful Dark Twisted Fantasy is in larger pixels because the painting shows nudity.
 - Meg’s Creations: the site itself, with sample pots, prices, and a sample request. I added the 9:41 status bar and the camera cutout. Swap these for her real pieces when they’re in. Don't show the back of her business card.
 
 ## Interaction
 
-The cartridge dock works with touch, a mouse, and the arrow keys. Press a loaded cartridge again to open its case study. On a phone, the pad picks, A opens, and B goes back. You can also tap anything on the screen, or swipe to the next chapter of a case study. Screenshots open larger in a dialog that closes with Escape. The Birk pictures play one at a time while they're on screen, and each one has a Pause button. The theme choice is remembered. Motion is off when the system asks for reduced motion.
+The console holds one cartridge. Press one on the shelf and the two trade places. You can also drag one in with a mouse, or use the arrow keys. Press the one that's in to open its case study. On a phone, the pad picks, A opens, and B goes back. You can also tap anything on the screen, or swipe to the next chapter of a case study. Screenshots open larger in a dialog that closes with Escape. The Birk pictures play one at a time while they're on screen, and each one has a Pause button. The theme choice is remembered. Motion is off when the system asks for reduced motion.

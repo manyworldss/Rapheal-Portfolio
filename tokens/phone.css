@@ -124,20 +124,27 @@ body:has(.is-console){background:var(--shell)}
 .is-console .speaker i{width:4px;height:32px;border-radius:2px;background:var(--sink);transform:none}
 .deck-print{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:12px;line-height:1.3;color:color-mix(in srgb,var(--shell-ink) 72%,var(--shell))}
 
-/* Case studies: six small cartridges in a row, in their projects' colors */
-.is-console .dock-slots{flex:none;grid-template-columns:repeat(var(--slots),minmax(0,1fr));padding:0 8px;margin-bottom:5px}
-.is-console .slot{padding:0 3px 13px}
-.is-console .slot.is-empty,.is-console .slot::before{display:none}
-.is-console .slot::after{left:3px;right:3px;bottom:7px;height:7px}
-.is-console .slot-well{margin-bottom:-4px;clip-path:inset(-20px -6px 0)}
-.is-console .slot-led{bottom:0;width:20px;height:3px;margin-left:-10px}
-.is-console .dock{--push:14px}
-.is-console .cart{padding:0 4px;border-radius:6px 6px 0 0}
-.is-console .cart-grip{height:9px;margin:5px 6px 5px}
+/* Case studies: the cartridge that's in stands on top of the console, and the shelf is on the screen,
+   with each cartridge in its project's color. */
+.is-console .dock{--shows:36px}
+.is-console .dock-console{padding-top:calc(var(--shows) + 7px)}
+.is-console .dock-console>.lcd-status{top:calc(var(--shows) + 7px)}
+.is-console .port{bottom:auto;top:3px;width:164px}
+.is-console .port::before{left:-7px;right:-7px;bottom:-4px;height:8px;box-shadow:none}
+.is-console .port .cart{padding:0 6px;border-radius:8px 8px 0 0}
+.is-console .port .cart-grip{height:6px;margin:4px 20px 3px;background:repeating-linear-gradient(to bottom,#00000059 0 2px,transparent 2px 4px)}
 .is-console .cart-label{background:var(--stage);color:var(--stage-ink);border-radius:3px}
-.is-console .cart-label strong{min-height:0;padding:0;text-align:center;font-size:12px;line-height:34px}
+.is-console .port .cart-label strong{display:block;align-content:normal;height:50px;padding:0;font-size:14px;line-height:23px;text-align:center;white-space:nowrap}
+.is-console .port-led{display:none}
 .is-console .cart-arrow{display:none}
-.is-console .cart-pins{height:8px;margin-top:7px}
+.is-console .cart-shelf{flex:none;gap:0 5px;margin:8px 0 0;padding:0 0 3px;border:0;border-bottom:2px solid var(--screen-line);border-radius:0;background:none}
+.is-console .cart-place .cart{padding:0 3px;border:0;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--screen-ink) 42%,var(--screen));box-shadow:none}
+.is-console .cart-place .cart-grip{height:3px;margin:3px 8px 2px;background:var(--screen);opacity:.5}
+.is-console .cart-place .cart-label strong{display:block;height:auto;padding:0;font-size:12px;line-height:28px;text-align:center}
+.is-console .cart-place .cart-pins{height:5px;margin:3px 5px 0;background:repeating-linear-gradient(to right,var(--screen) 0 3px,transparent 3px 6px)}
+.is-console .cart-place::before{border-color:var(--screen-line);border-radius:4px 4px 0 0}
+.is-console .cart-place.is-out .cart{background:none;color:var(--screen-muted)}
+.is-console .cart-place.is-out .cart-label{background:none;color:inherit}
 .is-console .dock-screen{touch-action:pan-y}
 .is-console .dock-body{flex:1;display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
 .is-console .dock-body img{width:100%;height:auto;border:1px solid var(--screen-line)}
@@ -173,7 +180,7 @@ body:has(.is-console){background:var(--shell)}
 .phone-pick .clip{flex:none;width:100%;min-height:200px;margin-bottom:auto}
 .phone-pick .clip-sound{flex:1 1 0px;height:auto;min-height:150px;max-height:380px}
 /* The shelf is one bar for each thing on it, and the one on the screen is lit. */
-.mini-shelf{flex:none;display:flex;gap:10px;margin-top:4px;padding:10px 2px 0;touch-action:none;cursor:pointer}
+.mini-shelf{flex:none;display:flex;gap:10px;margin-top:4px;padding:10px 2px 0;touch-action:none}
 .mini-shelf>div{flex:var(--n) 0 0;min-width:0}
 .mini-shelf>div>div{display:flex;align-items:flex-end;gap:2px;height:36px;border-bottom:2px solid var(--screen-line)}
 .mini-shelf i{flex:1;border-radius:1px 1px 0 0;background:color-mix(in srgb,var(--screen-ink) 42%,var(--screen));transition:transform .2s var(--ease-out),background .2s;transform-origin:bottom}
@@ -187,8 +194,9 @@ body:has(.is-console){background:var(--shell)}
 
 /* Rally fills the screen. */
 .is-console .rally{flex:1;display:flex;flex-direction:column;outline:none}
-.is-console .rally-screen{flex:1;min-height:180px}
+.is-console .rally-screen{flex:1;min-height:180px;container-type:normal}
 .is-console .rally-screen canvas{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.is-console .rally .rally-end .picks .picks-list{grid-template-columns:minmax(0,1fr)} /* The end of a game has room for a list on every phone. */
 
 /* Tall phones, or a browser without bars: everything gets bigger, and there's room to say more. */
 .is-console :is(.dock-more,.if-tall){display:none}
@@ -196,7 +204,7 @@ body:has(.is-console){background:var(--shell)}
   .is-console{--row:clamp(48px,7.2svh,62px);--deck:200px}
   .picks strong{font-size:19px}
 }
-@media(min-height:735px){
+@media(min-height:760px){
   .is-console .dock-more{display:block}
   .is-console .dock-less{display:none}
 }
@@ -228,6 +236,7 @@ body:has(.is-console){background:var(--shell)}
   .picks:not(.picks-email,.picks-jobs) strong~span,.is-console .if-room{display:none}
   .picks-about strong{line-height:1.15}
   .is-console .dock-body h2{font-size:25px;padding-top:2px}
+  .is-console .dock{--shows:32px}.is-console .cart-shelf{margin-top:5px;padding-bottom:2px}.is-console .cart-place .cart-label strong{line-height:24px}.is-console .port .cart-label strong{line-height:20px}
   .press-a{min-height:28px;padding-top:2px}
   .phone-role{margin-bottom:6px}
   .pick-now{margin-bottom:5px}.pick-keys{padding-top:3px}
@@ -241,9 +250,11 @@ body:has(.is-console){background:var(--shell)}
   .round-keys{top:14px}
   .small-keys{top:88px}
   .is-console .speaker{top:90px}
-  .is-console .rally-caption,.mini-shelf,.clip~.pick-keys{display:none}
+  .is-console :is(.rally-caption,.cart-shelf),.mini-shelf,.clip~.pick-keys{display:none}
+  .is-console .dock{--shows:26px}.is-console .port .cart-grip{height:2px;margin:3px 20px 2px}.is-console .dock-body h2{padding-top:0}
   .pick-now{min-height:72px}.pick-words h2{font-size:min(23px,calc(100cqi/var(--long)/.57))}
+  .lcd-copy:has(+.picks-email) .lcd-intro{font-size:14px;line-height:1.35}
 }
 /* Narrow ones: the longest pair on the list still has to fit. */
 @media(max-width:370px){.picks strong{font-size:16px;letter-spacing:-.04em}.picks strong~span{font-size:13px;letter-spacing:-.01em}}
-@media(max-width:340px){.is-console .picks:not(.picks-jobs) .picks-list{grid-template-columns:1.35fr 1fr}.picks:not(.picks-email,.picks-jobs) strong~span,.mini-shelf span,a.pick-also{display:none}.is-console .cart{padding:0 3px}.is-console .cart-label strong{font-size:11px;letter-spacing:-.06em}}
+@media(max-width:340px){.is-console .picks:not(.picks-jobs) .picks-list{grid-template-columns:1.35fr 1fr}.picks:not(.picks-email,.picks-jobs) strong~span,.mini-shelf span,a.pick-also{display:none}.is-console .cart-shelf{gap:0 3px}.is-console .cart-place .cart{padding:0 2px}.is-console .cart-place .cart-label strong{letter-spacing:-.06em}}

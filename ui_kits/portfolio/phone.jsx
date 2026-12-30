@@ -148,7 +148,7 @@ const PressA = React.forwardRef(({ as: Tag = 'span', children, ...rest }, ref) =
 
 /* ---- Home: the title screen. Who, what, and where to go. ---- */
 function PhoneHome({ buttons, onOpen, keep }) {
-  return <PhoneScreen left="Player 01" right={<React.Fragment><Led />Open to work</React.Fragment>} from={[0.5, 0.2]}>
+  return <PhoneScreen left="Player 1" right={<React.Fragment><Led />Open to work</React.Fragment>} from={[0.5, 0.2]}>
     <div className="lcd-copy phone-title" data-lit><p className="console-label">Hello, I’m</p><h1 tabIndex="-1">Rapheal Suber<span className="pixel-cursor" aria-hidden="true">_</span></h1><p className="lcd-role">UX engineer and product designer.</p><p className="lcd-intro">{HOME_INTRO}</p></div>
     <Picks label="Pages" buttons={buttons} keep={keep} onBack={() => document.querySelector('.menu-key').click()} items={SITE_NAV.map(([id, label]) => ({ name: id, body: <React.Fragment><strong>{label}</strong><span>{CONSOLE_KEYS[id]}</span></React.Fragment>, ...viewLink(id, onOpen) }))} />
   </PhoneScreen>;
@@ -158,17 +158,17 @@ function PhoneHome({ buttons, onOpen, keep }) {
 const years = (period) => { const [from, to = from] = period.match(/\d{4}/g); return from === to ? from : from + '–' + to.slice(2); };
 function PhoneAbout({ buttons, part, onOpen, onBack }) {
   const picked = React.useRef(0), job = React.useRef(0);
-  if (part === 'jobs') return <PhoneScreen key="jobs" left="Player 01" right={JOBS.length + ' jobs'} from={[0.1, 0]}>
+  if (part === 'jobs') return <PhoneScreen key="jobs" left="Player 1" right={JOBS.length + ' jobs'} from={[0.1, 0]}>
     <h1 className="phone-head" tabIndex="-1" data-lit>Where I’ve worked</h1>
     <Picks as="div" label="Jobs" className="picks-jobs" buttons={buttons} keep={job} onBack={onBack} items={JOBS.map(([company, role, period], i) => (
       { name: company, onClick: () => onOpen(i), body: <React.Fragment><strong>{company}</strong><span>{years(period)}</span><em>{role}</em></React.Fragment> }))} />
   </PhoneScreen>;
   if (typeof part === 'number') return <PhoneJob key="job" at={part} buttons={buttons} onBack={onBack} onTurn={(i) => { job.current = i; onOpen(i, true); }} />;
   const facts = part && SPECS.filter(([name]) => PHONE_FACTS[part].includes(name));
-  if (facts) return <PhoneScreen key={part} left="About" right="Player 01" from={[0.1, 0]}>
+  if (facts) return <PhoneScreen key={part} left="About" right="Player 1" from={[0.1, 0]}>
     <PhoneFacts title={ABOUT_PARTS[part][0]} facts={facts} buttons={buttons} onBack={onBack} />
   </PhoneScreen>;
-  return <PhoneScreen key="me" left="Player 01" right={<React.Fragment><Led />Open to work</React.Fragment>} from={[0.1, 0]}>
+  return <PhoneScreen key="me" left="Player 1" right={<React.Fragment><Led />Open to work</React.Fragment>} from={[0.1, 0]}>
     <div className="lcd-copy" data-lit><h1 tabIndex="-1">{ABOUT_TITLE}</h1>{ABOUT_INTRO.map((text, i) => <p className={'lcd-intro' + (i ? ' if-tall' : '')} key={i}>{text}</p>)}</div>
     <Picks as="div" label="More about me" className="picks-about" buttons={buttons} keep={picked} onBack={onBack} items={[
       ...Object.entries(ABOUT_PARTS).map(([id, [name, words]]) => ({ name, onClick: () => onOpen(id), body: <React.Fragment><strong>{name}</strong><span>{words}</span></React.Fragment> })),

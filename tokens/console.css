@@ -115,7 +115,7 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 
 /* ---- From page to page ----
    js/light.js says which change is happening. Between the pages of the console, it goes to its new
-   place with its screen, and the cartridges rise from behind it. A case study takes its picture and
+   place with its screen, and the cartridge in it rises from behind. A case study takes its picture and
    its name along. The switch lets the other color spread out from under your finger. */
 @view-transition{navigation:auto}
 ::view-transition{background:var(--bg);pointer-events:none}
@@ -132,15 +132,15 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 [data-turn="view"]{
   & :is(.handheld,.screen-shell){view-transition-name:console}
   & :is(.handheld,.screen-shell)>.lcd-screen{view-transition-name:screen}
-  & .dock-slots{view-transition-name:carts}
+  & .port{view-transition-name:carts}
   & .console-controls{view-transition-name:keys}
   &::view-transition-new(root){animation:turnUp .5s .05s var(--ease-out) both}
 }
 ::view-transition-group(carts){z-index:1}
 ::view-transition-old(carts){animation:cartsOut .2s var(--ease-in) both}
 ::view-transition-new(carts){animation:cartsIn .56s var(--ease-out) both}
-@keyframes cartsIn{from{transform:translateY(150px)}}
-@keyframes cartsOut{to{opacity:0;transform:translateY(90px)}}
+@keyframes cartsIn{from{transform:translateY(80px)}}
+@keyframes cartsOut{to{transform:translateY(80px)}}
 ::view-transition-group(console){z-index:2}
 ::view-transition-old(console),::view-transition-new(console){height:100%}
 ::view-transition-group(screen){z-index:3;overflow:clip;border-radius:8px 8px 28px 8px;background:var(--bezel)}
@@ -208,7 +208,6 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 /* The edge near the pointer catches the light (js/light.js). */
 :is(.handheld,.screen-shell)::after{content:'';position:absolute;inset:-2px;padding:2px;border-radius:inherit;background:radial-gradient(280px circle at var(--px,-999px) var(--py,-999px),var(--signal),transparent);opacity:0;transition:opacity .4s;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
 .has-pointer :is(.handheld,.screen-shell)::after{opacity:1}
-.dock-console::after{top:0;padding-top:0}
 .lcd-screen{background:var(--screen);color:var(--screen-ink);border:10px solid var(--bezel);border-radius:8px 8px 28px 8px;padding:20px clamp(20px,3.5vw,55px) 16px;box-shadow:inset 0 3px 0 color-mix(in srgb,var(--screen-ink) 18%,transparent);position:relative;overflow:hidden}
 .handheld .lcd-screen{box-shadow:0 0 34px var(--glow)}
 /* A screen is made of pixels, 8px apart. js/light.js lights them, and the rest are barely there. */
@@ -218,26 +217,33 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .lcd-status{display:flex;justify-content:space-between;border-bottom:1px solid color-mix(in srgb,var(--screen-ink) 28%,transparent);padding-bottom:12px;font-size:12px;color:var(--screen-muted)}
 .lcd-content{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"copy art" "featured featured";align-items:center;gap:22px 40px;padding:20px 0 4px}
 .lcd-copy{grid-area:copy}.lcd-art{grid-area:art}
-.lcd-featured{grid-area:featured;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--screen-line)}
-.lcd-featured a{--face:transparent;--fill:var(--screen-ink);display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:2px 12px;padding:12px 16px;color:var(--screen-ink);text-decoration:none}
-.lcd-featured a+a{border-left:2px solid var(--screen-line)}
-.lcd-featured strong{font-family:var(--font-mono);font-size:16px;font-weight:500;letter-spacing:-.02em}
-.lcd-featured span{grid-column:1;font-size:14px;line-height:1.4;color:var(--screen-muted)}
-.lcd-featured b{grid-column:2;grid-row:1/3;font-weight:500;transition:translate .32s var(--ease-out)}
-.lcd-featured a:is(:hover,:focus-visible) b{translate:4px}
-.lcd-featured img{display:none}
-/* Wide enough for a small picture beside each name, without making the console taller. */
-@media(min-width:1240px){.lcd-featured a{grid-template-columns:112px minmax(0,1fr) auto;gap:0 14px;padding:7px 14px 7px 9px}.lcd-featured img{display:block;grid-row:1/3;width:100%;height:auto;border:1px solid var(--screen-line)}.lcd-featured strong{align-self:end;line-height:1.35}.lcd-featured span{grid-column:2;align-self:start;line-height:1.3;text-wrap:balance}.lcd-featured b{grid-column:3}}
-.lcd-featured a:hover,.lcd-featured a:focus-visible{color:var(--screen)}
-.lcd-featured a:hover span,.lcd-featured a:focus-visible span{color:var(--screen)}
+/* Three projects to start with. One bracket goes around the one you're on, right away. Nothing fades and
+   nothing changes color, so there's only ever one to look at. */
+.lcd-featured{grid-area:featured;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lcd-featured a{position:relative;display:grid;grid-template-columns:clamp(84px,8.9vw,128px) minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;gap:0 14px;padding:8px 14px 8px 8px;background:color-mix(in srgb,var(--screen-ink) 9%,var(--screen));color:var(--screen-ink);text-decoration:none;outline:2px solid transparent}
+.lcd-featured img{grid-row:1/-1;align-self:center;display:block;width:100%;height:auto}
+.lcd-featured strong{grid-area:2/2;font-family:var(--font-mono);font-size:16px;font-weight:500;letter-spacing:-.02em;line-height:1.35}
+.lcd-featured span{grid-area:3/2;font-size:14px;line-height:1.3;color:var(--screen-muted);text-wrap:balance}
+.lcd-featured b{grid-area:1/3/-1/4;align-self:center;font-weight:500}
+.lcd-featured a::before{content:'';position:absolute;inset:-9px} /* they touch, so the bracket goes straight from one to the next */
+.lcd-featured a:is(:hover,:focus-visible){background:color-mix(in srgb,var(--screen-ink) 17%,var(--screen))}
+.lcd-featured a::after{--bar:linear-gradient(var(--screen-ink),var(--screen-ink)) no-repeat;content:'';position:absolute;inset:-7px;pointer-events:none;visibility:hidden;background:var(--bar) 0 0/22px 4px,var(--bar) 0 0/4px 22px,var(--bar) 100% 0/22px 4px,var(--bar) 100% 0/4px 22px,var(--bar) 0 100%/22px 4px,var(--bar) 0 100%/4px 22px,var(--bar) 100% 100%/22px 4px,var(--bar) 100% 100%/4px 22px}
+.lcd-featured a:is(:hover,:focus-visible)::after{visibility:visible;animation:lock-on .11s var(--ease-soft)}
+@keyframes lock-on{from{scale:1.03 1.14}}
+/* With the keyboard on one and the pointer on another, the pointer gets the bracket and the keyboard keeps an outline. */
+.lcd-featured:has(a:hover) a:focus-visible:not(:hover){background:color-mix(in srgb,var(--screen-ink) 9%,var(--screen));outline-color:currentColor}
+.lcd-featured:has(a:hover) a:not(:hover)::after{visibility:hidden}
+@media(max-width:1240px){.lcd-featured a{grid-template-columns:clamp(84px,8vw,96px) minmax(0,1fr);column-gap:12px;padding-right:8px}.lcd-featured b{display:none}}
+/* Not enough room beside the picture, so the words go under it. */
+@media(min-width:601px) and (max-width:1019px){.lcd-featured a{grid-template:auto auto 1fr/minmax(0,1fr);padding:8px 8px 12px}.lcd-featured img{grid-row:auto;margin-bottom:9px}.lcd-featured :is(strong,span){grid-area:auto;padding-inline:4px}}
 .lcd-copy .console-label{font-size:12px;margin-bottom:12px}
 .lcd-copy h1{font-family:var(--font-mono);font-size:clamp(42px,4.9vw,70px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:0 0 16px}
 .pixel-cursor{font-size:.65em}
 .lcd-role{font-family:var(--font-mono);font-size:clamp(14px,1.6vw,19px);line-height:1.45;font-weight:500;margin-bottom:14px}
 .lcd-intro{font-size:17px;line-height:1.5;max-width:46ch;color:var(--screen-muted);text-wrap:pretty}
 /* Buttons are orange, and light fills them from the left when you point at one. */
-:is(.start-button,.console-button,.rally-btn,.lcd-featured a){background:linear-gradient(var(--fill),var(--fill)) 0 0/0 100% no-repeat var(--face);transition:background-size .32s var(--ease-out),color .12s,border-color .12s,translate .12s}
-:is(.start-button,.console-button,.rally-btn,.lcd-featured a):is(:hover,:focus-visible){background-size:100% 100%}
+:is(.start-button,.console-button,.rally-btn){background:linear-gradient(var(--fill),var(--fill)) 0 0/0 100% no-repeat var(--face);transition:background-size .18s var(--ease-soft),color .12s,border-color .12s,translate .12s}
+:is(.start-button,.console-button,.rally-btn):is(:hover,:focus-visible){background-size:100% 100%}
 :is(.start-button,.console-button,.rally-btn):active{translate:0 2px}
 .start-button{--face:var(--button);--fill:var(--screen-ink);color:var(--button-ink);min-height:44px;padding:10px 18px;margin-top:22px;border:2px solid var(--button-edge);box-shadow:var(--drop)}
 .start-button:is(:hover,:focus-visible){color:var(--screen);border-color:var(--screen-ink)}
@@ -273,8 +279,9 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
   .lcd-copy h1{font-size:clamp(42px,4.4vw,62px)}
   .console-controls{padding-top:16px}
 }
-@media(max-width:900px){.console-controls{gap:16px}.speaker{display:none}.channel-buttons{grid-template-columns:repeat(2,1fr)}.lcd-art .ascii-scene{font-size:6.5px}}
-@media(max-width:600px){.console-home{padding-top:14px}.handheld{padding:12px 12px 18px;border-radius:12px 12px 38px 12px}.lcd-screen{border-width:6px;padding:14px 18px}.lcd-content{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "featured" "art";gap:22px;padding:20px 0 4px}.lcd-featured{grid-template-columns:1fr}.lcd-featured a+a{border-left:0;border-top:2px solid var(--screen-line)}.lcd-copy h1{font-size:48px}.lcd-intro{font-size:16px}.lcd-art .ascii-scene{font-size:5.6px}.lcd-art>span{display:none}.lcd-art{padding:10px 0}.console-controls{padding-top:16px}.d-pad{display:none}.channel-buttons a{padding:9px 12px}}
+@media(max-width:1100px){.console-controls{gap:20px}.speaker{display:none}}
+@media(max-width:900px){.lcd-content{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:28px}.console-controls{gap:16px}.channel-buttons{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.console-home{padding-top:14px}.handheld{padding:12px 12px 18px;border-radius:12px 12px 38px 12px}.lcd-screen{border-width:6px;padding:14px 18px}.lcd-content{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "featured" "art";gap:22px;padding:20px 0 4px}.lcd-featured{grid-template-columns:1fr}.lcd-copy h1{font-size:48px}.lcd-intro{font-size:16px}.lcd-art>span{display:none}.lcd-art{padding:10px 0}.console-controls{padding-top:16px}.d-pad{display:none}.channel-buttons a{padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.lcd-art{transform:none!important}}
 
 /* Some pictures come in a light and a dark version. Without JavaScript it's always night. */
@@ -289,13 +296,14 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .rally-hud,.rally-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--screen-muted)}
 .rally-hud{padding:0 2px 8px}
 .rally-hud b{font-size:15px;font-weight:500;color:var(--screen-ink);letter-spacing:.06em}
-.rally-screen{position:relative;border:2px solid var(--game-edge);background:var(--screen)}
-.rally-screen canvas{display:block;width:100%;height:auto;aspect-ratio:160/100;image-rendering:pixelated;cursor:pointer}
+.rally-screen{container-type:inline-size;position:relative;border:2px solid var(--game-edge);background:var(--screen)}
+.rally-screen canvas{display:block;width:100%;height:auto;aspect-ratio:160/100;image-rendering:pixelated;cursor:var(--hand)}
 .rally-play .rally-screen canvas{touch-action:none;cursor:none}
-.rally-over .rally-screen canvas{cursor:default}
+.rally-over .rally-screen canvas{cursor:var(--arrow)}
 .rally-cover,.rally-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px}
 .rally-cover{background:var(--screen)}
-.rally-cover .ascii-scene{font-size:clamp(5px,.6vw,9px);color:var(--screen-ink)}
+/* The box is 160 by 100, so the drawing gets whatever height the button leaves. */
+.rally-cover .ascii-scene{font-size:clamp(3.4px,calc((62.5cqw - 74px)/19.5),9px);color:var(--screen-ink)}
 .rally-cover span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--screen-muted)}
 .rally-overlay-demo{justify-content:flex-end;padding-bottom:8%;pointer-events:none}
 .rally-overlay-demo .rally-btn{pointer-events:auto}
@@ -305,10 +313,27 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .rally-score{font-size:13px;color:var(--screen-muted)}
 .rally-end .rally-continue{font-size:12px;margin-top:4px}
 .rally-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.rally-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;--face:var(--screen-ink);--fill:var(--screen);color:var(--screen);border:2px solid var(--screen-ink);padding:8px 14px;min-height:38px;cursor:pointer}
+.rally-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;--face:var(--screen-ink);--fill:var(--screen);color:var(--screen);border:2px solid var(--screen-ink);padding:8px 14px;min-height:38px}
 .rally-btn:hover,.rally-btn:focus-visible{color:var(--screen-ink)}
 .rally-btn-ghost{--face:transparent;--fill:var(--screen-ink);color:var(--screen-ink)}
 .rally-btn-ghost:hover,.rally-btn-ghost:focus-visible{color:var(--screen)}
+/* On a tablet the box is small, so what's in it gets smaller too. The score is still above the box. */
+@container (max-width:330px){
+  :is(.rally-cover,.rally-overlay){gap:6px;padding:8px}
+  .rally-overlay-demo{padding-bottom:7%}
+  .rally-btn{padding:7px 9px;letter-spacing:.02em;white-space:nowrap}
+  .rally-end .rally-title{font-size:20px;line-height:1.3}
+  .rally-end .rally-continue{margin:0;line-height:1.3}
+}
+@container (max-width:266px){
+  .rally-end :is(.rally-score,.rally-continue){display:none}
+  .rally-actions{gap:6px}
+}
+@container (max-width:212px){
+  .rally-cover .ascii-scene{display:none}
+  .rally-overlay{padding:4px}
+  .rally-btn{min-height:34px;padding-block:5px}
+}
 .rally-blink{animation:rallyBlink 1.2s steps(1,end) infinite}
 .rally-btn.rally-blink:hover,.rally-btn.rally-blink:focus-visible{animation:none}
 @keyframes rallyBlink{50%{opacity:.45}}
@@ -325,7 +350,7 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
    from page to page do that instead. */
 @keyframes viewIn{from{opacity:0;transform:translate3d(0,22px,0)}}
 @supports not (view-transition-name:none){.view-in{animation:viewIn .7s cubic-bezier(.16,1,.3,1) .04s backwards}.view-in-2{animation-delay:.12s}}
-.start-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
+.start-button{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .start-button.ghost{--face:transparent;border-color:var(--screen-ink);box-shadow:none}
 .start-button.ghost:not(:hover,:focus-visible,.is-done){color:var(--screen-ink)}
 .start-button.ghost.is-done{background-size:100% 100%;color:var(--screen)}
@@ -335,9 +360,10 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .signoff-panel{border-width:8px;box-shadow:0 8px 0 var(--console-shadow)}
 .signoff-body{display:flex;justify-content:space-between;align-items:center;gap:24px 40px;flex-wrap:wrap;padding:14px 0 10px}
 .signoff-body h2{font-family:var(--font-mono);font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1.15;margin:0 0 10px;color:var(--screen-ink)}
-.signoff-body p{margin:0;max-width:56ch;color:var(--screen-muted);font-size:16px;line-height:1.6}
+.signoff-body p{margin:0;max-width:56ch;color:var(--screen-muted);font-size:16px;line-height:1.6;text-wrap:balance}
 .signoff-actions,.contact-actions{display:flex;flex-wrap:wrap;gap:10px}
 .signoff-actions .start-button,.contact-actions .start-button{margin-top:0}
+.contact-actions{margin-top:auto}
 
 /* ---- Currently playing ---- */
 /* What draws the covers is in ui_kits/portfolio/covers.jsx. */
@@ -357,7 +383,7 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .np-keys .start-button{margin-top:0}
 .np-keys>:last-child{margin-left:auto}
 @media(max-width:1299px){.np-screen{--art:clamp(200px,min(31vw,100svh - 400px),400px)}.np-cover{grid-area:2/2}.np-keys{grid-column:1/-1}}
-@media(max-width:700px){.np-keys>*{flex:1 1 auto;text-align:center}}
+@media(max-width:767px){.np-keys{gap:8px}.np-keys .start-button{padding-inline:12px}.np-keys>:last-child{margin-left:0}}
 .np-meta{font-size:16px;color:var(--text-muted)}
 
 /* A clip, on a console of its own in front of the page */
@@ -395,10 +421,11 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 
 /* ---- Contact ---- */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,32px);align-items:stretch}
-.contact-card{border-width:8px;box-shadow:0 8px 0 var(--console-shadow)}
-.contact-card-body{padding:26px 0 10px}
+/* The three links beside it are taller, so the buttons sit at the bottom of the box instead of leaving a gap under them. */
+.contact-card{display:grid;grid-template-rows:auto 1fr;border-width:8px;box-shadow:0 8px 0 var(--console-shadow)}
+.contact-card-body{display:flex;flex-direction:column;padding:26px 0 4px}
 .contact-card h2{margin:0;font-family:var(--font-mono);font-size:clamp(24px,3vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1.15;color:var(--screen-ink)}
-.contact-email{font-family:var(--font-mono);font-size:clamp(17px,2.2vw,26px);font-weight:500;letter-spacing:-.03em;color:var(--screen-ink);margin:10px 0 20px;overflow-wrap:anywhere}
+.contact-email{font-family:var(--font-mono);font-size:clamp(17px,2.5vw,32px);font-weight:500;letter-spacing:-.03em;color:var(--screen-ink);margin:10px 0 20px;overflow-wrap:anywhere}
 .contact-side{display:grid;gap:14px}
 .contact-tile{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;text-align:left;text-decoration:none;padding:20px 22px;border:1px solid var(--border-strong);border-radius:7px 7px 20px 7px;background:var(--bg-raised);box-shadow:4px 4px 0 var(--bg-inset);color:var(--text-strong);transition:border-color .2s,transform .2s}
 .contact-tile .console-label{grid-column:1;color:var(--text-muted);font-size:12px}
@@ -417,8 +444,8 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 
 /* ---- Game motion ----
    Small, discrete movements in the console's own language: blinking
-   carets and status lights, LCD scanlines, cartridges pushed into the
-   dock. The reduced-motion rule above switches all of it off. */
+   carets, status lights, and lines on the screen. The reduced-motion
+   rule above switches all of it off. */
 @keyframes caretBlink{50%{opacity:0}}
 @keyframes ledBlink{0%,55%{opacity:1}56%,100%{opacity:.25}}
 @keyframes printIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -442,39 +469,44 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .pop-in{animation:popIn .3s steps(3,end) backwards;animation-delay:calc(var(--i,0) * 80ms + 450ms)}
 @media(max-width:760px){.screen-banner{grid-template-columns:1fr}.banner-art{display:none}}
 
-/* ---- Case studies: the cartridge dock ----
-   Each slot draws its own piece of the console's top deck, so the row can
-   break into two tiers on a phone. The well clips whatever is pushed in. */
+/* ---- Case studies: one slot, and a shelf of cartridges ----
+   A cartridge is as wide in the slot as it is on the shelf, so it only has to move. `--shows` is how
+   much of it still shows once it's in, and the console hides the rest. */
 .plain-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;margin-bottom:22px}
 .plain-head h1{margin:0;font-family:var(--font-mono);font-size:clamp(30px,3.2vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.1;color:var(--text-strong)}
-.plain-head p{margin:0;max-width:76ch;font-size:17px;line-height:1.5;color:var(--text-muted)}
-.dock{--deck:34px;--push:34px}
-.dock-slots{display:grid;grid-template-columns:repeat(var(--slots),minmax(0,1fr))}
-.slot{position:relative;padding:14px 9px var(--deck)}
-.slot::before{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--deck);background:var(--shell);border-top:2px solid var(--shell-edge)}
-.slot:first-child::before{border-left:2px solid var(--shell-edge);border-top-left-radius:18px}
-@media(min-width:761px){.slot.is-last::before{border-right:2px solid var(--shell-edge);border-top-right-radius:18px}.is-empty{display:none}}
-.slot::after{content:'';position:absolute;left:5px;right:5px;bottom:calc(var(--deck) - 14px);height:9px;border-radius:5px;background:#08090a}
-.slot-well{position:relative;z-index:1;margin-bottom:-10px;clip-path:inset(-40px -12px 0 -12px)}
-.slot-led{position:absolute;left:50%;bottom:7px;width:26px;height:4px;margin-left:-13px;border-radius:2px;background:var(--shell-edge)}
-.is-loaded .slot-led{background:var(--signal);box-shadow:var(--lit);animation:flare .7s .06s var(--ease-out) backwards}
-@keyframes flare{0%{background:var(--shell-edge);box-shadow:none}25%{background:#fff;box-shadow:0 0 26px 7px var(--signal)}}
-.cart{position:relative;display:flex;flex-direction:column;width:100%;padding:0 9px;text-align:left;color:var(--text-strong);background:var(--cart);border:1px solid var(--cart-edge);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:inset 0 1px 0 #ffffff24;cursor:pointer;transition:transform .32s cubic-bezier(.22,1,.36,1)}
-.cart:hover{transform:translateY(-10px)}
-.is-loaded .cart{transform:translateY(var(--push))}
-.is-loaded .cart:hover{transform:translateY(calc(var(--push) - 5px))}
-.cart:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-.cart-grip{flex:none;height:17px;margin:7px 14% 8px;background:repeating-linear-gradient(to bottom,#00000059 0 2px,#ffffff1a 2px 3px,transparent 3px 5px)}
+.plain-head p{margin:0;max-width:76ch;font-size:17px;line-height:1.5;color:var(--text-muted);text-wrap:balance}
+.dock{--gap:18px;--side:16px;--shows:61px}
+.dock .cart{position:relative;display:flex;flex-direction:column;width:100%;padding:0 9px;text-align:left;color:var(--text-strong);background:var(--cart);border:1px solid var(--cart-edge);border-bottom:0;border-radius:9px 9px 0 0;box-shadow:inset 0 1px 0 #ffffff24;transform-origin:0 0;user-select:none;-webkit-user-select:none;transition:translate .2s var(--ease-out)}
+.cart-grip{flex:none;height:14px;margin:7px 14% 8px;background:repeating-linear-gradient(to bottom,#00000059 0 2px,#ffffff1a 2px 3px,transparent 3px 5px)}
 .cart-label{display:flex;flex-direction:column;overflow:hidden;border-radius:4px;background:var(--screen);color:var(--screen-ink);box-shadow:0 0 0 1px #0004}
-.cart-code{font-family:var(--font-mono);font-size:12px;line-height:1.3;padding:6px 9px 0;color:var(--screen-muted)}
-.cart-label strong{font-family:var(--font-mono);font-size:clamp(13px,1.15vw,16px);font-weight:500;letter-spacing:-.04em;line-height:1.3;padding:0 9px 6px;white-space:nowrap}
+.cart-label strong{padding:0 9px;font-family:var(--font-mono);font-size:clamp(13px,1.15vw,16px);font-weight:500;letter-spacing:-.04em;line-height:32px;white-space:nowrap}
 .cart-label img{width:100%;height:auto}
-.cart-arrow{flex:none;height:25px;display:grid;place-content:center;font-size:12px;line-height:1;color:var(--cart-mark)}
-.cart-pins{flex:none;height:12px;margin:0 10%;background:repeating-linear-gradient(to right,#c9a24b 0 6px,transparent 6px 10px)}
-.dock-console{border-top:0;border-top-left-radius:0;border-top-right-radius:0;margin-top:-1px;padding-top:12px}
-.dock-screen{padding-top:14px;padding-bottom:26px;border-width:8px}
+.cart-arrow{flex:none;height:18px;display:grid;place-content:center;font-size:12px;line-height:1;color:var(--cart-mark)}
+.cart-pins{flex:none;height:10px;margin:0 10%;background:repeating-linear-gradient(to right,#c9a24b 0 6px,transparent 6px 10px)}
+/* The slot. What's in it stands behind the edge of the console. */
+.dock-console{padding-top:26px}
+.port{position:absolute;left:0;right:0;bottom:calc(100% - 4px);width:calc((100% - 2*var(--side) - (var(--carts) - 1)*var(--gap))/var(--carts));height:var(--shows);margin-inline:auto}
+.port::before{content:'';position:absolute;left:-9px;right:-9px;bottom:-5px;height:11px;border-radius:6px;background:#08090a;box-shadow:0 1px 0 #ffffff1f}
+.port .cart{position:absolute;top:0;left:0;clip-path:inset(-14px -14px calc(100% - var(--shows)))}
+.port .cart,.port::before{z-index:1} /* over the light on the edge of the console */
+.port .cart:hover{translate:0 -4px;clip-path:inset(-14px -14px calc(100% - var(--shows) - 4px))}
+.port-led{position:absolute;left:50%;top:11px;width:26px;height:4px;margin-left:-13px;border-radius:2px;background:var(--signal);box-shadow:var(--lit);animation:flare .5s .3s var(--ease-out) backwards}
+@keyframes flare{0%{background:var(--shell-edge);box-shadow:none}25%{background:#fff;box-shadow:0 0 26px 7px var(--signal)}}
+/* The shelf. A dashed line shows where the one in the slot goes. */
+.cart-shelf{position:relative;display:grid;grid-template-columns:repeat(var(--carts),minmax(0,1fr));gap:0 var(--gap);margin-top:22px;padding:18px var(--side) 24px;border:2px solid var(--shell-edge);border-radius:12px 12px 28px 12px;background:linear-gradient(to bottom,color-mix(in srgb,var(--bezel) 38%,transparent),transparent 12px calc(100% - 24px),var(--cart-edge) 0 calc(100% - 22px),var(--cart) 0) var(--bg-inset)}
+.cart-place{position:relative;display:grid}
+.cart-place::before{content:'';position:absolute;inset:0;border:1px dashed var(--border-strong);border-bottom:0;border-radius:9px 9px 0 0}
+.cart-place .cart:hover{translate:0 -8px}
+.cart:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.cart-place .cart.is-held{z-index:4;transition:none;box-shadow:inset 0 1px 0 #ffffff24,0 18px 30px -8px #000a}
+.cart-place.is-out .cart{translate:none;background:none;border-color:transparent;box-shadow:none;color:var(--text-muted);cursor:var(--arrow);transition:none}
+.cart-place.is-out .cart>:not(.cart-label,.sr-only),.cart-place.is-out img{visibility:hidden}
+.cart-place.is-out .cart-label{background:none;box-shadow:none;color:inherit}
+.is-near .port::before{background:var(--signal);box-shadow:var(--lit)}
+.cart-shelf .shelf-tag{left:var(--side)}
+.dock-screen{padding-top:14px;padding-bottom:22px;border-width:8px}
 .dock-screen .lcd-status{gap:12px;padding-bottom:9px}.dock-screen .lcd-status span:last-child{white-space:nowrap}.dock-screen .lcd-status span:first-child,.dock-tags{text-wrap:balance}
-.dock-body{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px clamp(24px,3.5vw,52px);align-items:start;padding-top:20px;min-height:272px}
+.dock-body{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:24px clamp(24px,3.5vw,52px);align-items:start;padding-top:18px;min-height:250px}
 .dock-copy h2{font-family:var(--font-mono);font-size:clamp(34px,3.9vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:0 0 10px;color:var(--screen-ink)}
 .dock-copy p{margin:0;font-size:16px;line-height:1.6;color:var(--screen-muted);max-width:46ch}
 .dock-copy .dock-tags{font-family:var(--font-mono);font-size:13px;letter-spacing:-.02em;line-height:1.5;color:var(--screen-ink);margin-bottom:10px}
@@ -511,7 +543,7 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .shelf-case .is-leaning{padding-left:20px}
 .shelf-case .is-leaning .spine{transform:rotate(-6deg) translateY(var(--lift,0));transform-origin:0 100%}
 .shelf-tag{position:absolute;left:2px;bottom:4px;padding:0 7px;border-radius:2px;background:var(--screen);font-family:var(--font-mono);font-size:12px;line-height:16px;white-space:nowrap;color:var(--screen-ink)}
-.spine,.front{position:relative;display:grid;place-items:center;padding:12px 0;border:1px solid #0000004d;border-radius:3px 3px 1px 1px;background:var(--spine);color:var(--text-strong);cursor:pointer;transform:translateY(var(--lift,0));transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.spine,.front{position:relative;display:grid;place-items:center;padding:12px 0;border:1px solid #0000004d;border-radius:3px 3px 1px 1px;background:var(--spine);color:var(--text-strong);transform:translateY(var(--lift,0));transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .spine{width:calc(var(--w)*var(--u));height:calc(var(--h)*1px);box-shadow:inset 2px 0 0 #ffffff1a,inset -3px 0 0 #0000002e}
 .front{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
 .spine>span:last-child{writing-mode:vertical-rl;max-height:100%;font-size:13px;font-weight:500;line-height:1.2;text-align:center;text-wrap:balance}
@@ -536,7 +568,7 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .shelf-case :is(.is-out,[aria-pressed="true"])>span{background:none;color:inherit}
 .shelf-case :is(.is-out,[aria-pressed="true"])::after{display:none}
 .spine:is(.is-out,[aria-pressed="true"]){grid-template-rows:1fr}
-.shelf-case .is-out{cursor:default}
+.shelf-case .is-out{cursor:var(--arrow)}
 .shelf-case .is-out:hover{transform:none}
 .front:is(.is-out,[aria-pressed="true"])>span{padding:10px;font-size:14px;font-weight:500;line-height:1.3;text-align:center}
 .shelf-plate{display:flex;align-items:center;gap:16px 22px;min-height:190px;padding:14px 22px 14px 14px;border:2px solid var(--shell-edge);border-top:0;border-radius:0 0 28px 12px;background:var(--bg-raised)}
@@ -553,19 +585,14 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
 .plate-keys{flex:none;display:flex;flex-direction:column;gap:10px}
 .plate-keys .console-button{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 /* Two lines for every name once the longest one stops fitting on one. */
-@media(max-width:1110px){.cart-label strong{min-height:42px;white-space:normal;line-height:1.2}}
-@media(min-width:761px) and (max-width:900px){.slot{padding-inline:4px}.cart{padding-inline:5px}.cart-label strong{padding-inline:6px}.cart-code{padding-inline:6px}}
+@media(max-width:1110px){.dock{--gap:12px;--shows:70px}.dock .cart{padding-inline:7px}.cart-label strong{display:grid;align-content:center;height:40px;padding-inline:7px;white-space:normal;line-height:1.2}}
 @media(max-width:900px){.dock-body{grid-template-columns:1fr;gap:22px;min-height:0}}
 @media(max-width:760px){
   .case-list ul{grid-template-columns:minmax(0,1fr)}
   .plain-head{margin-bottom:14px}.plain-head p{font-size:16px}
   .dock-screen{padding-top:12px;border-width:6px}.dock-screen .lcd-status{letter-spacing:0}.dock-copy{display:flex;flex-direction:column;align-items:flex-start}.dock-copy .start-button{order:1;margin:2px 0 16px}.dock-copy p:not(.dock-tags){order:2}
-  .dock{--push:22px;--deck:30px}
-  .dock-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .slot{padding:12px 5px var(--deck)}
-  .slot:nth-child(3n+1)::before{border-left:2px solid var(--shell-edge)}.slot:nth-child(3n)::before{border-right:2px solid var(--shell-edge)}
-  .slot:nth-child(1)::before,.slot:nth-child(4)::before{border-top-left-radius:12px}.slot:nth-child(3)::before,.slot:nth-child(6)::before{border-top-right-radius:12px}
-  .cart{padding:0 6px}.cart-grip{height:12px;margin:5px 14% 6px}.cart-code{display:none}.cart-label strong{min-height:40px;padding:5px 7px;white-space:normal;line-height:1.15}.cart-arrow{height:16px}.cart-pins{height:9px}
+  .dock{--gap:7px;--side:9px;--shows:62px}
+  .dock .cart{padding-inline:5px}.cart-grip{height:9px;margin:5px 14% 6px}.cart-label strong{padding-inline:5px;font-size:12px}.cart-arrow{height:14px}.cart-pins{height:8px}
   .shelf-case{display:block}.shelf-case ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 12px}
   .shelf-plate{flex-wrap:wrap;padding:14px 16px}.plate-words{min-width:180px}.plate-keys{flex-direction:row;flex-wrap:wrap}
 }
@@ -576,5 +603,5 @@ main,main :is(a,button,summary,[tabindex]){scroll-margin-top:88px}
   .shelf-plate h3{margin:0;font-size:18px}.shelf-plate .np-meta{font-size:14px}.shelf-note{margin-top:4px;font-size:15px;line-height:1.35}
 }
 /* On the narrowest phones the longest name still has to fit its label. */
-@media(max-width:350px){.slot{padding-inline:3px}.cart{padding-inline:4px}.cart-label strong{padding-inline:5px;font-size:12px}.dock-copy .start-button{padding-inline:12px;letter-spacing:0}}
-@media print{.site-header,.dock-slots{display:none}}
+@media(max-width:350px){.dock-copy .start-button{padding-inline:12px;letter-spacing:0}}
+@media print{.site-header,.port,.cart-shelf{display:none}}

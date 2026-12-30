@@ -1,0 +1,71 @@
+/* The page around the phone. Same edges and gaps as the app: 8 16 24 32. Orange always means "do this next". */
+#world{--box:#F2F8F5;--quiet:#3F5F56;--line:#A35F10;--now:#F0C284;--nowInk:#3B260A}
+#world.dark{--box:#263832;--quiet:#A9BDB5;--line:#E0A65A}
+#tale,#boxes,#lines,#halo,#coach{display:none}
+#tale h2{font:400 44px/1.02 var(--serif,"Celio Serif",Georgia,serif);letter-spacing:-.012em;color:var(--deskInk);text-wrap:balance}
+#tale p{font-size:17px;line-height:26px;color:var(--deskInk);margin-top:16px;text-wrap:pretty}
+#tale dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:24px;align-items:baseline;color:var(--deskInk)}
+#tale dl div{display:contents}#tale dt{font:400 40px/44px "Celio Serif",Georgia,serif}#tale dd{font-size:17px;line-height:24px;color:var(--quiet)}
+#toc{display:grid;justify-items:start;margin-top:32px;border-top:1px solid color-mix(in srgb,var(--deskInk) 18%,transparent);padding-top:16px}
+#toc button{height:36px;font-size:15px;font-weight:500;color:var(--quiet);display:flex;align-items:center;transition:color .2s}
+#toc button::before{content:"";width:8px;height:8px;border-radius:4px;margin-right:8px;background:var(--line);transform:scale(0);margin-left:-16px;transition:transform .3s cubic-bezier(.32,.72,0,1),margin .3s cubic-bezier(.32,.72,0,1)}
+#toc button.on{color:var(--deskInk);font-weight:600}#toc button.on::before{transform:none;margin-left:0}
+#shut,#start,#talehead{display:none}
+
+[data-guide=wide] #tale,[data-guide=mid] #tale{display:flex;flex-direction:column;justify-content:center;position:absolute;left:var(--storyX);top:0;bottom:0;width:var(--colW);padding:16px 0}
+[data-guide=wide] #chapters,[data-guide=mid] #chapters{display:grid}
+[data-guide=wide] #chapters section,[data-guide=mid] #chapters section{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .15s,visibility 0s .15s,transform 0s .15s}
+[data-guide=wide] #chapters section.on,[data-guide=mid] #chapters section.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s .16s,visibility 0s,transform .55s .16s cubic-bezier(.32,.72,0,1)}
+
+[data-guide=wide] #boxes{display:block;position:absolute;left:var(--boxX);top:0;width:var(--colW)}
+[data-guide=wide] #boxes button{position:absolute;left:0;width:100%}
+#boxes button{display:block;padding:12px 16px;border-radius:20px;background:var(--box);color:var(--deskInk);font-size:15px;line-height:20px;transition:transform .2s cubic-bezier(.32,.72,0,1),background-color .2s}
+#boxes b,#boxes span{display:block}#boxes b{font-weight:600}#boxes span{color:var(--quiet);text-wrap:pretty}
+#boxes .now{background:var(--now);color:var(--nowInk)}#boxes .now span{color:inherit}
+#boxes,#lines{transition:opacity .25s}#boxes.wait{opacity:0;pointer-events:none;transition:opacity .12s}
+[data-guide=wide] #lines{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+#lines path{stroke:var(--line);stroke-width:1.5;stroke-dasharray:1;animation:reach .5s cubic-bezier(.32,.72,0,1) backwards}
+#lines circle{fill:var(--line);stroke:none;animation:pop .3s .3s backwards}
+#lines.wait{opacity:0;transition:none}
+@keyframes reach{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}}
+[data-guide]:not([data-guide=""]) #halo{display:block;position:absolute;z-index:3;pointer-events:none;border:3px solid var(--now);box-shadow:0 0 0 1px rgba(59,38,10,.35),inset 0 0 0 1px rgba(59,38,10,.35);animation:breathe 1.8s ease-in-out infinite}
+#halo.wait{opacity:0!important;animation:none!important}
+#world:has(#app.moving) :is(#halo,#lines),#world:has(#app.pulling) :is(#halo,#lines){opacity:0!important;transition:none}
+@keyframes breathe{50%{opacity:.35}}
+
+/* the way back to the portfolio */
+.visit{display:none;align-items:center;min-height:44px;font-size:15px;line-height:20px;font-weight:500;color:var(--deskInk);text-underline-offset:4px}
+.framed #world>.visit{display:inline-flex;position:absolute;z-index:4;left:24px;top:8px}
+.framed #world.low>.visit{top:auto;bottom:2px;left:16px}.framed .low #desk{left:auto;right:16px;gap:20px}
+[data-guide=slim] #tale .visit{display:flex;justify-content:center;margin-top:12px}
+
+/* a middle-sized window: the phone, and one column beside it */
+[data-guide=mid] #boxes{display:block;position:absolute;left:var(--storyX);width:var(--colW);bottom:72px}
+[data-guide=mid] #boxes button{width:100%}[data-guide=mid] #tale{bottom:150px;padding-top:56px}.framed #world[data-guide=mid]>.visit{left:var(--storyX)}
+
+@media (max-height:779px){[data-guide=mid] #toc{display:none}[data-guide=mid] #tale h2{font-size:40px}}
+
+@media (max-height:719px){[data-guide=wide] #tale h2{font-size:38px}[data-guide=wide] #tale p{font-size:16px;line-height:23px;margin-top:12px}[data-guide=wide] #tale dl{margin-top:16px}[data-guide=wide] #toc{margin-top:16px;padding-top:12px}[data-guide=wide] #toc button{height:30px}}
+
+/* a phone: one line of help above the app, and the story a tap away */
+[data-guide=slim] #coach{display:flex;position:absolute;left:0;right:0;top:0;height:var(--strip);padding:0 12px 0 16px;align-items:center;gap:12px;color:var(--deskInk)}
+#coach>button{font-size:15px;line-height:20px}#step{flex:1;display:flex;align-items:center;gap:12px;min-height:44px}
+#step::before{content:"";flex:none;width:12px;height:12px;border-radius:6px;background:var(--now);box-shadow:0 0 0 1px rgba(59,38,10,.35)}
+#step span,#step b{display:block}#step b{font-weight:600;line-height:19px}#step span span{color:var(--quiet);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:16px;text-wrap:balance}
+#coach.wait #step{visibility:hidden}
+#read{flex:none;height:44px;padding:0 14px;border-radius:22px;background:var(--box);font-weight:600}
+[data-guide=slim] #tale.open{display:block;position:absolute;inset:0;z-index:12;overflow-y:auto;overscroll-behavior:contain;background:var(--desk);padding:24px 24px 48px}
+[data-guide=slim] #chapters section{padding-bottom:40px}[data-guide=slim] #toc{display:none}
+[data-guide=slim] #tale h2{font-size:40px;max-width:calc(100% - 52px)}[data-guide=slim] #shut{display:grid;position:sticky;float:right;top:0;width:44px;height:44px;border-radius:22px;place-items:center;background:var(--box);color:var(--deskInk)}
+#shut svg{width:22px;height:22px;stroke-width:2.1}
+[data-guide=slim] #start{display:block;width:100%;height:56px;border-radius:28px;background:var(--now);color:var(--nowInk);font-weight:600;text-align:center}
+body:not(.framed) [data-guide=slim] #app{border-radius:28px 28px 0 0}
+/* keyboard: orange on light surfaces, sand on green and dark ones */
+#world{--focus:var(--line)}
+#world :is(button,a):focus-visible,#world input:focus-visible+i{outline:3px solid var(--focus);outline-offset:3px}
+#world :is(#menu,#sheetRows) button:focus-visible{outline-offset:-3px}#desk button,#toc button{border-radius:8px}#toc button:focus-visible{outline-offset:-2px}#desk button:focus-visible{outline-offset:1px}
+#app{--focus:#A35F10}
+#app.dark,#app[data-at=welcome],#app[data-at=show]{--focus:#F0C284}#app:not(.dark)[data-at=show] #play,#app[data-at=show].bright{--focus:#A35F10}
+
+@media (prefers-reduced-motion:reduce){#halo{opacity:1}}

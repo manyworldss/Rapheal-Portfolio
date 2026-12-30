@@ -71,9 +71,11 @@ const light = (() => {
       });
     };
 
-    // A trail under the pointer, and a small ring where a finger comes down.
+    // A trail under the pointer, and a small ring where a finger comes down. It never runs under something you
+    // can press, because light that's still fading there looks like a second choice.
     const trail = (e) => {
       if (calm.matches || e.pointerType === 'touch') return;
+      if (e.target.closest?.('a,button')) { was = null; return; }
       const at = screen.getBoundingClientRect(), x = (e.clientX - at.left - screen.clientLeft) / CELL, y = (e.clientY - at.top - screen.clientTop) / CELL;
       if (x < -3 || y < -3 || x > cols + 3 || y > rows + 3) { was = null; return; }
       const steps = was ? Math.min(40, Math.ceil(Math.hypot(x - was[0], y - was[1]))) || 1 : 1;
@@ -161,7 +163,7 @@ const light = (() => {
   const projectOf = (url) => url && /([\w-]+)\.html$/.exec(new URL(url).pathname)?.[1];
   const inView = (el) => { const box = el?.getBoundingClientRect(); return box && box.width && box.bottom > 60 && box.top < innerHeight - 20; };
   const partsOf = (id) => {
-    const links = [...document.querySelectorAll(`a[href="${id}.html"]`)].filter((a) => a.querySelector('img') && inView(a));
+    const links = [...document.querySelectorAll(`a[href="${id}.html"]:not(.cart)`)].filter((a) => a.querySelector('img') && inView(a));
     const link = links.find((a) => a === pressed) || links[0];
     if (link) return link.matches('.dock-art') ? [link, document.querySelector('.dock-copy h2')] : [link.querySelector('img'), link.querySelector('strong,h2')];
     return [[...document.querySelectorAll('.phone-lineup .stage,.film-frame,.article-hero img')].find(inView), document.querySelector('.project-article h1')];
@@ -175,7 +177,7 @@ const light = (() => {
     during('open', e.viewTransition);
     const shell = !root.matches('.is-reader,:has(.is-console)') && [...document.querySelectorAll('.handheld,.screen-shell')].find(inView);
     const [picture, title] = partsOf(projectOf(other));
-    const parts = { picture, name: title, console: shell, screen: shell && shell.querySelector('.lcd-screen'), carts: shell && document.querySelector('.dock-slots'), facts: shell && matchMedia('(min-width:900px)').matches && document.querySelector('.article-meta') };
+    const parts = { picture, name: title, console: shell, screen: shell && shell.querySelector('.lcd-screen'), carts: shell && document.querySelector('.port'), facts: shell && matchMedia('(min-width:900px)').matches && document.querySelector('.article-meta') };
     for (const part in parts) if (parts[part] && inView(parts[part])) name(parts[part], part);
   };
   addEventListener('pageswap', (e) => carry(e, e.activation?.entry.url));

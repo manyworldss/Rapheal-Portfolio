@@ -1,5 +1,5 @@
 /* Canonical project records.
-   Order here is the order on the shelf, and the CS codes follow it.
+   Order here is the order on the shelf.
    `scripts/build-standalone.js` uses the short fields for the home screen and
    the shelf. `scripts/build-project-pages.js` turns `chapters` into the
    case study pages, so every page shares one template and one set of facts.
@@ -8,10 +8,15 @@
      title      the heading
      body       paragraphs (strings) and lists (arrays of strings)
      decisions  [{ title, desc }]
-     phones     [{ src, alt, label?, caption }]  phone screens, side by side.
-                A film has { video, poster, still? } instead of src. `still` is
-                the frame shown when motion is off. `island: true` draws the
-                camera cutout if the picture doesn't have one.
+     phones     [{ src, alt, label?, caption, night? }]  phone screens, side by
+                side. A film has { video, poster, still? } instead of src. `still`
+                is the frame shown when motion is off. `night` is the same thing
+                for dark mode: { src }, or { video, poster, still }. `island: true`
+                draws the camera cutout if the picture doesn't have one.
+     voice      { title, app, languages, src, night, alt, note }  a phone that
+                talks. It plays the recordings of a demo on this site and shows
+                that demo on top of the picture (see the Celio record and
+                demo/celio/embed.js).
      screensIntro  one line above the screenshots
      screens    [{ src, alt, caption, narrow?, small?, night?, live?, notes? }]
                 wider screenshots. `small` is the phone version, and `night` is
@@ -23,6 +28,8 @@
                 got right, out of the same set
 
    The picture at the top is one of hero, heroVideo, heroPhones, or heroScene.
+   heroPhones can be films too. heroPlate, { rings, logo, alt }, puts Celio's plate
+   between them.
    A heroVideo needs heroParts: where each part starts, and its name. It can
    have a heroNight, { video, poster }, for dark mode. Keep both the same length.
    heroScene is one picture for light and one for dark, each with a `small`
@@ -35,7 +42,6 @@
 const WORK = [
   {
     id: 'birk',
-    code: 'CS-01',
     title: 'Birk Metrics',
     status: 'Contract / In use',
     disciplines: ['UX Engineering', 'Human Factors', 'Internal Tools'],
@@ -160,13 +166,12 @@ const WORK = [
 
   {
     id: 'prox',
-    code: 'CS-02',
     title: 'Prox',
     status: 'Contract / Shipped',
     disciplines: ['UX Engineering', 'Product Design', 'Onboarding'],
     thumb: '../../assets/work/cards/prox.webp',
     caseStudyUrl: 'prox.html',
-    short: 'Onboarding around a five minute wait',
+    short: 'Onboarding for a grocery savings app',
     blurb: 'I redesigned sign up for an iPhone grocery savings app that needs three to five minutes to gather local prices before it can show you anything.',
     heroPhones: [
       { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Four picked stores sit in a group at the top, with more to choose from and a search field.' },
@@ -247,7 +252,6 @@ const WORK = [
 
   {
     id: 'runa',
-    code: 'CS-03',
     title: 'Runa',
     status: 'In TestFlight',
     disciplines: ['Product Design', 'Human Factors', 'SwiftUI'],
@@ -287,7 +291,7 @@ const WORK = [
           { title: 'It gives every to-do a time', desc: 'Deciding when you’ll do something makes you much more likely to do it (Gollwitzer, 1999).' },
           { title: 'It waits for your tap', desc: 'People stop checking a helper that’s usually right (Parasuraman and Manzey, 2010).' },
           { title: 'It says which day is heavy', desc: 'Work feels heavy when the time you need gets close to the time you have (Hendy, Liao, and Milgram, 1997).' },
-          { title: 'It gives “Not now” somewhere to go', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own step.' },
+          { title: 'It gives you options for “Not now”', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own idea.' },
           { title: 'It stays quiet', desc: 'Interruptions cost attention (Adamczyk and Bailey, 2004). Notifications are few and optional, with no streaks and no badges.' },
         ],
       },
@@ -297,13 +301,13 @@ const WORK = [
         phones: [
           { src: '../../assets/work/runa/week-heavy.webp', alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is.', label: 'The heavy day, early', caption: 'Your to-dos count along with your calendar.' },
           { src: '../../assets/work/runa/runway-draft.webp', alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'The draft', caption: 'The x takes one off, and one tap adds the rest.' },
-          { src: '../../assets/work/runa/not-now.webp', alt: 'The choices under Not now in Runa: Just 30 minutes, Another time, Ask me tomorrow, and I’m good, drop it.', label: '“Not now” is fine', caption: '“I’m good, drop it” covers both already did it and not doing it, so nobody has to explain.' },
+          { src: '../../assets/work/runa/not-now.webp', alt: 'The choices under Not now in Runa: Just 30 minutes, Another time, Ask me tomorrow, and I’m good, drop it.', label: '“Not now” is fine', caption: 'Tap “I’m good, drop it” if you already did it or you’re not going to. You don’t have to say which.' },
         ],
       },
       {
         title: 'The AI reads, and code checks it',
         body: [
-          'You can say your whole list out loud and Runa sorts it on your phone. Plain rules did that at first, and on 30 made up lists they got 8 right.',
+          'You can say your whole list out loud and Runa sorts it on your phone. At first, plain rules did the sorting, and they got 8 of 30 made up lists right.',
           'Now Apple’s AI, the one that runs on the phone, reads what you said, and code takes out anything you didn’t say. You still check the list before it’s added, and you can tap a name to fix it.',
         ],
         phones: [
@@ -355,7 +359,7 @@ const WORK = [
         body: [
           'My testers haven’t tried the almanac look yet, or the AI that reads a spoken list, so I don’t know what they’ll think of either.',
           'The voice test used made up lists. A computer’s voice read 35 of them out loud and Runa got 27 right. Next I need to try it with real people talking.',
-          'Ten people can show me what’s confusing, but that’s not enough to say Runa works. So I’m going to ask how often it brought up something they’d forgotten. My bar is 6 in 10 saying it happened at least once.',
+          'Ten people can show me what’s confusing, but that’s not enough to say Runa works. So I’m going to ask how often it brought up something they’d forgotten. My goal is 6 in 10 people saying it did at least once.',
         ],
       },
     ],
@@ -364,13 +368,12 @@ const WORK = [
 
   {
     id: 'reach',
-    code: 'CS-04',
     title: 'Reach',
     status: 'Research prototype',
     disciplines: ['Human Factors', 'Healthcare', 'Product Design'],
     thumb: '../../assets/work/cards/reach.webp',
     caseStudyUrl: 'reach.html',
-    short: 'Stroke recovery, shaped by three therapists',
+    short: 'Shows which stroke patients need attention first',
     blurb: 'A prototype that helps occupational therapists see which stroke patients need attention first. Feedback from three therapists changed how I approached it.',
     tryUrl: 'https://reach-health.up.railway.app/',
     hero: '../../assets/work/reach/caseload.webp',
@@ -421,59 +424,144 @@ const WORK = [
 
   {
     id: 'celio',
-    code: 'CS-05',
     title: 'Celio',
-    status: 'Testing ended',
+    status: 'Tested, not released',
     disciplines: ['UX Research', 'Product Design', 'Accessibility'],
     thumb: '../../assets/work/cards/celio.webp',
     caseStudyUrl: 'celio.html',
-    short: 'The app I decided not to release',
-    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I tested it in TestFlight and decided not to release it.',
-    heroArt: { src: '../../assets/work/celio/plate.webp', alt: 'The plate from Celio’s opening screen, drawn with the words yes, no, and unsure in five languages.' },
+    short: 'Explains celiac disease out loud',
+    blurb: 'An iPhone app that tells restaurant staff about your celiac disease, in their language and out loud. Then it helps you understand their answer.',
+    tryUrl: 'demo/celio/index.html',
+    tryLabel: 'Try the demo',
+    repoUrl: 'https://github.com/manyworldss/celio-ios',
+    heroPlate: {
+      rings: ['../../assets/work/celio/rings-1.svg', '../../assets/work/celio/rings-2.svg'],
+      logo: '../../assets/work/celio/logo.svg',
+      alt: 'Celio’s plate. The logo is in the middle, and the rings around it say yes, no, and I don’t know in five languages.',
+    },
     heroPhones: [
-      { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca, with a button to listen to it out loud.' },
-      { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for the person cooking, in Spanish and English, with three large answers: yes, no, and not sure.' },
+      {
+        video: '../../assets/work/celio/opening.mp4', poster: '../../assets/work/celio/opening-poster.webp', still: '../../assets/work/celio/opening-still.webp',
+        night: { video: '../../assets/work/celio/opening-night.mp4', poster: '../../assets/work/celio/opening-night-poster.webp', still: '../../assets/work/celio/opening-night-still.webp' },
+        alt: 'A film of Celio. The card on the home screen opens into the full message for restaurant staff, in their language.',
+      },
+      {
+        src: '../../assets/work/celio/answers.webp', night: { src: '../../assets/work/celio/answers-night.webp' }, island: true,
+        alt: 'Celio’s What they told you screen. The dish has no wheat, barley, rye, or oats, and it can be prepared with clean utensils. They weren’t sure about the fryer, so that one is orange and has an Ask again button.',
+        label: 'What they told you', caption: 'All three answers in English, with the word they said under each one.',
+      },
     ],
-    heroCaption: 'The plate is from Celio’s opening screen. It’s made of “yes,” “no,” and “unsure” in five languages. The screens are real, with fictional sample text.',
-    siteUrl: 'https://manyworldss.github.io/Celio/',
-    repoUrl: 'https://github.com/manyworldss/Celio',
+    heroCaption: 'The plate says yes, no, and I don’t know in five languages. The screens are real.',
     meta: [
       { k: 'Role', v: 'Research, product design, and build' },
       { k: 'Research', v: '10+ interviews and 100+ people surveyed' },
+      { k: 'Languages', v: 'English, Spanish, Portuguese, French, and German, all offline' },
       { k: 'Status', v: 'Tested in TestFlight, never publicly released' },
     ],
     chapters: [
       {
-        title: 'Starting with people',
+        title: 'I built Celio for myself',
         body: [
-          'I interviewed more than 10 people and surveyed over 100 people with celiac disease about eating out while they travel.',
-          'A translation card can explain what you can’t eat. Then the person cooking says something back, and you’re stuck again. I wanted Celio to help with that half of the conversation too.',
+          'I have celiac disease. On a trip to Mexico, I had a hard time explaining that to the staff at my resort. Ordering food at the airport was even harder.',
+          'That’s why I made Celio, and I’ve used it on my own trips.',
         ],
       },
       {
-        title: 'A card, then a conversation',
-        body: ['You hand over your phone with a card in their language. Then they can answer short questions with three big buttons: yes, no, or unsure. That last one matters, because a guess can make someone sick.'],
+        title: 'I talked to people first',
+        body: [
+          'I spent two months talking to people before I wrote any code. I found them on Reddit, Facebook, and Discord, and I asked friends, family, and classmates too.',
+          'I interviewed more than 10 people and surveyed over 100 people with celiac disease about eating out while they travel.',
+        ],
+      },
+      {
+        title: 'People needed audio',
+        body: [
+          'Staff were used to translation apps with audio, so showing them a screen only worked about half the time.',
+          'So I added audio. The people using Celio felt safer, and so did the staff.',
+        ],
+        voice: {
+          title: 'Hear the card',
+          app: '../../demo/celio/index.html',
+          languages: ['es', 'pt', 'fr', 'de', 'en'],
+          src: '../../assets/work/celio/card.webp', night: { src: '../../assets/work/celio/card-night.webp' },
+          alt: 'Celio’s card for restaurant staff, in Spanish. It explains celiac disease, asks for clean gloves and separate utensils, and has a play button on the plate.',
+          note: 'AI made the voice and the translations.',
+        },
+      },
+      {
+        title: 'Then they say something back',
+        body: [
+          'A card can explain what you can’t eat. Then someone answers, and you’re stuck again.',
+          'So Celio asks out loud, they answer out loud, and you tap the answer you hear. Nobody else has to touch your phone.',
+          'You can also tap “Not sure,” because a guess can make someone sick. And Celio never says a meal is safe. It only shows what they told you.',
+        ],
         phones: [
-          { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca. It explains celiac disease, asks for help understanding the ingredients and how the food is prepared, and has a Listen aloud button.', label: 'Explain', caption: 'It can also be read out loud.' },
-          { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for staff in Spanish, Does this dish contain gluten ingredients, with three large answers: Sí, No, and No estoy seguro.', label: 'Understand the answer', caption: 'One question at a time, in both languages, with room to say they aren’t sure.' },
+          {
+            video: '../../assets/work/celio/asking.mp4', poster: '../../assets/work/celio/asking-poster.webp', still: '../../assets/work/celio/asking-still.webp',
+            night: { video: '../../assets/work/celio/asking-night.mp4', poster: '../../assets/work/celio/asking-night-poster.webp', still: '../../assets/work/celio/asking-night-still.webp' },
+            alt: 'A film of Celio’s questions. It asks about wheat, barley, rye, and oats, an answer gets tapped, and then all three answers are listed in English.',
+            label: 'Three questions', caption: 'Tap an answer and you see what it means in English.',
+          },
+        ],
+      },
+      {
+        title: 'People used it for weddings',
+        body: [
+          'A few people used Celio for weddings and catered events that asked about allergies. They sent in a PDF of their card.',
+          'So I designed a note you can send before you get there. There’s one for a reservation, one for a dinner host, and one for a delivery.',
+        ],
+        phones: [
+          {
+            src: '../../assets/work/celio/note.webp', night: { src: '../../assets/work/celio/note-night.webp' }, island: true,
+            alt: 'Celio’s Share a note screen. It asks who the note is for, shows it in Spanish on the green card, and has Share note and Copy buttons.',
+            label: 'A note to send first', caption: 'You can read it in English before you send it. Your name is left out unless you turn it on.',
+          },
+        ],
+      },
+      {
+        title: 'One card, one plate',
+        body: [
+          'Every screen uses the same card and the same plate. What’s on the card is for the person you’re talking to, and everything around it is for you.',
+          'The ring in the language you picked stands out, and it turns while the voice talks.',
+        ],
+        phones: [
+          {
+            src: '../../assets/work/celio/home.webp', night: { src: '../../assets/work/celio/home-night.webp' }, island: true,
+            alt: 'Celio’s home screen. The card says Celiac disease in English, with the plate in its corner. Under it are Present card, Card language, and Share a note.',
+            label: 'Home', caption: 'Your card in English, so you know what it says.',
+          },
+          {
+            src: '../../assets/work/celio/brighten.webp', night: { src: '../../assets/work/celio/brighten-night.webp' }, island: true,
+            alt: 'The same card in Spanish after tapping Brighten. The background is white and the words are black.',
+            label: 'Brighten', caption: 'It turns the card white, so it’s easier to read in a dark restaurant.',
+          },
+          {
+            src: '../../assets/work/celio/larger-text.webp', island: true,
+            alt: 'The card in German with larger text. All of it still fits on the screen.',
+            label: 'Larger text', caption: 'The card follows the text size on your iPhone. This one is in German.',
+          },
         ],
       },
       {
         title: 'Saying when it’s AI',
         body: [
-          'Three set answers don’t cover every conversation, so Celio also has a live exchange that translates what each person says, using Gemini.',
-          'The screen is upfront about that. A label says the translation is online AI and that nobody has reviewed it, and a line at the bottom says your text gets sent to Gemini. You also check what it heard before it translates anything.',
+          'The voice and the translations are made with AI, and no native speaker or clinician has checked them. A real release would need that first.',
+          'So the app says it. It’s at the top of the card in the language staff read, in the language list, and in Settings.',
         ],
         phones: [
-          { src: '../../assets/work/celio/ai-exchange.webp', island: true, alt: 'Celio’s AI Exchange between English and Spanish. A label reads Online AI, Unreviewed, and a note at the bottom reads Review before translating, sends text online to Gemini.', caption: 'The label sits above the title, where you see it before you start talking.' },
+          {
+            src: '../../assets/work/celio/languages.webp', night: { src: '../../assets/work/celio/languages-night.webp' }, island: true,
+            alt: 'Celio’s language list: English, Spanish, Portuguese, French, and German, with a line that says the voice and translations are made with AI.',
+            label: 'Card language', caption: 'You see it every time you pick a language.',
+          },
         ],
       },
       {
         title: 'Why I didn’t release it',
         body: [
-          'I ran a beta in TestFlight and used the feedback to refine it. Then I stopped. Someone would be relying on Celio at a restaurant table, and one wrong word could make them sick. That’s a serious liability.',
+          'I ran a beta in TestFlight, then I stopped. One wrong word could make someone sick, and that’s a serious liability.',
           'Celio also deals with people’s health, so I had concerns about privacy and HIPAA.',
-          'Deciding not to ship was harder than building it, and I still think it was the right call.',
+          'Deciding not to ship was harder than building it, and I still think it was the right call. It’s still on my phone, and I still use it.',
         ],
       },
       {
@@ -483,9 +571,9 @@ const WORK = [
     ],
     stack: ['Swift', 'SwiftUI'],
   },
+
   {
     id: 'megs-creations',
-    code: 'CS-06',
     title: 'Meg’s Creations',
     status: 'Freelance / In progress',
     disciplines: ['UX Engineering', 'Product Design', 'Online Shop'],
@@ -494,7 +582,7 @@ const WORK = [
     short: 'A shop for a potter who outgrew Instagram',
     blurb: 'An online pottery shop where you can buy a piece that’s ready made, or mock up your own and send it to the person who’ll make it.',
     hero: '../../assets/work/megs-creations/shop.webp',
-    heroAlt: 'The top of Meg’s Creations. A mug, bowl, planter, plate and vase sit on a shelf inside a scalloped pink frame, with two buttons: Shop ready made and Make it custom.',
+    heroAlt: 'The top of Meg’s Creations. A mug, bowl, planter, plate, and vase sit on a shelf inside a scalloped pink frame, with two buttons: Shop ready made and Make it custom.',
     heroCaption: 'The first screen, with sample pots for now.',
     meta: [
       { k: 'Role', v: 'UX Engineer, design and build' },
@@ -517,7 +605,7 @@ const WORK = [
           'The first screen has one button for each, and what’s on sale comes right after.',
         ],
         phones: [
-          { src: '../../assets/work/megs-creations/home.webp', alt: 'The shop on a phone. One of a kind pottery, made by Meg, with two buttons and five pots on two shelves labeled mugs, bowls, vases, planters and plates.', label: 'Start', caption: 'The pots are links too. Tap the mug to see the mugs.' },
+          { src: '../../assets/work/megs-creations/home.webp', alt: 'The shop on a phone. One of a kind pottery, made by Meg, with two buttons and five pots on two shelves labeled mugs, bowls, vases, planters, and plates.', label: 'Start', caption: 'The pots are links too. Tap the mug to see the mugs.' },
           { src: '../../assets/work/megs-creations/piece.webp', alt: 'A pink mug with white flowers in a scalloped frame. Under it are the name, a sale price, and buttons for Add to bag and Buy now.', label: 'Ready made', caption: 'Drag the piece to see all the way around it. If it’s close but not quite right, one link takes it to custom.' },
         ],
       },
@@ -531,17 +619,17 @@ const WORK = [
           { video: '../../assets/work/megs-creations/mock.mp4', poster: '../../assets/work/megs-creations/mock-poster.jpg', still: '../../assets/work/megs-creations/mock.webp', alt: 'The mock maker on a phone. A mug becomes a spoon rest, its middle turns lilac and its rim cobalt, the flowers change to leaves, and Shuffle tries a new mix of colors.', caption: 'A mug becomes a spoon rest, then gets its own colors and pattern. Shuffle is there for anyone who doesn’t know where to start.' },
         ],
         screens: [
-          { src: '../../assets/work/megs-creations/custom.webp', alt: 'The mock maker on a computer. A cream pitcher with an aqua dip and blue flowers on a wooden stand, next to choices for the piece, its colors and its pattern.', caption: 'On a computer, the piece and the choices sit side by side.' },
+          { src: '../../assets/work/megs-creations/custom.webp', alt: 'The mock maker on a computer. A cream pitcher with an aqua dip and blue flowers on a wooden stand, next to choices for the piece, its colors, and its pattern.', caption: 'On a computer, the piece and the choices sit side by side.' },
         ],
       },
       {
         title: 'One clear request',
         body: [
-          'When it looks right, the site writes the request for you. It lists the piece, the size, each color and your idea, with a link that opens the same mock.',
+          'When it looks right, the site writes the request for you. It lists the piece, the size, each color, and your idea, with a link that opens the same mock.',
           'You can email it, or copy it into a text.',
         ],
         phones: [
-          { src: '../../assets/work/megs-creations/request.webp', alt: 'Your request. A violet and plum spoon rest with its size, colors, pattern and idea listed, and buttons for Email it to Meg and Copy my request.', caption: 'A sample request. Meg gets the same details in the same order every time.' },
+          { src: '../../assets/work/megs-creations/request.webp', alt: 'Your request. A violet and plum spoon rest with its size, colors, pattern, and idea listed, and buttons for Email it to Meg and Copy my request.', caption: 'A sample request. Meg gets the same details in the same order every time.' },
         ],
       },
       {

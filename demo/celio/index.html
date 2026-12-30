@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Celio demo</title>
+<meta name="description" content="A demo of Celio, an iPhone app that explains celiac disease to restaurant staff in five languages, out loud.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B2A26">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>
+  const query = new URLSearchParams(location.search);
+  // Light or dark, whichever the portfolio is in
+  let mode = query.get('mode');
+  if (!mode) try { mode = localStorage.getItem('rs-mode'); } catch {}
+  document.documentElement.dataset.theme = mode === 'light' ? 'light' : 'dark';
+</script>
+<link rel="stylesheet" href="celio.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div id="world" data-guide="">
+<div id="coach"><button id="step"><span><b></b><span></span></span></button><button id="read">The story</button></div>
+<article id="tale" aria-label="Why I built Celio"><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button><div id="chapters"></div><nav id="toc" aria-label="The story"></nav><button id="start">Try the app</button><a class="visit" href="../../celio.html">← Celio case study</a></article>
+<div id="stage"><div id="shell"><div id="app" data-at="open">
+  <div id="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 78 14"><rect x="0" y="9" width="3.2" height="4.500" rx="1"/><rect x="5" y="6.500" width="3.2" height="7" rx="1"/><rect x="10" y="3.500" width="3.2" height="10" rx="1"/><rect x="15" y="0.500" width="3.2" height="13" rx="1"/><path d="M33.500 2.900c2.300 0 4.400.9 6 2.400.1.100.3.100.4 0l1.200-1.200c.1-.1.100-.3 0-.5-4.200-4-11-4-15.200 0-.1.200-.1.400 0 .5l1.200 1.200c.1.100.3.100.4 0 1.600-1.500 3.700-2.400 6-2.400Zm0 3.900c1.200 0 2.400.5 3.300 1.300.1.100.3.100.5 0l1.100-1.200c.2-.1.200-.3 0-.5-2.700-2.500-7.100-2.500-9.800 0-.2.200-.2.400 0 .5l1.100 1.200c.2.100.4.100.5 0 .9-.8 2.100-1.300 3.300-1.300Zm2.200 2.600c.1.100.1.300 0 .5l-2 2c-.1.200-.3.200-.4 0l-2-2c-.1-.2-.1-.4 0-.5 1.300-1.100 3.100-1.100 4.400 0Z"/><rect x="50.500" y="1" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".4"/><path d="M75 5v4c.8-.3 1.400-1.100 1.400-2s-.6-1.700-1.400-2Z" opacity=".5"/><rect x="52" y="2.500" width="20" height="9" rx="2.500"/></svg></div>
+
+  <section class="ground" data-on="home">
+    <header class="bar"><span class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>Celio</span><span class="small">Works offline</span></header>
+    <h1 class="title hi" id="hi"></h1>
+    <div class="under" id="homeUnder">
+      <button class="pill" data-go="show">Present card</button>
+      <div class="pair">
+        <button class="tile" id="openLang"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M3.5 12a8.5 8.5 0 1 1 4.2 7.3L3.8 20.4l1.1-3.8A8.4 8.4 0 0 1 3.5 12Z"/><path d="M3.5 12a8.5 8.5 0 1 1 4.2 7.3L3.8 20.4l1.1-3.8A8.4 8.4 0 0 1 3.5 12ZM8.6 15l3.4-7 3.4 7M9.8 12.8h4.4"/></svg><span><b>Card language</b><small id="langName"></small></span></button>
+        <button class="tile" data-go="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="t" d="M20.5 3.5 3.5 9.3l7 4.2 4.2 7Z"/><path d="M20.5 3.5 3.5 9.3l7 4.2 4.2 7ZM10.5 13.5l4-4"/></svg><span><b>Share a note</b><small>Before you arrive</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ground" data-on="ask">
+    <header class="bar"><button class="round" id="askBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button></header>
+    <div class="under" id="askUnder">
+      <div id="answers" role="group" aria-label="What they answered"></div>
+      <div class="foot"><p id="askHint">Tap what you hear.</p><button class="pill" id="next">Next question</button></div>
+    </div>
+  </section>
+
+  <section class="ground over" data-on="sum">
+    <div id="slip"></div>
+    <div class="under">
+      <p class="fine small">Celio can’t tell you if a meal is safe. It only shows what they told you.</p>
+      <button class="pill" id="done">Done</button>
+    </div>
+  </section>
+
+  <section class="ground" data-on="note">
+    <header class="bar"><button class="round" data-go="home" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button></header>
+    <h1 class="title">Who’s it for?</h1>
+    <div class="seg" role="group" aria-label="Who the note is for" id="who"></div>
+    <label class="opt"><span>Include my name<small id="nameLine">Off by default</small></span><input type="checkbox" id="withName"><i></i></label>
+    <p class="row small"><span id="gets"></span><button id="peek"></button></p>
+    <div class="under">
+      <p class="fine small" id="noteInfo"></p>
+      <div class="pair two"><button class="pill" id="share">Share note</button><button class="pill soft" id="copy">Copy</button></div>
+    </div>
+  </section>
+
+  <div id="card">
+    <div id="plate" aria-hidden="true"><div class="dish"><div class="well"></div><canvas class="rings"></canvas><canvas class="rings away"></canvas></div></div>
+    <div id="core"><span id="code" aria-hidden="true"></span><span id="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#mark"/></svg>Celio</span>
+      <button id="play" aria-label="Listen"><svg class="ringed" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8.2 5.3v13.4c0 .8.9 1.3 1.6.8l9.7-6.7c.6-.4.6-1.2 0-1.6L9.8 4.5c-.7-.5-1.6 0-1.6.8Z"/><rect class="no" x="7" y="7" width="10" height="10" rx="2"/></svg></button></div>
+
+    <section class="scene" data-on="welcome">
+      <h1><span>Less explaining.</span><em>More experiencing.</em></h1>
+      <p class="lede">Celio tells restaurant staff about your celiac disease, in their language and out loud.</p>
+      <button class="pill light" data-go="home">Get started</button>
+      <p class="small">No account. Works offline.</p>
+    </section>
+
+    <section class="scene" data-on="home">
+      <button class="cover" data-go="show" aria-label="Present card"></button>
+      <h2>Celiac disease</h2>
+      <p>I have celiac disease. I cannot eat gluten. Even a very small amount makes me sick.</p>
+    </section>
+
+    <section class="scene" data-on="show">
+      <div class="top"><button class="round" data-go="home" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11m0-11-11 11"/></svg></button></div>
+      <div class="words" id="words"></div>
+      <div class="side"><button class="chip" id="bright" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="t" cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg>Brighten</button><button class="chip main" id="toAsk">Questions</button></div>
+    </section>
+
+    <section class="scene" data-on="ask">
+      <div class="q" id="q"></div>
+      <p class="sub" id="sub"></p>
+    </section>
+
+    <section class="scene" data-on="sum"><h1>What they<br>told you</h1></section>
+
+    <section class="scene" data-on="note"><p class="tag" id="noteLang"></p><p id="note"></p></section>
+  </div>
+
+  <button id="tongue" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span id="tongueName"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+  <div id="shade"></div>
+  <div id="menu" role="menu" aria-label="Card language" inert></div>
+
+  <div id="scrim"></div>
+  <div id="sheet" role="dialog" aria-label="Card language"><h3>Card language</h3><div id="sheetRows"></div><p class="small">The voice and translations are made with AI.</p></div>
+  <div id="toast" role="status"></div>
+  <div id="homebar" aria-hidden="true"></div>
+</div><div id="island" aria-hidden="true"></div></div></div>
+<div id="boxes" role="group" aria-label="How it works"></div><svg id="lines" aria-hidden="true"></svg><div id="halo" class="wait" aria-hidden="true"></div>
+<a class="visit" href="../../celio.html">← Celio case study</a>
+<div id="desk"><button id="guide" class="on" aria-pressed="true">Guide</button><button id="light">Light</button><button id="dark">Dark</button><button id="restart">Start over</button></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#24A69B"/><stop offset="1" stop-color="#45CEC3"/></linearGradient></defs><symbol id="mark" viewBox="0 0 100 100"><circle cx="48" cy="54" r="34" fill="url(#mg)"/><path d="M32.5 50.5 45 63" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="m41.2 59.7 45.3-47 3 2.6-40.700 51Z" fill="#fff"/><circle cx="45" cy="63" r="5" fill="#fff"/></symbol></svg>
+<script src="content.js"></script>
+<script src="celio.js"></script>
+<script src="guide.js"></script>
+<script src="embed.js"></script>
+</body>
+</html>

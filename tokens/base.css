@@ -22,7 +22,7 @@ img, video { max-width: 100%; display: block; }
 
 a { color: inherit; text-decoration: none; }
 
-button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+button { background: none; border: none; font: inherit; color: inherit; }
 
 ::selection { background: var(--accent-wash); color: var(--text-strong); }
 

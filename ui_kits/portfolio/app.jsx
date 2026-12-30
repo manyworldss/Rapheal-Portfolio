@@ -17,13 +17,13 @@ const SPECS = [
   ['Design', 'Figma · prototyping · interaction design · design systems · accessibility'],
   ['Research', 'Interviews · surveys · usability testing · heuristic evaluation · rubric design'],
   ['Build', 'SwiftUI · React · TypeScript · HTML and CSS · Python · Claude Code · Cursor'],
-  ['Education', 'B.S. Human Factors Psychology (STEM) · Embry-Riddle Aeronautical University · Expected March 2028 · GPA 3.7/4.0'],
-  ['Coursework', 'HCI · Cognitive Systems Engineering · Research Methods · Technical Writing · HFES member'],
+  ['Education', 'B.S. Human Factors Psychology (STEM) · Embry-Riddle Aeronautical University · Expected March 2028 · GPA 3.7/4.0 · HFES member'],
+  ['Coursework', 'HCI · Cognitive Systems Engineering · Research Methods · Technical Writing'],
 ];
 /* Company, role, dates, what I did, and its case study if it has one. */
 const JOBS = [
   ['Birk Aerosystems', 'Software Engineer · Contract', 'Oct 2026 – Dec 2026', 'Interviewed and surveyed staff, then built Birk Metrics, now used at two sites. It cut audit prep from an estimated 90 to 120 team hours a week to a couple of hours. I also automated the certification reminders a manager emailed to about 60 suppliers by hand, and built a project board used by 15 engineers, quality staff, and assemblers.', 'birk.html'],
-  ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct 2025 – Oct 2026', 'Evaluated 500+ AI-generated interfaces and reasoning tasks. Built a taxonomy of interface and interaction defects that a 12 person team adopted, and wrote seven rubrics, used by hundreds of contractors, for how a coding agent talks to developers.'],
+  ['Handshake AI', 'AI Evaluation Specialist · Contract', 'Oct 2025 – Oct 2026', 'Evaluated 500+ interfaces made by AI, plus reasoning tasks. Built a taxonomy of interface and interaction defects that a 12 person team adopted. Wrote seven rubrics for how a coding agent talks to developers, used by hundreds of contractors.'],
   ['Prox', 'UX Engineer · Contract', 'Apr 2026 – June 2026', 'Redesigned onboarding for a grocery savings app around a three to five minute wait, and took it from 28 screens to 12. The founder reported sign ups up 30 to 40%. I also shipped SwiftUI features for the iPhone app.', 'prox.html'],
   ['Wazzle AI', 'Software Engineer · Part Time', 'Aug 2023 – Sept 2025', 'Turned survey, email, and in app feedback into onboarding fixes that helped cut monthly support tickets from about 120 to 60. Helped find and fix a six second sign up delay, and shipped three features across UX and frontend.'],
   ['Greenville County', 'Technical Support Engineer', 'June 2018 – Dec 2022', 'Trained election officials and poll workers, and presented election technology in more than 20 sessions to over 300 people. Cut device setup for new employees and contractors from two hours to under 30 minutes.'],

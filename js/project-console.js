@@ -30,7 +30,9 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const boxes = chapters.map((chapter) => chapter.getBoundingClientRect());
     const here = boxes.filter((box) => box.top < innerHeight / 2).length - 1;
     links.forEach((a, i) => {
-      a.style.setProperty('--done', Math.max(0, Math.min(1, (innerHeight * 0.7 - boxes[i].top) / boxes[i].height)));
+      const done = Math.max(0, Math.min(1, (innerHeight * 0.7 - boxes[i].top) / boxes[i].height));
+      a.style.setProperty('--done', done);
+      a.classList.toggle('is-on', done > 0);
       if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   };
@@ -365,13 +367,94 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
   }, { threshold: [0, 0.6] }).observe(video);
 })();
 
+// Hear Celio's card. Every language is its own play button. This page plays the recording, and the demo opens over the
+// picture of the phone so the words on the card light up as they're read (see demo/celio/embed.js). The picture stays
+// underneath. It's what shows until the demo is ready, and all there is without JavaScript.
+(() => {
+  const box = document.querySelector('.voice');
+  if (!box) return;
+  const audio = box.querySelector('audio'), phone = box.querySelector('.phone'), keys = box.querySelector('.voice-keys');
+  const buttons = [...keys.children], lines = [...box.querySelectorAll('.voice-words li')];
+  let picked = buttons[0], on = false, turn = 0, frame = null, ready = false;
+
+  const tell = () => { if (ready) frame.contentWindow.postMessage({ celio: { lang: picked.dataset.lang, on: on && !audio.paused && audio.readyState > 2, at: audio.currentTime, dark: isNight() } }, '*'); };
+  const draw = () => {
+    const line = on ? picked.dataset.starts.split(' ').filter((start) => start <= audio.currentTime).length - 1 : -1;
+    lines.forEach((one, i) => one.classList.toggle('is-said', i === line));
+    if (on) requestAnimationFrame(draw);
+  };
+  const stop = () => {
+    if (!on) return;
+    on = false;
+    audio.pause();
+    picked.setAttribute('aria-pressed', 'false');
+    draw();
+    tell();
+  };
+  const play = (button) => {
+    stop();
+    picked = button;
+    on = true;
+    picked.setAttribute('aria-pressed', 'true');
+    audio.src = picked.dataset.src;
+    const mine = ++turn;
+    audio.play().catch(() => { if (mine === turn) stop(); }); // it couldn't load, and nothing else was pressed since
+    draw();
+    tell();
+  };
+  const press = (button) => (on && button === picked ? stop() : play(button));
+
+  keys.hidden = false;
+  box.classList.add('is-ready');
+  buttons.forEach((button) => button.addEventListener('click', () => press(button)));
+  phone.addEventListener('click', () => press(picked)); // the plate has a play button on it
+  ['playing', 'waiting', 'timeupdate'].forEach((name) => audio.addEventListener(name, tell));
+  audio.addEventListener('ended', stop);
+  document.addEventListener('pausechange', stop); // the menu on a phone, see js/top-bar.js
+  onNight(tell);
+
+  const fit = () => { if (frame) frame.style.transform = `scale(${frame.parentElement.clientWidth / 402})`; };
+  const open = () => {
+    if (frame) return;
+    const pane = document.createElement('div');
+    pane.className = 'voice-app';
+    frame = document.createElement('iframe');
+    Object.assign(frame, { width: 402, height: 874, title: 'The same card in the Celio demo', tabIndex: -1, inert: true, src: `${box.dataset.app}?embed&mode=${isNight() ? 'dark' : 'light'}` });
+    frame.setAttribute('aria-hidden', 'true');
+    pane.append(frame);
+    phone.append(pane);
+    fit();
+    audio.preload = 'auto';
+  };
+  addEventListener('message', ({ source, data }) => {
+    if (!frame || source !== frame.contentWindow || data?.celio !== 'ready') return;
+    ready = true;
+    phone.classList.add('is-live');
+    tell();
+  });
+  new ResizeObserver(fit).observe(phone);
+  // It opens shortly before you get to it, and it stops talking once you've gone past.
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) open(); }, { rootMargin: '700px 0px' }).observe(box);
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(box);
+})();
+
 // Short silent clips: play on screen, stop off screen, always pausable.
 document.querySelectorAll('video[data-clip]').forEach((video) => {
   const toggle = video.closest('figure').querySelector('.clip-toggle');
-  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let wanted = !calm;
   const label = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; };
   // With motion off the clip stays still, so show the moment it's about.
   if (!wanted && video.dataset.still) video.poster = video.dataset.still;
+  // Some have one for day and one for night. The other one's first picture is ready before anyone presses the switch.
+  if (video.dataset.night) {
+    const files = (night) => { const [film, poster, still] = video.dataset[night ? 'night' : 'day'].split(' '); return [film, calm ? still : poster]; };
+    video.addEventListener('play', () => { new Image().src = files(!isNight())[1]; }, { once: true });
+    onNight(() => {
+      const moving = !video.paused;
+      [video.src, video.poster] = files(isNight());
+      if (moving) video.play().catch(() => {}); else label();
+    });
+  }
   toggle.hidden = false;
   label();
   video.addEventListener('play', label);

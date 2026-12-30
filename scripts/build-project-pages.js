@@ -47,14 +47,14 @@ const img = (src, alt, eager, cls) => {
   return `<img${cls ? ` class="${cls}"` : ''} src="${s}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'}>`;
 };
 /* A picture with a second version for small screens, where the full one would be too small to read. */
-const picture = (g, eager, cls = '') => {
-  if (!g.small) return img(g.src, g.alt, eager);
+const picture = (g, eager, cls) => {
+  if (!g.small) return img(g.src, g.alt, eager, cls);
   const s = asset(g.small), [w, h] = size(s);
-  return `<picture${cls}><source media="(max-width:600px)" srcset="${s}" width="${w}" height="${h}">${img(g.src, g.alt, eager)}</picture>`;
+  return `<picture${cls ? ` class="${cls}"` : ''}><source media="(max-width:600px)" srcset="${s}" width="${w}" height="${h}">${img(g.src, g.alt, eager)}</picture>`;
 };
 /* And one that also has a version for dark mode. Only the one on screen is downloaded. */
 const dayAndNight = (g, eager) => g.night
-  ? picture(g, false, ' class="if-light"') + picture({ ...g, ...g.night }, eager, ' class="if-dark"')
+  ? picture(g, false, 'if-light') + picture({ ...g, ...g.night }, eager, 'if-dark')
   : picture(g, eager);
 /* A plain link to the image, so it still works without JavaScript. With it, the picture opens on the page with
    these words next to it. The alt text is for people who can't see the picture, so it's never shown as words. */
@@ -62,10 +62,12 @@ const zoom = (g, cls = '', eager = false, over = '') =>
   `<a class="zoom${cls}" href="${asset((g.night || g).src)}"${g.night ? ` data-day="${asset(g.src)}"` : ''} ${g.label ? `data-label="${esc(g.label)}" ` : ''}${g.caption ? `data-caption="${esc(g.caption)}" ` : ''}${g.part ? 'data-part ' : ''}aria-label="Enlarge: ${esc(g.alt)}">${dayAndNight(g, eager)}${over}</a>`;
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
-/* A short silent loop. It plays when it's on screen and motion is allowed. */
+/* A short silent loop. It plays when it's on screen and motion is allowed. If there's one for dark mode, it's the
+   one that's here, and the line after it puts in the other one in light mode before anything is drawn. */
 const clip = g => {
-  const [w, h] = size(asset(g.poster));
-  return `<div class="phone"><video data-clip muted loop playsinline preload="none" width="${w}" height="${h}" poster="${asset(g.poster)}"${g.still ? ` data-still="${asset(g.still)}"` : ''} aria-label="${esc(g.alt)}"><source src="${asset(g.video)}" type="video/mp4"></video></div>`;
+  const now = g.night || g, files = v => [v.video, v.poster, v.still || v.poster].map(asset).join(' ');
+  const [w, h] = size(asset(now.poster));
+  return `<div class="phone"><video data-clip muted loop playsinline preload="none" width="${w}" height="${h}" src="${asset(now.video)}" poster="${asset(now.poster)}"${now.still ? ` data-still="${asset(now.still)}"` : ''}${g.night ? ` data-day="${files(g)}" data-night="${files(g.night)}"` : ''} aria-label="${esc(g.alt)}"></video>${g.night ? `<script>{const v=document.currentScript.previousElementSibling;if(document.documentElement.dataset.theme==='light')[v.src,v.poster,v.dataset.still]=v.dataset.day.split(' ')}</script>` : ''}</div>`;
 };
 const clipToggle = '<button type="button" class="clip-toggle" hidden>Pause</button>';
 const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? clipToggle : ''}</figure>`;
@@ -82,6 +84,21 @@ const screenFigure = g => `<figure class="screen-figure">${g.live ? `<div class=
    number, so the blocks are only there to be looked at. */
 const results = r => `<figure class="results"><figcaption>${esc(r.title)}</figcaption><dl style="--of:${r.of}">${r.rows.map(row => `<div${row.best ? ' class="is-best"' : ''}><dt>${esc(row.k)}</dt><dd><span class="blocks" style="--v:${row.v}" aria-hidden="true"></span><span class="count">${row.v} of ${r.of}</span></dd></div>`).join('')}</dl><p>${words(r.note)}</p></figure>`;
 
+/* Hear Celio's card. The words, the recordings, and when each line starts all come from the demo on this site, so they
+   always match it. js/project-console.js plays it, and opens the demo over the picture so its words light up. */
+const voice = v => {
+  const app = asset(v.app), folder = path.dirname(app);
+  const { COPY, TIMES } = vm.runInNewContext(fs.readFileSync(path.join(root, folder, 'content.js'), 'utf8') + ';({ COPY, TIMES })');
+  const file = lang => `${folder}/audio/${lang}-card.mp3`, clock = s => `0:${String(Math.round(s)).padStart(2, '0')}`;
+  const { intro, care, thanks } = COPY.en;
+  return `<div class="voice stage" data-app="${app}"><div class="voice-pick"><h3>${words(v.title)}</h3><div class="voice-keys" role="group" aria-label="${esc(v.title)}" hidden>${v.languages.map(lang => `<button type="button" aria-pressed="false" data-lang="${lang}" data-src="${file(lang)}" data-starts="${TIMES[lang].card.w.map(line => line[0]).join(' ')}"><i aria-hidden="true"></i><span lang="${lang}">${esc(COPY[lang].name)}</span><small aria-hidden="true">${clock(TIMES[lang].card.d)}</small></button>`).join('')}</div><audio controls preload="none" src="${file(v.languages[0])}"></audio></div>
+<div class="phone has-island">${dayAndNight(v)}</div>
+<div class="voice-words"><h3>In English</h3><ol role="list">${[...intro, ...care, thanks].map(line => `<li>${esc(line)}</li>`).join('')}</ol><p>${words(v.note)}</p></div></div>`;
+};
+
+/* Celio's plate. The words on it are two pictures of lettering, so the rings can turn past each other. */
+const plate = v => `<div class="plate" role="img" aria-label="${esc(v.alt)}"><span>${v.rings.map(r => `<i style="-webkit-mask-image:url(${asset(r)});mask-image:url(${asset(r)})"></i>`).join('')}</span>${fs.readFileSync(path.join(root, asset(v.logo)), 'utf8').trim()}</div>`;
+
 /* On a phone, two screens or more become a row you flip through (js/reader.js). These are its keys. */
 const rowKeys = v => v.length < 2 ? '' : `<div class="row-keys"><button type="button" aria-label="The screen before">${ARROW}</button><span aria-hidden="true">${v.map(() => '<i></i>').join('')}</span><button type="button" aria-label="The next screen">${ARROW}</button></div>`;
 const ARROW = '<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M3 1l7 5-7 5z" fill="currentColor"/></svg>';
@@ -90,6 +107,7 @@ const ARROW = '<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true
 const parts = {
   decisions: v => `<div class="decisions">${v.map(d => `<div><h3>${words(d.title)}</h3><p>${words(d.desc)}</p></div>`).join('')}</div>`,
   results,
+  voice,
   phones: v => `${rowKeys(v)}<div class="phones stage">${v.map(phoneFigure).join('')}</div>`,
   screensIntro: v => `<p class="gallery-intro">${words(v)}</p>`,
   screens: v => `${rowKeys(v)}<div class="article-gallery">${v.map(screenFigure).join('')}</div>`,
@@ -121,8 +139,12 @@ const film = item => {
 
 function hero(item) {
   // The phones at the top are screens from further down the page, and that's where their words are.
-  const again = g => ({ ...item.chapters.flatMap(c => c.phones || []).find(one => one.src === g.src), ...g });
-  if (item.heroPhones) return `<figure class="phone-lineup${item.heroArt ? ' has-art' : ''}"><div class="stage">${item.heroArt ? img(item.heroArt.src, item.heroArt.alt, true, 'hero-art') : ''}${item.heroPhones.map(again).map(g => zoom(g, phoneClass(g), true)).join('')}</div><figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  const again = g => ({ ...item.chapters.flatMap(c => c.phones || []).find(one => one.src && one.src === g.src), ...g });
+  if (item.heroPhones) {
+    const phones = item.heroPhones.map(again).map(g => g.video ? clip(g) : zoom(g, phoneClass(g), true));
+    if (item.heroPlate) phones.splice(1, 0, plate(item.heroPlate));
+    return `<figure class="phone-lineup${item.heroPlate ? ' has-plate' : ''}"><div class="stage">${phones.join('')}</div>${item.heroPhones.some(g => g.video) ? clipToggle : ''}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
+  }
   if (item.heroScene) return `<figure class="article-hero">${item.heroScene.map(g => zoom({ alt: item.heroAlt, caption: item.heroCaption, part: !!g.small, ...g }, ` if-${g.mode}`, g.mode === 'dark')).join('')}<figcaption>${esc(item.heroCaption)}</figcaption></figure>`;
   if (item.heroVideo) return film(item);
   if (item.hero) return `<figure class="article-hero">${zoom({ src: item.hero, alt: item.heroAlt, caption: item.heroCaption }, '', true)}${item.heroCaption ? `<figcaption>${esc(item.heroCaption)}</figcaption>` : ''}</figure>`;
@@ -172,7 +194,7 @@ ${hero(item)}
 <dl class="article-meta">${item.meta.map(m => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>
 <div class="article-chapters">${item.chapters.map(chapter).join('\n')}</div>
 <p class="article-stack"><strong>Made with</strong> ${esc(item.stack.join(', '))}</p>
-<nav class="article-next" aria-label="More case studies"><a class="next-project" href="${next.caseStudyUrl}"><span class="next-text"><span>Next case study</span><strong>${esc(next.title)}</strong><span>${esc(next.short)}</span></span>${img(next.thumb, '')}</a><a class="console-button" href="index.html#work">← All case studies</a></nav>
+<nav class="article-next" aria-label="More case studies"><a class="next-project" data-project="${esc(next.id)}" href="${next.caseStudyUrl}"><span class="next-text"><span>Next case study</span><strong>${esc(next.title)}</strong><span>${esc(next.short)}</span></span>${img(next.thumb, '')}</a><a class="console-button" href="index.html#work">← All case studies</a></nav>
 ${siteFooter}</main>
 ${chapterLights(item)}
 ${readerKeys(item)}
