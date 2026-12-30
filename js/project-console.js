@@ -7,6 +7,61 @@ const onNight = (change) => {
 };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+// The title screen lights up when the page loads, and under the pointer. When it was opened from the console,
+// its name is already on the way there, and the light brings in the rest.
+(() => {
+  const top = document.querySelector('.article-heading');
+  const screen = light.pixels(top.querySelector('.pixels'), document.querySelector('.project-article'));
+  const start = (opened) => {
+    if (document.documentElement.classList.contains('is-reader')) return;
+    const parts = [...top.children].slice(1).filter((part) => !opened || !part.matches('h1'));
+    screen.wave(0, screen.height() / 2, [...parts, ...document.querySelectorAll('.article-meta>div')]);
+  };
+  if ('onpagereveal' in window) addEventListener('pagereveal', (e) => start(!!e.viewTransition), { once: true });
+  else start(false);
+})();
+
+// The lights next to the page are its chapters. Each one fills up while you read it.
+(() => {
+  const links = [...document.querySelectorAll('.chapter-lights a')], chapters = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let waiting = false;
+  const draw = () => {
+    waiting = false;
+    const boxes = chapters.map((chapter) => chapter.getBoundingClientRect());
+    const here = boxes.filter((box) => box.top < innerHeight / 2).length - 1;
+    links.forEach((a, i) => {
+      a.style.setProperty('--done', Math.max(0, Math.min(1, (innerHeight * 0.7 - boxes[i].top) / boxes[i].height)));
+      if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  const redraw = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', redraw, { passive: true });
+  addEventListener('resize', redraw);
+  new ResizeObserver(redraw).observe(chapters[0].parentElement);
+  // Going to a chapter is still the same page, so Back leaves it.
+  links.forEach((a, i) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const heading = chapters[i].querySelector('h2');
+    history.replaceState(history.state, '', a.hash);
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    chapters[i].scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+  }));
+})();
+
+// Test results count up when they come into view. It runs by itself and not with the scroll, so nobody stops
+// halfway and reads the wrong number.
+if (!calm) {
+  const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    seen.unobserve(target);
+    const many = getComputedStyle(target).getPropertyValue('--v');
+    target.animate([{ '--v': 0 }, { '--v': many }], { duration: 300 + many * 26, delay: 240, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' });
+  }));
+  document.querySelectorAll('.blocks').forEach((blocks) => seen.observe(blocks));
+}
+
 // Click a screenshot to see it larger. A native dialog keeps focus inside,
 // closes on Escape, and puts focus back on the image that opened it.
 (() => {
@@ -15,29 +70,42 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const box = document.createElement('dialog');
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged screenshot');
-  box.innerHTML = '<button type="button" class="console-button">Close</button><div class="lightbox-scroll"><img alt=""></div><p></p>';
+  box.innerHTML = '<button type="button" class="console-button">Close</button><div class="lightbox-scroll"><img alt=""></div><p><strong></strong><span></span></p>';
   document.body.append(box);
   const [close, scroll, caption] = box.children;
   const img = scroll.firstElementChild;
-  close.addEventListener('click', () => box.close());
-  box.addEventListener('click', e => { if (e.target === box || e.target === scroll) box.close(); });
+  // It grows out of its place on the page, and goes back there.
+  let place = null;
+  const carry = (from, to, change) => light.turn('zoom', change, { larger: [from, () => to] });
+  const shut = () => { if (box.open) carry(img, place, () => box.close()); };
+  close.addEventListener('click', shut);
+  box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  box.addEventListener('click', e => { if (e.target === box || e.target === scroll) shut(); });
   links.forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const small = a.querySelector('img');
     // On a phone, a wide scene only shows its middle. The whole one opens there too.
     const isPart = 'part' in a.dataset && matchMedia(a.querySelector('source').media).matches;
-    img.onload = () => scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0);
+    const start = () => { box.scrollTo(0, 0); scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0); };
+    img.onload = start;
     img.src = !isNight() && a.dataset.day || a.href;
     img.alt = small.alt;
     img.width = small.getAttribute('width');
     img.height = small.getAttribute('height');
     box.classList.toggle('is-phone', a.classList.contains('phone'));
     box.classList.toggle('is-scene', isPart);
-    caption.textContent = a.dataset.caption;
-    box.showModal();
-    box.style.setProperty('--words', `${caption.offsetHeight}px`); // the picture gets the room its caption leaves
-    scroll.scrollTo(0, 0);
+    const [label, words] = caption.children;
+    label.textContent = a.dataset.label || '';
+    words.textContent = a.dataset.caption || '';
+    place = [...a.querySelectorAll('img')].find(one => one.offsetWidth);
+    box.style.setProperty('--shape', small.getAttribute('width') / small.getAttribute('height'));
+    box.style.setProperty('--was', `${place.offsetWidth}px`);
+    carry(place, img, () => {
+      box.showModal();
+      box.style.setProperty('--words', `${caption.offsetHeight}px`);
+      start();
+    });
   }));
 })();
 

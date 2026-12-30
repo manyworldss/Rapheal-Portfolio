@@ -1,11 +1,14 @@
 /* Case study pages. One template for all of them, built by scripts/build-project-pages.js. */
-.project-article{max-width:1160px;margin:auto;padding:clamp(30px,5vw,60px) clamp(18px,5vw,60px) 20px}
+.project-article{max-width:1160px;margin:auto;padding:clamp(18px,2.6vw,36px) clamp(18px,5vw,60px) 20px}
 
-.article-heading h1{font-size:clamp(44px,8vw,96px);line-height:1.05;letter-spacing:-.04em;font-weight:500;margin:14px 0 18px;text-wrap:balance}
-.article-lede{font-size:clamp(18px,2vw,23px);max-width:58ch;line-height:1.6;color:var(--text-muted);text-wrap:pretty}
-.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
-.article-heading{margin-bottom:40px}
-.article-heading .console-label{letter-spacing:.02em;font-size:13px;color:var(--text-muted)}
+/* The title screen: the console, with the name of what's loaded. */
+.article-top{margin-bottom:clamp(24px,3vw,40px)}
+.article-heading{height:100%;border-width:8px;padding:18px clamp(18px,3.5vw,48px) 34px}
+.article-heading .lcd-status{margin:0;padding-bottom:9px;letter-spacing:.02em}
+.article-heading h1{margin:clamp(24px,3vw,38px) 0 16px;font-family:var(--font-mono);font-size:clamp(40px,5.2vw,68px);font-weight:500;letter-spacing:-.04em;line-height:1;color:var(--screen-ink);text-wrap:balance}
+.article-lede{max-width:52ch;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--screen-muted);text-wrap:pretty}
+.article-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.article-actions .start-button{margin:0}
 
 figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-muted);max-width:68ch;text-wrap:pretty}
 .one-word{white-space:nowrap}
@@ -54,8 +57,23 @@ figcaption{padding:14px 0 0;font-size:15px;line-height:1.55;color:var(--text-mut
 .article-meta dd{text-wrap:balance}
 dt{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
 dd{font-size:16px;line-height:1.5}
+/* Where there's room, the facts are on the title screen too. */
+@media(min-width:900px){
+  .project-article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%)}
+  .project-article>*{grid-column:1/-1;min-width:0}
+  .article-top{grid-row:1}
+  .article-heading>:is(h1,.article-lede,.article-actions){margin-right:calc(43% + 20px)}
+  .project-article .article-meta{grid-row:1;grid-column:2;align-self:center;position:relative;display:block;margin:0;padding:66px calc(26px + clamp(18px,3.5vw,48px)) calc(24px + clamp(24px,3vw,40px)) 0;pointer-events:none}
+  .article-meta>div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:baseline;padding:9px 0;border-color:color-mix(in srgb,var(--screen-ink) 24%,transparent)}
+  .article-meta>div:first-child{border:0}
+  .article-meta :is(dt,dd){margin:0;pointer-events:auto}
+  .article-meta dt{color:var(--screen-muted)}
+  .article-meta dd{font-size:15px;line-height:1.45;color:var(--screen-ink);text-wrap:pretty}
+}
 
-.article-chapters>section{border-top:1px solid var(--border);padding:44px 0 52px}
+.article-chapters>section{position:relative;border-top:1px solid var(--border);padding:44px 0 52px;scroll-margin-top:50px}
+.article-chapters>section::after{content:'';position:absolute;top:-2.5px;left:0;width:22px;height:4px;border-radius:2px;background:var(--signal);box-shadow:var(--lit)}
+.article-chapters h2:focus{outline:none}
 .chapter-text{max-width:70ch}
 .article-chapters h2{font-size:clamp(26px,3vw,32px);letter-spacing:-.03em;line-height:1.2;font-weight:500;margin:0 0 16px;text-wrap:balance}
 .article-chapters .chapter-text p,.article-chapters li{font-size:17px;line-height:1.75;color:var(--text);text-wrap:pretty}
@@ -63,6 +81,24 @@ dd{font-size:16px;line-height:1.5}
 .article-chapters ul{padding-left:20px;list-style:square}
 .article-chapters li{margin-bottom:10px;padding-left:4px}
 .article-chapters li::marker{color:var(--accent)}
+
+/* A light for every chapter, next to the page. */
+.chapter-lights{display:none}
+@media(min-width:1180px) and (min-height:500px){
+  .chapter-lights{position:fixed;z-index:10;top:50%;left:max(8px,50% - 632px);display:block;translate:0 -50%;padding:10px 0;border-radius:12px 12px 26px 12px}
+  .chapter-lights ol{margin:0;padding:0;list-style:none}
+  .chapter-lights a{position:relative;display:flex;align-items:center;gap:14px;height:30px;padding:0 20px 0 12px;font-size:15px;line-height:1.2;color:var(--shell-ink)}
+  .chapter-lights i{flex:none;width:22px;height:4px;overflow:hidden;border-radius:2px;background:color-mix(in srgb,var(--text-strong) 26%,var(--bg))}
+  .chapter-lights i::before{content:'';display:block;height:100%;background:var(--signal);transform:scaleX(var(--done,0));transform-origin:0 0}
+  [data-theme="light"] .chapter-lights i{background:var(--bezel);box-shadow:0 0 0 1px var(--bezel)}
+  .chapter-lights span{opacity:0;white-space:nowrap;translate:-6px;transition:opacity .15s,translate .3s var(--ease-out)}
+  .chapter-lights::before{content:'';position:absolute;z-index:-1;inset:0;border:2px solid var(--shell-edge);border-radius:inherit;background:var(--shell);box-shadow:0 5px 0 var(--console-shadow);clip-path:inset(0 100% 0 0 round 12px);opacity:0;transition:clip-path .3s var(--ease-out),opacity .12s}
+  .chapter-lights:is(:hover,:focus-within)::before{clip-path:inset(-10px);opacity:1}
+  .chapter-lights:is(:hover,:focus-within) span{opacity:1;translate:none}
+  .chapter-lights:not(:hover,:focus-within) ol{width:52px;overflow:hidden}
+  .chapter-lights a:hover,.chapter-lights [aria-current] span{font-weight:600}
+  .chapter-lights a:focus-visible{outline:2px solid var(--shell-ink);outline-offset:-3px;border-radius:8px}
+}
 
 /* Decisions: a plain ruled list, so the titles can be scanned on their own. */
 .decisions{margin-top:26px}
@@ -78,12 +114,7 @@ dd{font-size:16px;line-height:1.5}
   .chapter-body{margin-top:3px}
 }
 
-/* Phone screens stand on a stage in the project's own color. */
-.project-article{--stage:#1c2a63;--stage-ink:#fff}
-[data-project="prox"]{--stage:#bfe39a;--stage-ink:#003120}
-[data-project="runa"]{--stage:#43306b}
-[data-project="celio"]{--stage:#c9e0d8;--stage-ink:#10332b}
-[data-project="megs-creations"]{--stage:#eeb4aa;--stage-ink:#3d1f1b}
+/* Phone screens stand on a stage in the project's own color (tokens/console.css). */
 .stage{background:var(--stage);color:var(--stage-ink);border-radius:7px 7px 28px 7px}
 .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:40px clamp(24px,4.5vw,64px);margin-top:38px;padding:clamp(26px,4.5vw,56px)}
 .phone-figure{flex:0 1 300px;min-width:min(100%,220px);margin:0}
@@ -129,6 +160,9 @@ dd{font-size:16px;line-height:1.5}
 .blocks{--lit:var(--border-strong);flex:none;width:min(480px,100% - 86px);width:round(down,min(480px,100% - 86px),var(--of)*1px);height:18px;
   background:linear-gradient(90deg,var(--lit) calc(100%*var(--v)/var(--of)),var(--bg-inset) 0);
   -webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--of) - 2px),#0000 0 calc(100%/var(--of)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--of) - 2px),#0000 0 calc(100%/var(--of)))}
+/* The blocks come on one after another (js/project-console.js), so a part of one never shows. */
+@property --v{syntax:'<number>';inherits:true;initial-value:0}
+@supports(width:round(down,1px,1px)){.blocks{background-image:linear-gradient(90deg,var(--lit) calc(100%*round(down,var(--v),1)/var(--of)),var(--bg-inset) 0)}}
 .results .is-best .blocks{--lit:var(--accent)}
 .results .is-best dt,.results .is-best .count{font-weight:500;color:var(--text-strong)}
 .results>p{margin:18px 0 0;max-width:62ch;font-size:15px;line-height:1.55;color:var(--text-muted);text-wrap:pretty}
@@ -152,7 +186,7 @@ dd{font-size:16px;line-height:1.5}
 .zoom{cursor:zoom-in}
 
 .gallery-intro{margin-top:38px;padding:26px max(0px,100% - 70ch) 0 0;border-top:1px solid var(--border);font-size:17px;line-height:1.65;color:var(--text);text-wrap:pretty}
-.gallery-intro+.article-gallery{margin-top:26px}
+.gallery-intro~.article-gallery{margin-top:26px}
 
 /* A screenshot that plays by itself. The real page lies over it, scaled to fit, and lets every click through. */
 .live{position:relative;isolation:isolate}
@@ -191,23 +225,137 @@ dd{font-size:16px;line-height:1.5}
 .next-text{display:grid;align-content:center;gap:4px;padding:24px clamp(20px,3vw,36px);font-size:16px;line-height:1.5;color:var(--text-muted)}
 .next-text strong{font-size:clamp(28px,3.6vw,42px);font-weight:500;letter-spacing:-.04em;line-height:1.1;color:var(--text-strong)}
 .next-project:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.next-project img{align-self:center;width:100%;height:auto}
+.next-project img{align-self:center;width:100%;height:auto;transition:transform .6s var(--ease-out)}
+.next-project:hover img{transform:scale(1.025)}
 .project-article .console-button{display:inline-flex;align-items:center;text-decoration:none}
 
-.lightbox{margin:auto;max-width:min(96vw,1500px);max-height:96dvh;padding:14px;border:1px solid var(--border-strong);background:var(--bg-raised);color:var(--text)}
-.lightbox::backdrop{background:#08090ae6}
-.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;justify-items:center}
-.lightbox .console-button{justify-self:end}
-.lightbox-scroll{overflow:auto;max-width:100%;min-height:0}
-.lightbox.is-phone .lightbox-scroll{padding:1px}
-.lightbox img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96dvh - 100px - var(--words,70px))}
-.lightbox.is-phone img{border-radius:14.8%/6.8%;box-shadow:0 0 0 1px var(--border)}
+/* A picture, opened. It has the whole window, and it's always larger than it was on the page. If all of it fits
+   that way (`--fit`), all of it shows. If not, it gets a quarter wider, or as wide as the window, and you scroll.
+   js/project-console.js gives its shape (`--shape`), how wide it was (`--was`), and how tall its words are. */
+.lightbox{--room:calc(100dvh - 104px - var(--words,46px));width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 24px 24px;border:0;background:var(--bg);color:var(--text);overflow:hidden auto;overscroll-behavior:contain}
+.lightbox::backdrop{background:var(--bg)}
+@media(pointer:coarse){html:has(.lightbox[open]){overflow:hidden}}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(min-content,1fr) auto;row-gap:12px;justify-items:center}
+.lightbox .console-button{position:sticky;top:12px;z-index:1;justify-self:end;margin:12px 0 0}
+.lightbox-scroll{align-self:center;display:grid;justify-items:center;width:100%}
+.lightbox img{--fit:calc(var(--room)*var(--shape,1));--large:max(var(--fit),min(var(--was,0px)*1.25,(var(--was,0px)*1.04 - var(--fit))*999));display:block;width:min(100%,1600px,var(--large));max-width:none;height:auto}
+.lightbox:not(.is-phone) img{outline:1px solid var(--border)}
+.lightbox.is-phone img{width:var(--large);border-radius:14.8%/6.8%;box-shadow:0 0 0 1px var(--border)}
 .lightbox p{margin:0;max-width:70ch;font-size:15px;line-height:1.5}
+.lightbox strong:not(:empty){display:block;margin-bottom:4px;font-weight:600;color:var(--text-strong)}
+/* A phone is as tall as the window, and its words go next to it. */
+@media(min-width:701px) and (min-aspect-ratio:1/1){
+  .lightbox.is-phone{--room:calc(100dvh - 48px);padding-top:24px}
+  .lightbox.is-phone[open]{grid-template:minmax(min-content,1fr)/1fr auto 1fr;column-gap:36px}
+  .lightbox.is-phone :is(.console-button,.lightbox-scroll,p){grid-row:1}
+  .lightbox.is-phone .lightbox-scroll{grid-column:2;width:auto}
+  .lightbox.is-phone .console-button{grid-column:3;align-self:start;margin:0;top:0}
+  .lightbox.is-phone p{grid-column:3;place-self:end start;max-width:min(24em,100%);padding-bottom:28px;font-size:17px;text-wrap:pretty}
+}
 
 @media(max-width:700px){
   .next-project{grid-template-columns:1fr}.next-project img{order:-1}
   /* On a phone, let wide screenshots open full size so they can be panned. */
-  .lightbox:not(.is-phone) img{max-width:none;max-height:none;width:1100px}
-  .lightbox.is-scene img{width:auto;max-height:calc(96dvh - 200px)}
+  .lightbox{padding:0 14px 14px;overflow:hidden}
+  .lightbox p{display:none} /* They're on the page, right next to it. */
+  .lightbox[open]{grid-template-rows:auto minmax(0,1fr) auto}
+  .lightbox-scroll{display:block;justify-items:start;overflow:auto;overscroll-behavior:contain;width:auto;max-width:100%;max-height:100%}
+  .lightbox:not(.is-phone) img{width:1100px}
+  .lightbox.is-scene img{width:auto;height:var(--room)}
 }
+
+/* ---- On a phone, a case study is played on the console ----
+   One chapter is on the screen at a time, and js/reader.js puts `.is-here` on what belongs to it. The strip
+   with A and B stays under it. The glass is what makes the page look like a screen: a frame that lets
+   every tap through, and the pixels that light up when a chapter loads. */
+.reader-glass,.reader-keys,.row-keys{display:none}
+@media screen{
+.is-reader{--foot:84px;--side:22px;--phone:clamp(196px,(100svh - 226px)*.462,262px);background:var(--shell)}
+.is-reader body{background:var(--bg)}
+.is-reader:not([data-chapter]) .project-article>:not(.article-top,.article-hero,.phone-lineup,.article-meta),
+.is-reader[data-chapter] :is(.project-article>:not(.article-chapters),.article-chapters>section):not(.is-here){display:none}
+.is-reader .project-article{min-height:calc(100svh - 54px);padding:26px var(--side) calc(var(--foot) + 26px);touch-action:pan-y pinch-zoom}
+.is-reader :is(main,main a,main button){scroll-margin-top:70px}
+.is-reader h2[tabindex]:focus{outline:none}
+.is-reader .reader-glass{position:fixed;z-index:19;inset:58px 8px calc(var(--foot) + 4px);display:block;overflow:hidden;border-radius:10px 10px 38px 10px;box-shadow:0 0 0 4px var(--bezel),0 0 0 70px var(--shell);pointer-events:none}
+.reader-glass .pixels{background:none}
+
+.is-reader .reader-keys{position:fixed;z-index:20;inset:auto 0 0;display:flex;align-items:center;height:var(--foot);padding:0 134px 0 18px;background:var(--shell);color:var(--shell-ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.reader-keys::after{content:'';position:absolute;top:100%;left:0;right:0;height:120px;background:inherit}
+.reader-at{flex:1;min-width:0;padding-top:6px}
+.reader-at p{margin:0;font-size:15px;font-weight:500;line-height:1.22;text-wrap:balance}
+.reader-at p i{display:inline-block;width:9px;height:11px;margin-left:8px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.has-more .reader-at p i{width:11px;height:9px;clip-path:polygon(0 0,100% 0,50% 100%);animation:nudge 1.1s steps(1) infinite}
+@keyframes nudge{50%{transform:translateY(2px)}}
+.reader-lights{display:flex;align-items:center;gap:4px;height:44px;margin:-8px 0;cursor:pointer;touch-action:none}
+.reader-lights i{flex:1;height:7px;overflow:hidden;border-radius:2px;background:var(--bezel);border:1px solid var(--bezel)}
+.reader-lights i::before{content:'';display:block;height:100%;border-radius:1px;background:var(--signal);transform:scaleX(var(--done,0));transform-origin:0 0;transition:transform .2s var(--ease-out)}
+.reader-lights:focus-visible{outline:2px solid currentColor;outline-offset:0;border-radius:4px}
+.reader-keys .round-keys{right:16px;top:20px;gap:10px}
+.reader-keys .round-keys button{width:48px;height:48px;font-size:17px;box-shadow:0 4px 0 #9c3208,inset 0 2px 0 #ffffff4d;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.reader-keys .round-keys button:active{translate:0 3px;box-shadow:0 1px 0 #9c3208,inset 0 2px 0 #ffffff26}
+.reader-keys .round-keys button:focus-visible{outline:3px solid var(--shell-ink);outline-offset:3px}
+
+.is-reader .article-top{margin:-26px calc(-1*var(--side)) 24px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.is-reader .article-top::after{display:none}
+.is-reader .article-heading{padding:22px var(--side) 24px;border:0;border-radius:0;box-shadow:none}
+.is-reader .article-heading .lcd-status{letter-spacing:0}
+.is-reader .article-heading .lcd-status{padding:0;border:0}
+.is-reader .article-heading h1{margin:10px 0 12px}
+.is-reader .article-lede{font-size:17px;line-height:1.5}
+.is-reader .article-actions{margin-top:18px}
+.is-reader :is(.article-hero,.phone-lineup){margin-bottom:24px}
+.is-reader .film-bar{padding-bottom:0}
+.is-reader .film figcaption{padding-top:4px}
+.is-reader .article-meta{grid-template-columns:1fr 1fr;gap:14px 20px;padding:0}
+.is-reader .article-meta>div{padding-top:10px}
+.is-reader dt{margin-bottom:3px}
+.is-reader dd{font-size:15px;line-height:1.4}
+.is-reader .article-chapters>section{padding:0;border:0}
+.is-reader .article-chapters>section::after{display:none}
+.is-reader .article-chapters :is(.chapter-text p,li),.is-reader .decisions p{font-size:17px;line-height:1.6}
+.is-reader .decisions>div{padding:16px 0}
+.is-reader .article-stack{margin-top:32px;padding:18px 0 22px;font-size:15px}
+.is-reader .article-next .console-button,.is-reader .site-footer{display:none}
+
+/* The stage goes from edge to edge, and a phone on it fits the screen. */
+.is-reader .stage{margin-inline:calc(-1*var(--side));border-radius:0}
+.is-reader .phones{margin-top:26px;padding:24px var(--side) 28px}
+.is-reader .phone-figure{flex:0 0 100%}
+.is-reader .phone-figure .phone{width:var(--phone);margin-inline:auto}
+.is-reader .phone-figure figcaption{padding-top:18px}
+.is-reader .phone-lineup .stage{padding:24px var(--side)}
+.is-reader .phone-lineup .stage:has(>.phone:nth-child(3)):not(:has(>.hero-art)) .phone{flex-basis:var(--phone)}
+
+.is-reader .row-keys{display:flex;align-items:center;justify-content:space-between;height:48px;margin:26px calc(-1*var(--side)) 0;padding:0 8px;color:var(--text-strong)}
+.is-reader .row-keys:has(+.stage){background:var(--stage);color:var(--stage-ink)}
+.row-keys button{display:grid;place-items:center;width:48px;height:48px;color:inherit}
+.row-keys button:first-child svg{rotate:180deg}
+.row-keys [aria-disabled="true"]{opacity:.35}
+.row-keys button:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+.row-keys span{display:flex;gap:9px}
+.row-keys i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,currentColor 38%,transparent);transition:background .2s,transform .2s}
+.row-keys .is-on{background:currentColor;transform:scale(1.25)}
+.is-reader .row-keys+*{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:0;margin-block:0;padding-inline:0;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.is-reader .row-keys+.stage{padding-top:4px}
+.is-reader .row-keys+*::-webkit-scrollbar{display:none}
+.is-reader .row-keys+*>:is(.phone-figure,.screen-figure):nth-child(n){box-sizing:border-box;flex:0 0 100%;min-width:0;margin:0;padding-inline:var(--side);scroll-snap-align:start;scroll-snap-stop:always}
+.is-reader .row-keys+.article-gallery{margin-inline:calc(-1*var(--side))}
+.is-reader .screen-figure:has(.notes) figcaption{font-size:16px}
+}
+/* ---- While you scroll ----
+   A chapter's light comes on when you get to it, and runs along the line above it (tokens/console.css).
+   Phones come up out of the page with their screens turning on. A browser that can't tie these to the
+   scroll shows everything as it ends up. */
+@supports(animation-timeline:view()){
+@media screen and (min-width:601px) and (prefers-reduced-motion:no-preference){
+  .article-chapters>section::after{animation:lampOn linear both;animation-timeline:view();animation-range:cover 8% cover 30%}
+  .phone-figure .phone{animation:standUp linear both;animation-timeline:view();animation-range:entry 0% entry 62%}
+  .phone-figure:nth-child(2) .phone{animation-range:entry 9% entry 74%}
+  .phone-figure:nth-child(3) .phone{animation-range:entry 18% entry 86%}
+  .screen-figure>:first-child{animation:comeUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+}}
+@keyframes lampOn{0%,45%{background:var(--border-strong);box-shadow:none}70%{background:#fff;box-shadow:0 0 22px 5px var(--signal)}}
+@keyframes standUp{from{transform:translateY(110px);filter:brightness(.25)}}
+@keyframes comeUp{from{transform:translateY(64px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

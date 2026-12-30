@@ -17,11 +17,11 @@ const root = path.resolve(__dirname, '..');
 const R = f => fs.readFileSync(path.join(root, f), 'utf8');
 
 const TITLE = 'Rapheal Suber: UX Engineer and Product Designer';
-const DESCRIPTION = 'Rapheal Suber designs and builds products around how people actually work. UX engineering, product design and human factors.';
+const DESCRIPTION = 'I’m a UX engineer and product designer. I learn how people work, then I design and build around that.';
 
 // ---- CSS: combine tokens + base, with one font import at the top ----
 const css = `@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');\n\n`
-  + ['colors', 'typography', 'spacing', 'motion', 'base', 'console'].map(n => R(`tokens/${n}.css`)).join('\n\n')
+  + ['colors', 'typography', 'spacing', 'motion', 'base', 'console', 'phone'].map(n => R(`tokens/${n}.css`)).join('\n\n')
       .replace(/@import\s+url\([^)]+\);/g, '');
 
 // ---- The home page only needs the shelf fields, not the full case studies ----
@@ -30,7 +30,7 @@ const shelf = work.map(({ id, code, title, status, disciplines, short, blurb, th
   ({ id, code, title, status, disciplines, short, blurb, thumb: asset(thumb), caseStudyUrl }));
 
 // ---- JSX: compile every source file together, in one scope ----
-const sources = ['site', 'helpers', 'sections', 'currently', 'app'].map(n => R(`ui_kits/portfolio/${n}.jsx`));
+const sources = ['site', 'helpers', 'phone', 'sections', 'covers', 'currently', 'app'].map(n => R(`ui_kits/portfolio/${n}.jsx`));
 const compile = records => Babel.transform(
   `(() => {\nconst WORK = ${JSON.stringify(records)};\nwindow.WORK = WORK;\n${sources.join('\n')}\n})();`,
   { presets: ['react'], compact: true, comments: false }).code;
@@ -50,6 +50,9 @@ function makeHtml(records) {
 <meta name="description" content="${DESCRIPTION}">
 <meta name="theme-color" content="${PAGE_COLOR}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/home-screen.png">
+<meta name="apple-mobile-web-app-title" content="Rapheal Suber">
+<link rel="expect" href="#ready" blocking="render">
 
 <!-- Social sharing -->
 <meta property="og:type" content="website">
@@ -73,6 +76,7 @@ function makeHtml(records) {
   (function(){ var t; try { t = localStorage.getItem('rs-mode'); } catch(e){}
     document.documentElement.dataset.theme = (t === 'light') ? 'light' : 'dark'; })();
 </script>
+<script src="js/light.js"></script>
 <style>
 ${css}
 html, body { background: var(--bg); }
@@ -88,6 +92,7 @@ html, body { background: var(--bg); }
 <script>
 ${code}
 </script>
+<i id="ready" hidden></i>
 </body>
 </html>
 `;
@@ -125,3 +130,12 @@ for (const file of ['index.html', ...pages]) {
   }
 }
 if (missing.size) { console.error('MISSING FILES:\n  ' + [...missing].join('\n  ')); process.exitCode = 1; }
+
+// ---- Say which titles on the Currently shelf have no picture yet ----
+// They work without one: the screen shows a drawing for a film, a series, a book or a record instead.
+const currently = R('ui_kits/portfolio/currently.jsx'), titles = [...currently.matchAll(/\{ t: (['"])(.+?)\1/g)].map((m) => m[2]);
+const coverOf = new Function(R('ui_kits/portfolio/covers.jsx').match(/^const coverOf = .*$/m)[0] + ' return coverOf;')();
+const bare = titles.map((t) => coverOf({ t })).filter((file) => !fs.existsSync(path.join(root, file)));
+if (bare.length) console.log('No picture yet for the shelf:\n  ' + bare.join('\n  '));
+const lost = [...currently.matchAll(/^  (['"])(.+?)\1: \[/gm)].map((m) => m[2]).filter((t) => !titles.includes(t));
+if (lost.length) console.log('A clip for something that isn’t on the shelf: ' + lost.join(', '));

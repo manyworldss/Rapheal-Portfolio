@@ -37,19 +37,19 @@ const WORK = [
     id: 'birk',
     code: 'CS-01',
     title: 'Birk Metrics',
-    status: 'Internal tool',
+    status: 'Contract / In use',
     disciplines: ['UX Engineering', 'Human Factors', 'Internal Tools'],
     thumb: '../../assets/work/cards/birk.webp',
     caseStudyUrl: 'birk.html',
     short: 'Audit prep for an aerospace team',
-    blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
+    blurb: 'A tool that gets the quality team at Birk Aerosystems ready for audits. It reads their own logs, so nobody has to rebuild the numbers by hand.',
     tryUrl: 'demo/birk/index.html',
     heroVideo: '../../assets/work/birk/demo.mp4',
     heroPoster: '../../assets/work/birk/demo-poster.webp',
     heroNight: { video: '../../assets/work/birk/demo-night.mp4', poster: '../../assets/work/birk/demo-poster-night.webp' },
     // Where each part of the film starts, in seconds
     heroParts: [[0, 'Read the logs'], [9.9, 'Sort the outliers'], [39.8, 'Check and close'], [53.9, 'See the year'], [60.6, 'Make the audit PDF']],
-    heroCaption: 'One month in Birk Metrics, start to finish. It’s 70 seconds long and has no sound. I built the first version fast, so I redesigned the screens for this page. The steps are the same ones the team uses. Every customer, supplier, and row is made up, and real company data stays on company computers.',
+    heroCaption: 'One month in Birk Metrics, start to finish. It’s 70 seconds long and has no sound. I redesigned the screens for this page, but the steps are the same ones the team uses. All of the data is made up.',
     meta: [
       { k: 'Role', v: 'Software Engineer (Contract)' },
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
@@ -63,45 +63,44 @@ const WORK = [
         title: 'Problem',
         body: [
           'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data. They did it in Excel files shared by about 30 people, and audit prep took an estimated 90 to 120 team hours a week.',
-          'Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.',
+          'Supplier names were spelled several different ways, and quantities used different units. The team was often still working on it the day before an audit, and they weren’t always ready.',
         ],
       },
       {
         title: 'Constraints',
         body: [[
           'There were no developers on staff, so there could be nothing to install, no server, and no terminal commands.',
-          'The shipping and returns logs had to stay read only. The tool never changes them.',
-          'California and Florida each had their own logs and rules, and one site’s files could never be used for the other.',
-          'Anything the rules couldn’t sort had to go to a person with a plain reason. The tool doesn’t guess.',
+          'The shipping and returns logs had to stay read only.',
+          'California and Florida each had their own logs and rules, and the two could never mix.',
         ]],
       },
       {
         title: 'Approach',
         body: [
-          'I interviewed and surveyed the staff who would use it to learn where the process broke down, then designed the tool around those problems. I worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
+          'I interviewed and surveyed the staff who’d use it to find out where the process broke down, and designed the tool around that. I worked with the CFO and the Lead Mechanical Engineer to decide what to build. I built it with Claude one feature at a time, and tested each one before moving on.',
           'Birk Metrics is a single file that opens in Edge. It reads the two logs, matches supplier names, sorts out quantities, and works out customer and supplier delivery and quality for each month. When the months are closed, the Audit PDF page turns them into a report for the auditors.',
         ],
       },
       {
-        title: 'Three decisions that mattered',
+        title: 'Three big decisions',
         decisions: [
-          { title: 'A person makes the final call', desc: 'Rows the rules can’t sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed.' },
-          { title: 'Two sites, kept apart', desc: 'Files are checked before every save, so one site’s data never lands in the other’s.' },
-          { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a manager guide, and plain messages explain what to do next.' },
+          { title: 'A person makes the final call', desc: 'When the tool can’t sort a row, it says why, suggests a fix, and leaves it to the team. Every change can be undone until the month closes.' },
+          { title: 'It checks before it saves', desc: 'One site’s data never ends up in the other’s files.' },
+          { title: 'It had to work after I left', desc: 'A guided tour, a manager guide, and plain messages say what to do next, so the team doesn’t need me around.' },
         ],
-        screensIntro: 'The pictures below are the prototype itself, each one showing a step. To try it, use the button at the top.',
+        screensIntro: 'Each picture is the real prototype playing one step. You can try it yourself with the button at the top.',
         screens: [
           {
             src: '../../assets/work/birk/outliers.webp', small: '../../assets/work/birk/outliers-phone.webp',
             night: { src: '../../assets/work/birk/outliers-night.webp', small: '../../assets/work/birk/outliers-phone-night.webp' },
             live: 'demo/birk/index.html?picture=outliers',
             alt: 'The Outliers step in Birk Metrics. A bar shows how November’s 163 rows were counted, and a list holds the ones that need a person. The open one asks who ORION ANODIZE is, with three rows from the log, a suggested fix, and what that fix would change.',
-            caption: 'Sorting the outliers. An outlier is a row the tool can’t count for sure, like a name it doesn’t know or a missing date. It never guesses, so a person decides each one.',
+            caption: 'Sorting the outliers. That’s any row the tool can’t count for sure, like a name it doesn’t know or a missing date.',
             notes: [
               { text: 'The exact rows from the log, with the problem marked. Nobody has to go looking for them in Excel.', at: [43.5, 53.4], lit: [44.7, 44.3, 96.3, 62.5], small: { at: [4.1, 27.6], lit: [6.7, 19, 93.3, 36.3] } },
               { text: 'A suggested fix, with the reasons for it in plain words.', at: [43.5, 65.8], lit: [44.8, 62.6, 69.9, 85.9], small: { at: [4.1, 39.5], lit: [6.9, 36.4, 93.1, 53.7] } },
               { text: 'What the fix would change, shown before anyone picks it.', at: [97.5, 69.9], lit: [68.7, 62.6, 96.3, 85.9], small: { at: [95.9, 59.4], lit: [6.9, 52.3, 93.1, 74.5] } },
-              { text: 'The choices. Skipping is safe, and anything picked here can be undone until the month closes.', at: [43.5, 89.1], lit: [44.7, 86.2, 96.3, 92], small: { at: [4.1, 83.4], lit: [6.7, 74.8, 93.3, 92] } },
+              { text: 'The choices. Skipping one is always safe.', at: [43.5, 89.1], lit: [44.7, 86.2, 96.3, 92], small: { at: [4.1, 83.4], lit: [6.7, 74.8, 93.3, 92] } },
             ],
           },
           {
@@ -145,15 +144,14 @@ const WORK = [
       {
         title: 'Outcome',
         body: [
-          'Birk Metrics replaced the shared Excel files, and staff run it themselves at both the California and Florida sites. Audit prep went from an estimated 90 to 120 team hours a week to a couple of hours.',
-          'It reads a full log in seconds, and the team reviews every correction before a month is closed. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
+          'Birk Metrics replaced the shared Excel files, and staff run it themselves at both sites. It reads a full log in seconds, and audit prep is down to a couple of hours a week.',
+          'I also ran small training sessions to introduce coworkers to Claude. We focused on giving it good context, using documents and photos, and checking the results.',
         ],
       },
       {
         title: 'What I learned',
         body: [
-          'At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it during testing, worked through the fix, and tested it live in the app. Building quickly isn’t the same as building carefully, so I finish and test one thing before starting the next.',
-          'I also kept asking what would happen after I left. The team wouldn’t have a developer, so the tool needed plain instructions, clear messages when something goes wrong, and an interface they could rely on.',
+          'At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it in testing, worked through the fix, and tested it live in the app. Now I finish and test one thing before I start the next.',
         ],
       },
     ],
@@ -197,12 +195,12 @@ const WORK = [
         title: 'I couldn’t make it shorter',
         body: [
           'The prices have to be real, and they have to be local, so there was no way around the wait. The app also runs on Capacitor, and I worked with the developers to keep the designs within what it handles well.',
-          'So the real question was how to handle those five minutes without losing the person on the other side of them.',
+          'So I had to find a way to keep people around for those five minutes.',
         ],
       },
       {
         title: 'Two ways to handle it',
-        body: ['We surveyed users, and I designed two approaches to the same wait. We built both so the team could make an informed choice.'],
+        body: ['We surveyed users, and I designed two versions of the wait. We built both so the team could compare them.'],
         phones: [
           { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent, two of four stores finished, and a button to get a notification when your deals are ready.', label: 'Tell the truth', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
           { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. A ticket shows number 107, with an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
@@ -211,8 +209,8 @@ const WORK = [
       {
         title: 'The honest one shipped',
         body: [
-          'The company went with the honest version, and I think that was the right call. It’s upfront with people from the first screen, and it gives them their time back. You can put the phone down and go do something else.',
-          'The exclusive version came with a referral built in, which was appealing for growth. The team can still test it later.',
+          'The company went with the honest version, and I think that was the right call. You know what’s going on from the first screen, and you can put the phone down and go do something else.',
+          'The exclusive version had a referral built in, which was appealing for growth. The team can still test it later.',
         ],
         phones: [
           { video: '../../assets/work/prox/wait.mp4', poster: '../../assets/work/prox/wait-poster.jpg', still: '../../assets/work/prox/honest-wait.webp', alt: 'The Prox wait, sped up. Four stores are checked off one at a time as the percentage climbs, then the deals appear.', caption: 'The wait in my prototype, sped up. Each store checks off as its prices come in, and it ends on your deals.' },
@@ -233,14 +231,14 @@ const WORK = [
         phones: [
           { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Four picked stores sit in a group at the top, with more to choose from and a search field.', label: 'Your stores', caption: 'Most people shop at three or four stores, so it had to be quick to scan.' },
           { src: '../../assets/work/prox/food-prefs.webp', alt: 'Prox food preferences. Optional dietary needs as small chips, then a grid of twelve categories with four picked.', label: 'What you buy', caption: 'Dietary needs are optional. The categories you pick decide which deals come first.' },
-          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'The end of the wait is the start of the app.' },
+          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'Three baskets are ready, so you can start shopping right away.' },
         ],
       },
       {
         title: 'What I’d test next',
         body: [
-          'I’d put both waits in front of new users and look past sign ups, at how many people come back for their deals.',
-          'I’d also sit with a few people while they wait and ask what they think the app is doing. If they can’t tell me, the screen isn’t as honest as I think it is.',
+          'I’d test both waits with new users and count how many people come back for their deals.',
+          'I’d also sit with a few people while they wait and ask what they think the app is doing. If they can’t tell me, the screen still needs work.',
         ],
       },
     ],
@@ -257,9 +255,9 @@ const WORK = [
     caseStudyUrl: 'runa.html',
     repoUrl: 'https://github.com/manyworldss/Runa-OS',
     short: 'My iPhone app, now in TestFlight',
-    blurb: 'An iPhone app that helps you remember what you’d forget, and finds time to do it. I lead the idea, the research, and the design, and I build it with Claude.',
+    blurb: 'An iPhone app that helps you remember what you’d forget, and finds time to do it.',
     meta: [
-      { k: 'Role', v: 'Idea, research, design, and build' },
+      { k: 'Role', v: 'Idea, research, and design. I build it with Claude.' },
       { k: 'Status', v: 'In TestFlight with 10 testers' },
       { k: 'Platform', v: 'iPhone' },
       { k: 'Privacy', v: 'No account, no ads, no tracking' },
@@ -280,7 +278,7 @@ const WORK = [
       },
       {
         title: 'The research behind it',
-        body: ['Runa is also my research project in human factors. I log every decision and what it rests on: a study, feedback, my own life, or a guess.'],
+        body: ['Runa is also my research project in human factors. I log every decision and what it’s based on: a study, feedback, my own life, or a guess.'],
         phones: [
           { video: '../../assets/work/runa/plan.mp4', poster: '../../assets/work/runa/plan-poster.webp', alt: 'A film of Runa. Today asks about a gift for Maya’s birthday, and one tap gives it a time. Then Week opens, and four more to-dos each get a time.', label: 'From a birthday to a plan', caption: 'One tap gives the gift a time. Then Runa lays out the rest of the list. The waits are cut short.' },
         ],
@@ -298,7 +296,7 @@ const WORK = [
         body: ['Runa finds a time for every open to-do and lays them out across your week. It’s only a draft, and nothing goes on your calendar until you tap.'],
         phones: [
           { src: '../../assets/work/runa/week-heavy.webp', alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is.', label: 'The heavy day, early', caption: 'Your to-dos count along with your calendar.' },
-          { src: '../../assets/work/runa/runway-draft.webp', alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'A draft until you tap', caption: 'The x takes one off, and the note says nothing is on your calendar yet.' },
+          { src: '../../assets/work/runa/runway-draft.webp', alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'The draft', caption: 'The x takes one off, and one tap adds the rest.' },
           { src: '../../assets/work/runa/not-now.webp', alt: 'The choices under Not now in Runa: Just 30 minutes, Another time, Ask me tomorrow, and I’m good, drop it.', label: '“Not now” is fine', caption: '“I’m good, drop it” covers both already did it and not doing it, so nobody has to explain.' },
         ],
       },
@@ -309,7 +307,7 @@ const WORK = [
           'Now Apple’s AI, the one that runs on the phone, reads what you said, and code takes out anything you didn’t say. You still check the list before it’s added, and you can tap a name to fix it.',
         ],
         phones: [
-          { video: '../../assets/work/runa/say.mp4', poster: '../../assets/work/runa/say-poster.webp', still: '../../assets/work/runa/say-still.webp', alt: 'A film of Runa listening. Each to-do shows up as it’s said, then Runa says it got three things, and one tap adds them all.', label: 'Say the whole list', caption: 'Each to-do it understands becomes a star. Then you check the list and add it.' },
+          { video: '../../assets/work/runa/say.mp4', poster: '../../assets/work/runa/say-poster.webp', still: '../../assets/work/runa/say-still.webp', alt: 'A film of Runa listening. Each to-do shows up as it’s said, then Runa says it got three things, and one tap adds them all.', label: 'Say the whole list', caption: 'Each to-do it understands becomes a star.' },
         ],
         results: {
           title: '30 new lists, sorted three ways',
@@ -323,7 +321,7 @@ const WORK = [
         },
         decisions: [
           { title: 'Neither one is good alone', desc: 'The AI understands how people talk, but it makes things up. Code can’t follow a ramble, but it can always tell if you said a word.' },
-          { title: 'Examples end up in the answer', desc: 'The first instructions had three sample lists, and “do laundry” showed up for people who never said it. A small model needs the rule, not a sample.' },
+          { title: 'Examples end up in the answer', desc: 'The first instructions had three sample lists, and “do laundry” showed up for people who never said it. A small model does better with a rule than with a sample.' },
           { title: 'AI can add, but it can’t overrule', desc: 'It read “Team standup” as a deadline, so three ordinary days said heavy. People stop listening to a warning that’s often wrong (Breznitz, 1984), so now the plain meaning of a title wins.' },
         ],
       },
@@ -339,7 +337,7 @@ const WORK = [
       },
       {
         title: 'What changed once people used it',
-        body: ['The first three came from living with Runa myself. The last two came from testers.'],
+        body: ['The first three came from using Runa myself. The last two came from testers.'],
         phones: [
           { src: '../../assets/work/runa/before.webp', island: true, alt: 'An earlier Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'Before', caption: 'You slid your finger along the arc to read your day.' },
           { src: '../../assets/work/runa/now.webp', alt: 'Today in Runa now. The top card suggests groceries at 7 PM, and the day’s events are listed under it.', label: 'Now', caption: 'The same suggestion, with your day right under it.' },
@@ -356,8 +354,8 @@ const WORK = [
         title: 'What I don’t know yet',
         body: [
           'My testers haven’t tried the almanac look yet, or the AI that reads a spoken list, so I don’t know what they’ll think of either.',
-          'The voice test used made up lists. A computer’s voice read 35 of them out loud and Runa got 27 right, but a quiet room isn’t a kitchen. Real people talking comes next.',
-          'Ten people is enough to show me what’s confusing, but not enough to show that Runa works. So I’m going to ask how often it brought up something they’d forgotten. My bar is 6 in 10 saying it happened at least once.',
+          'The voice test used made up lists. A computer’s voice read 35 of them out loud and Runa got 27 right. Next I need to try it with real people talking.',
+          'Ten people can show me what’s confusing, but that’s not enough to say Runa works. So I’m going to ask how often it brought up something they’d forgotten. My bar is 6 in 10 saying it happened at least once.',
         ],
       },
     ],
@@ -404,17 +402,17 @@ const WORK = [
         title: 'The therapist stays in charge',
         body: [
           'A score places someone in a band and Reach suggests programs that fit. The therapist picks the pathway, and every program is a starting point they can change.',
-          'Reach also flags anyone whose home exercise drops below 60 percent. It’s a prompt to take a look, and what to do about it is up to the therapist.',
+          'Reach also flags anyone whose home exercise drops below 60 percent. What to do about it is up to the therapist.',
         ],
         screens: [
-          { src: '../../assets/work/reach/programs.webp', alt: 'The Programs and pathways page. Three severity bands across the top, four pathways to choose from, and the patients in that band.', caption: 'Programs: the latest score sets the band, and the therapist chooses the pathway that fits the patient’s goal.' },
+          { src: '../../assets/work/reach/programs.webp', alt: 'The Programs and pathways page. Three severity bands across the top, four pathways to choose from, and the patients in that band.', caption: 'Programs, by band and pathway.' },
         ],
       },
       {
         title: 'Where it stands',
         body: [
-          'Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients. The live demo runs only on made up patients.',
-          'It also showed me where my role ends. I can design the workflow. The clinical judgment has to come from clinicians.',
+          'Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients.',
+          'It also showed me where my part ends. I can design the workflow, but the clinical judgment has to come from clinicians.',
         ],
       },
     ],
@@ -430,7 +428,7 @@ const WORK = [
     thumb: '../../assets/work/cards/celio.webp',
     caseStudyUrl: 'celio.html',
     short: 'The app I decided not to release',
-    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it in TestFlight, and decided not to release it.',
+    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I tested it in TestFlight and decided not to release it.',
     heroArt: { src: '../../assets/work/celio/plate.webp', alt: 'The plate from Celio’s opening screen, drawn with the words yes, no, and unsure in five languages.' },
     heroPhones: [
       { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca, with a button to listen to it out loud.' },
@@ -456,7 +454,7 @@ const WORK = [
         title: 'A card, then a conversation',
         body: ['You hand over your phone with a card in their language. Then they can answer short questions with three big buttons: yes, no, or unsure. That last one matters, because a guess can make someone sick.'],
         phones: [
-          { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca. It explains celiac disease, asks for help understanding the ingredients and how the food is prepared, and has a Listen aloud button.', label: 'Explain', caption: 'The card is in their language. It can also be read out loud.' },
+          { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca. It explains celiac disease, asks for help understanding the ingredients and how the food is prepared, and has a Listen aloud button.', label: 'Explain', caption: 'It can also be read out loud.' },
           { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for staff in Spanish, Does this dish contain gluten ingredients, with three large answers: Sí, No, and No estoy seguro.', label: 'Understand the answer', caption: 'One question at a time, in both languages, with room to say they aren’t sure.' },
         ],
       },
@@ -474,13 +472,13 @@ const WORK = [
         title: 'Why I didn’t release it',
         body: [
           'I ran a beta in TestFlight and used the feedback to refine it. Then I stopped. Someone would be relying on Celio at a restaurant table, and one wrong word could make them sick. That’s a serious liability.',
-          'Celio also deals with people’s health, so I had concerns about privacy and HIPAA. I never released it publicly.',
+          'Celio also deals with people’s health, so I had concerns about privacy and HIPAA.',
           'Deciding not to ship was harder than building it, and I still think it was the right call.',
         ],
       },
       {
         title: 'What I took from it',
-        body: ['I spent a lot of time exploring what Celio could become. It got better when I stopped trying to build a whole travel app and focused on one conversation between two people.'],
+        body: ['Celio got better when I stopped trying to build a whole travel app and focused on one conversation between two people.'],
       },
     ],
     stack: ['Swift', 'SwiftUI'],
@@ -494,15 +492,15 @@ const WORK = [
     thumb: '../../assets/work/cards/megs-creations.webp',
     caseStudyUrl: 'megs-creations.html',
     short: 'A shop for a potter who outgrew Instagram',
-    blurb: 'I designed and built a pottery shop where you can buy a piece that’s ready made, or mock up your own and send it to the person who’ll make it.',
+    blurb: 'An online pottery shop where you can buy a piece that’s ready made, or mock up your own and send it to the person who’ll make it.',
     hero: '../../assets/work/megs-creations/shop.webp',
     heroAlt: 'The top of Meg’s Creations. A mug, bowl, planter, plate and vase sit on a shelf inside a scalloped pink frame, with two buttons: Shop ready made and Make it custom.',
-    heroCaption: 'The first screen. The pots here are stand ins until Meg’s own photos go in.',
+    heroCaption: 'The first screen, with sample pots for now.',
     meta: [
       { k: 'Role', v: 'UX Engineer, design and build' },
       { k: 'Client', v: 'Meg’s Creations, handmade pottery' },
       { k: 'Year', v: '2026' },
-      { k: 'Status', v: 'Shop and custom requests built. Photos and payments come next.' },
+      { k: 'Status', v: 'In progress. Photos and payments come next.' },
     ],
     chapters: [
       {
@@ -558,8 +556,7 @@ const WORK = [
       {
         title: 'Where it stands',
         body: [
-          'Meg has one place to send people now, and custom requests reach her already organized.',
-          'There’s still work to do. The pots, prices and sale on these screens are samples until her photos go in, and checkout stops before payment.',
+          'Meg has one place to send people now. There’s still work to do, though. The pots, prices, and sale are samples until her photos go in, and checkout stops before payment.',
         ],
       },
     ],
