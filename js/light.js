@@ -173,7 +173,8 @@ const light = (() => {
   const carry = (e, other) => {
     unname();
     if (!e.viewTransition) return;
-    if (calm.matches) { e.viewTransition.skipTransition(); return; }
+    // Not for someone who asked for less motion, and not on the way to a demo, which doesn't take part.
+    if (calm.matches || /\/demo\//.test(other)) { e.viewTransition.skipTransition(); return; }
     during('open', e.viewTransition);
     const shell = !root.matches('.is-reader,:has(.is-console)') && [...document.querySelectorAll('.handheld,.screen-shell')].find(inView);
     const [picture, title] = partsOf(projectOf(other));
