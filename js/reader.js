@@ -39,7 +39,7 @@
 
   /* What A does now. It shows whatever isn't all on the screen yet: the rest of this part, the next screen in a
      row, then what's under it. When there's nothing left, it goes to the next chapter. */
-  const parts = '.article-top,.article-hero,.phone-lineup,.article-meta,.chapter-text,.voice,.row-keys,.phones,.decisions>div,.results,.gallery-intro,.screen-figure,.article-stack,.next-project';
+  const parts = '.article-top,.article-hero,.phone-lineup,.article-meta,.chapter-text,.voice,.row-keys,.phones,.change,.decisions>div,.results,.gallery-intro,.screen-figure,.article-stack,.next-project';
   const step = () => {
     const top = bar.getBoundingClientRect().bottom + 4, bottom = keys.getBoundingClientRect().top - 4;
     const found = chapters[at].flatMap((part) => (part.matches(parts) ? [part] : [...part.querySelectorAll(parts)]));

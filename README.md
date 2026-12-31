@@ -61,6 +61,8 @@ A screenshot can also have a `night` version for dark mode, and a `live` page th
 
 A chapter can have `looks`: the same screen in a few themes, side by side. Their films play together under one Pause button, so make them the same length. The Runa record is the example.
 
+When a design changes, use `changes`: the old screen next to the new one, and why it changed. The old one is always marked “Old design” and faded, so nobody takes it for the current one. If a screen didn't ship, say so with a `tag`, like the Prox record does. After every update to an app, go through its pictures here and look for any that are out of date.
+
 ## Adding to the shelf
 
 Add the title to `SHELF` in `currently.jsx`. To make it a daily pick too, add it to `FEATURED` with a note.
@@ -73,7 +75,7 @@ To let people play it, add a line to `CLIP_OF`. For a film or a show, that's the
 
 - Birk Metrics: captured from `demo/birk/`, a redesigned version of the tool with the same steps and a made up log. Every customer, supplier, and row is fictional. Never add real company data. The four pictures on its page are the prototype itself, and `demo/birk/picture.js` says what each one plays. The screenshots and the film each come in day and night. `demo/birk/CREDITS.md` lists the fonts and icons it uses.
 - Prox: captured from `demo/prox/`, a newer looking version of my onboarding prototype with the same flow and made up data. The older one is `demo/prox-onboarding-demo.html`. `demo/prox/CREDITS.md` lists the pictures, icons, and font it uses.
-- Runa: real screens from the newest build, in light and dark, taken in the iPhone simulator with a made up week. The films are recordings from the same place, with the waits cut short and the end faded into the start. The first two of the three Today screens are from older builds. I drew the camera cutout on the still pictures, and set the clock on “The card” to 7:30, the moment it shows.
+- Runa: real screens from the newest build, in light and dark, taken in the iPhone simulator with a made up week. The films are recordings from the same place, with the waits cut short and the end faded into the start. The two marked “Old design” (`old-arc.webp` and `old-card.webp`) are from older builds. I drew the camera cutout on the still pictures, and set the clock on `old-card.webp` to 7:30, the moment it shows.
 - Reach: the live prototype, with synthetic patients.
 - Celio: real screens from the app, in light and dark. Its own build takes them in the iPhone simulator. The films are screen recordings from the same place, cut shorter. The dark one of the questions is made of three screenshots. `demo/celio/` is a playable copy of the app for the web, with its own guide and story, and the “Hear the card” part of the case study plays inside it. AI made the voice and the translations, so the page has to keep saying that. `demo/celio/CREDITS.md` lists the fonts it uses.
 - The shelf: small gray versions of the real posters and covers, from The Movie Database, Wikipedia, and Open Library. They belong to the people who made them, and each title links to where you can find it. The middle of My Beautiful Dark Twisted Fantasy is in larger pixels because the painting shows nudity.

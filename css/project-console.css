@@ -140,6 +140,42 @@ dd{font-size:16px;line-height:1.5}
 .phone-figure figcaption{padding:20px 4px 0;color:color-mix(in srgb,var(--stage-ink) 88%,var(--stage))}
 .phone-figure strong{display:block;font-size:18px;font-weight:500;line-height:1.35;color:var(--stage-ink);margin-bottom:4px}
 .stage .zoom:focus-visible{outline-color:var(--stage-ink)}
+/* Which version of a screen it is. The light is on over the one that's used, and off over the one that isn't.
+   `--off` is how far off it is, so the light and the screen can go off together. */
+@property --off{syntax:'<number>';inherits:true;initial-value:0}
+.is-off{--off:1}
+.tag{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;font-weight:500;line-height:1.3;color:inherit}
+.tag i{--on:calc(1 - var(--off,0));flex:none;width:26px;height:6px;border-radius:2px;background:color-mix(in srgb,var(--signal) calc(var(--on)*100%),#5d5f63);box-shadow:0 0 0 2px #070807,0 0 14px 3px rgb(204 255 51/calc(var(--on)*.35))}
+.phone-figure .tag{margin:0 2px 16px}
+
+/* An old design, why it changed, and the new one. The line runs from one to the other. */
+.changes{margin-top:38px;padding:clamp(26px,4.5vw,56px)}
+.change{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,58fr);column-gap:6%;align-items:start;max-width:560px;margin-inline:auto}
+.change+.change{margin-top:44px;padding-top:44px;border-top:1px solid color-mix(in srgb,var(--stage-ink) 26%,transparent)}
+.change h3{grid-column:1/-1;margin:0 0 20px;font-size:clamp(22px,2.6vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--stage-ink);text-wrap:balance}
+.change .phone-figure{grid-area:2/2;min-width:0;max-width:none}
+.change .is-off{grid-column:1}
+.change .phone-figure img{filter:brightness(calc(1 - var(--off)*.86))}
+.change .is-off img{filter:grayscale(calc(var(--off)*.75)) brightness(calc(1 - var(--off)*.24)) contrast(calc(1 - var(--off)*.2))}
+.change .is-off .phone:is(:hover,:focus-visible) img{filter:none}
+.change>p{grid-column:1/-1;margin:24px 0 0;font-size:17px;line-height:1.6;color:color-mix(in srgb,var(--stage-ink) 92%,var(--stage));text-wrap:pretty}
+.change-arrow{grid-area:2/2;justify-self:start;position:relative;width:9px;height:11px;margin:6px 0 0 -17px}
+.change-arrow::after{content:'';position:absolute;right:0;top:50%;width:9px;height:11px;translate:0 -50%;background:var(--stage-ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+@media(max-width:600px){
+  .change .tag{gap:7px;margin:0 0 12px;font-size:clamp(14px,3.9vw,15px)}
+  .change .tag i{width:16px}
+  .change-arrow{margin:4px 0 0 -15px}
+}
+@media(min-width:1000px){
+  .change{grid-template:76px auto 1fr/25.4% minmax(0,1fr) 31%;column-gap:5.2%;max-width:none}
+  .change .phone-figure{grid-area:1/3/4}
+  .change .is-off{grid-column:1}
+  .change h3{grid-area:2/2;margin:0}
+  .change>p{grid-area:3/2;margin-top:16px}
+  .change-arrow{grid-area:1/2;justify-self:stretch;width:auto;height:2px;margin:10px 0 0;background:color-mix(in srgb,var(--stage-ink) 42%,transparent)}
+  /* The light, on its way over */
+  .change-arrow::before{content:'';position:absolute;inset:-2px 9px -2px 0;background:linear-gradient(var(--signal) 0 0) right/26px 100% no-repeat;border-radius:3px;opacity:0}
+}
 /* The opening shot. Every phone shows its whole screen. */
 .phone-lineup{margin:0 0 45px}
 .phone-lineup .stage{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4.4vw,56px);padding:clamp(24px,4.2vw,48px) clamp(16px,3vw,44px)}
@@ -167,7 +203,7 @@ dd{font-size:16px;line-height:1.5}
 .clip-toggle{display:block;margin:12px 4px 0;padding:0 16px;min-width:82px;min-height:44px;border:1px solid color-mix(in srgb,var(--stage-ink) 60%,transparent);color:var(--stage-ink);font-family:var(--font-mono);font-size:13px}
 .clip-toggle[hidden]{display:none}
 .clip-toggle:hover{background:color-mix(in srgb,var(--stage-ink) 12%,transparent)}
-:is(.phones,.looks)+.decisions{margin-top:40px}
+:is(.phones,.looks,.changes)+.decisions{margin-top:40px}
 
 /* Hear Celio's card. Every language is its own play button, like the sound test in an old game. The phone shows what
    staff read, and the English next to it says what it means. */
@@ -308,22 +344,26 @@ dd{font-size:16px;line-height:1.5}
 .lightbox:not(.is-phone) img{outline:1px solid var(--border)}
 .lightbox.is-phone img{width:var(--large);border-radius:14.8%/6.8%;box-shadow:0 0 0 1px var(--border)}
 .lightbox p{margin:0;max-width:70ch;font-size:15px;line-height:1.5}
+.lightbox .tag{margin-bottom:8px;font-size:17px;color:var(--text-strong)}
+.lightbox .tag[hidden]{display:none}
 .lightbox strong:not(:empty){display:block;margin-bottom:4px;font-weight:600;color:var(--text-strong)}
 /* A phone is as tall as the window, and its words go next to it. */
 @media(min-width:701px) and (min-aspect-ratio:1/1){
   .lightbox.is-phone{--room:calc(100dvh - 48px);padding-top:24px}
   .lightbox.is-phone[open]{grid-template:minmax(min-content,1fr)/1fr auto 1fr;column-gap:36px}
-  .lightbox.is-phone :is(.console-button,.lightbox-scroll,p){grid-row:1}
+  .lightbox.is-phone>*{grid-row:1}
   .lightbox.is-phone .lightbox-scroll{grid-column:2;width:auto}
   .lightbox.is-phone .console-button{grid-column:3;align-self:start;margin:0;top:0}
-  .lightbox.is-phone p{grid-column:3;place-self:end start;max-width:min(24em,100%);padding-bottom:28px;font-size:17px;text-wrap:pretty}
+  .lightbox-words{padding-bottom:28px}
+  .lightbox.is-phone .lightbox-words{grid-column:3;place-self:end start;max-width:min(24em,100%)}
+  .lightbox.is-phone p{font-size:17px;text-wrap:pretty}
 }
 
 @media(max-width:700px){
   .next-project{grid-template-columns:1fr}.next-project img{order:-1}
   /* On a phone, let wide screenshots open full size so they can be panned. */
   .lightbox{padding:0 14px 14px;overflow:hidden}
-  .lightbox p{display:none} /* They're on the page, right next to it. */
+  .lightbox p:not(.tag){display:none} /* They're on the page, right next to it. */
   .lightbox[open]{grid-template-rows:auto minmax(0,1fr) auto}
   .lightbox-scroll{display:block;justify-items:start;overflow:auto;overscroll-behavior:contain;width:auto;max-width:100%;max-height:100%}
   .lightbox:not(.is-phone) img{width:1100px}
@@ -389,6 +429,10 @@ dd{font-size:16px;line-height:1.5}
 .is-reader .phones{margin-top:26px;padding:24px var(--side) 28px}
 .is-reader .phone-figure{flex:0 0 100%;max-width:none}
 .is-reader :is(.phone-figure,.voice) .phone{width:var(--phone);margin-inline:auto}
+.is-reader .phones:has(.tag){--phone:clamp(196px,(100svh - 264px)*.462,262px)}
+.is-reader .phones .tag{justify-content:center}
+.is-reader .changes{margin-top:26px;padding:24px var(--side) 28px}
+.is-reader .change .phone{width:auto;padding:clamp(4px,1.6vw,7px)}
 .is-reader .voice{--phone:clamp(196px,(100svh - 340px)*.462,262px);margin-top:22px;padding:20px var(--side) 28px}
 .is-reader .phone-figure figcaption{padding-top:18px}
 .is-reader .phone-lineup .stage{padding:24px var(--side)}
@@ -423,7 +467,15 @@ dd{font-size:16px;line-height:1.5}
   .phone-figure:nth-child(4) .phone{animation-range:entry 24% entry 92%}
   .phone-figure:nth-child(5) .phone{animation-range:entry 30% entry 98%}
   .screen-figure>:first-child{animation:comeUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  .change .phone-figure:nth-child(n) .phone{animation:comeUp linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }}
+/* An old design is lit until you get to it. Then it goes off, and the light goes over to the new one.
+   js/project-console.js says when. Without it, that's how they are from the start. */
+.change.is-waiting .phone-figure{--off:1}
+.change.is-waiting .is-off{--off:0}
+.is-turning .phone-figure{transition:--off .4s .85s var(--ease-out)}
+.is-turning .is-off{transition:--off .3s .25s ease-in}
+.is-turning .change-arrow::before{animation:passOver .5s .42s cubic-bezier(.5,0,.3,1)}
 @media screen and (prefers-reduced-motion:no-preference){
   @property --open{syntax:'<percentage>';inherits:false;initial-value:120%}
   .plate span{-webkit-mask:radial-gradient(closest-side,#000 var(--open),#0000 calc(var(--open) + 12%));mask:radial-gradient(closest-side,#000 var(--open),#0000 calc(var(--open) + 12%));animation:openOut 1.3s .15s cubic-bezier(.3,.7,.2,1) backwards}
@@ -439,4 +491,5 @@ dd{font-size:16px;line-height:1.5}
 @keyframes lampOn{0%,45%{background:var(--border-strong);box-shadow:none}70%{background:#fff;box-shadow:0 0 22px 5px var(--signal)}}
 @keyframes standUp{from{transform:translateY(110px);filter:brightness(.25)}}
 @keyframes comeUp{from{transform:translateY(64px)}}
+@keyframes passOver{0%{transform:translateX(-100%);opacity:0}14%,86%{opacity:1}100%{transform:none;opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}

@@ -61,7 +61,7 @@ const dayAndNight = (g, eager) => g.night
 /* A plain link to the image, so it still works without JavaScript. With it, the picture opens on the page with
    these words next to it. The alt text is for people who can't see the picture, so it's never shown as words. */
 const zoom = (g, cls = '', eager = false, over = '') =>
-  `<a class="zoom${cls}" href="${asset((g.night || g).src)}"${g.night ? ` data-day="${asset(g.src)}"` : ''} ${g.label ? `data-label="${esc(g.label)}" ` : ''}${g.caption ? `data-caption="${esc(g.caption)}" ` : ''}${g.part ? 'data-part ' : ''}aria-label="Enlarge: ${esc(g.alt)}">${dayAndNight(g, eager)}${over}</a>`;
+  `<a class="zoom${cls}" href="${asset((g.night || g).src)}"${g.night ? ` data-day="${asset(g.src)}"` : ''} ${g.tag ? `data-tag="${esc(g.tag)}" ` : ''}${g.off ? 'data-off ' : ''}${g.label ? `data-label="${esc(g.label)}" ` : ''}${g.caption ? `data-caption="${esc(g.caption)}" ` : ''}${g.part ? 'data-part ' : ''}aria-label="Enlarge: ${esc(g.alt)}">${dayAndNight(g, eager)}${over}</a>`;
 
 const phoneClass = g => ' phone' + (g.island ? ' has-island' : '');
 /* A short silent loop. It plays when it's on screen and motion is allowed. When there's one for dark mode too, the
@@ -74,7 +74,9 @@ const clip = g => {
   return `<div class="phone"><video data-clip muted loop playsinline preload="none" ${box} ${own} aria-label="${esc(g.alt)}"></video>${g.night ? pick : ''}</div>`;
 };
 const clipToggle = '<button type="button" class="clip-toggle" hidden>Pause</button>';
-const phoneFigure = g => `<figure class="phone-figure">${g.video ? clip(g) : zoom(g, phoneClass(g))}<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? clipToggle : ''}</figure>`;
+/* When there's more than one version of a screen, a light and a word over it say which one it is. */
+const tag = g => g.tag ? `<p class="tag"><i aria-hidden="true"></i>${esc(g.tag)}</p>` : '';
+const phoneFigure = (g, below = true) => `<figure class="phone-figure${g.off ? ' is-off' : ''}">${tag(g)}${g.video ? clip(g) : zoom(g, phoneClass(g))}${below ? `<figcaption>${g.label ? `<strong>${esc(g.label)}</strong>` : ''}${words(g.caption)}</figcaption>${g.video ? clipToggle : ''}` : ''}</figure>`;
 /* A screenshot can carry numbered notes. The number sits on the picture and again next to its words.
    `at` is where it sits and `lit` is the part it's about (left, top, right, bottom), in percent of the
    picture. Phones get a different picture of the same screen, so they have their own places. */
@@ -112,7 +114,9 @@ const parts = {
   decisions: v => `<div class="decisions">${v.map(d => `<div><h3>${words(d.title)}</h3><p>${words(d.desc)}</p></div>`).join('')}</div>`,
   results,
   voice,
-  phones: v => `${rowKeys(v)}<div class="phones stage">${v.map(phoneFigure).join('')}</div>`,
+  phones: v => `${rowKeys(v)}<div class="phones stage">${v.map(g => phoneFigure(g)).join('')}</div>`,
+  // The old design, why it changed, and the new one.
+  changes: v => `<div class="changes stage">${v.map(c => `<div class="change"><h3>${words(c.title)}</h3>${phoneFigure({ ...c.old, tag: 'Old design', off: true }, false)}<i class="change-arrow" aria-hidden="true"></i>${phoneFigure({ ...c.now, tag: 'New design' }, false)}<p>${words(c.desc)}</p></div>`).join('')}</div>`,
   // The same screen in a few different looks. They play together, so one button is enough.
   looks: v => `<figure class="looks">${rowKeys(v.phones)}<div class="phones stage">${v.phones.map(g => `<figure class="phone-figure">${clip(g)}<figcaption><strong>${esc(g.label)}</strong></figcaption></figure>`).join('')}</div>${clipToggle}<figcaption>${words(v.caption)}</figcaption></figure>`,
   screensIntro: v => `<p class="gallery-intro">${words(v)}</p>`,
