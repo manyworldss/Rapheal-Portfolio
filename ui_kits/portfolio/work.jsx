@@ -12,7 +12,14 @@
                 side. A film has { video, poster, still? } instead of src. `still`
                 is the frame shown when motion is off. `night` is the same thing
                 for dark mode: { src }, or { video, poster, still }. `island: true`
-                draws the camera cutout if the picture doesn't have one.
+                draws the camera cutout if the picture doesn't have one. When
+                there's more than one version, `tag` says which one it is, with
+                a light next to it. `off: true` turns that light off, for the
+                one that isn't used.
+     changes    [{ title, desc, old, now }]  an old design next to the one that
+                replaced it, and why it changed. `old` and `now` are screens
+                like the ones in phones. The old one is always marked and faded,
+                so nobody takes it for the current one.
      voice      { title, app, languages, src, night, alt, note }  a phone that
                 talks. It plays the recordings of a demo on this site and shows
                 that demo on top of the picture (see the Celio record and
@@ -207,8 +214,8 @@ const WORK = [
         title: 'Two ways to handle it',
         body: ['We surveyed users, and I designed two versions of the wait. We built both so the team could compare them.'],
         phones: [
-          { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent, two of four stores finished, and a button to get a notification when your deals are ready.', label: 'Tell the truth', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
-          { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. A ticket shows number 107, with an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
+          { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent, two of four stores finished, and a button to get a notification when your deals are ready.', tag: 'Shipped', label: 'Tell the truth', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
+          { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. A ticket shows number 107, with an option to skip ahead 50 spots by inviting a friend.', tag: 'Didn’t ship', off: true, label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
         ],
       },
       {
@@ -293,15 +300,21 @@ const WORK = [
         ],
       },
       {
-        title: 'Three tries at one screen',
-        body: [
-          'Today is the first screen you see in Runa, and I’ve built it three times.',
-          'The second one looked fine until it was tested on a made up week. At five of seven moments, the first thing it said was “Got a gift yet?”',
-        ],
-        phones: [
-          { src: '../../assets/work/runa/before.webp', island: true, alt: 'The first Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'The arc', caption: 'You slid your finger along it to read your day, and your thumb covered the answer.' },
-          { src: '../../assets/work/runa/card.webp', alt: 'The second Today screen on a Friday morning. A big card says Maya’s birthday is tomorrow and asks: Got a gift yet? The stats midterm at 9 AM is in a list under it.', label: 'The card', caption: 'It’s 7:30 AM and there’s a midterm at 9. It’s asking about a gift.' },
-          { src: '../../assets/work/runa/friday.webp', alt: 'Today now, at the same moment. It says: You’re free until Stats midterm at 9 AM. Study for the stats midterm is still open. Everything else can wait until it’s over.', label: 'The sentences', caption: 'The same morning. Now it’s about the midterm.' },
+        title: 'Feedback changed the first screen',
+        body: ['Today is the first screen you see in Runa. I’m on the third design now, and this is why I dropped the first two.'],
+        changes: [
+          {
+            title: 'Your finger covered it up',
+            desc: 'The first design had a big arc on it. You slid your finger along it to read your day. The feedback was that your finger covers the information up, so there was no point in having it. I took it out. Now it’s a few sentences, and you just read them.',
+            old: { src: '../../assets/work/runa/old-arc.webp', island: true, alt: 'The first design of Runa’s Today screen, which isn’t used anymore. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', caption: 'You slid your finger along the arc to read your day.' },
+            now: { src: '../../assets/work/runa/tuesday-day.webp', night: { src: '../../assets/work/runa/tuesday-night.webp' }, alt: 'Today in Runa now. It says: You’re free until Team standup at 11 AM. Still open for tomorrow: Groceries. 7 PM tonight is free. The other four can wait.', caption: 'Now you just read it. The groceries are due tomorrow, and 7 PM tonight is free.' },
+          },
+          {
+            title: 'It asked about the wrong thing',
+            desc: 'The second design had one big card. Somebody picked up my phone and couldn’t tell why that was the biggest thing on the screen. It was also tested on a made up week, and at five of seven moments the first thing it said was “Got a gift yet?” One of them was 7:30 AM, with a midterm at 9. Now it starts with the midterm.',
+            old: { src: '../../assets/work/runa/old-card.webp', alt: 'The second design of Today, which isn’t used anymore, on a Friday morning. A big card says Maya’s birthday is tomorrow and asks: Got a gift yet? The stats midterm at 9 AM is in a list under it.', caption: 'A midterm in an hour and a half, and it’s asking about a gift.' },
+            now: { src: '../../assets/work/runa/friday-day.webp', night: { src: '../../assets/work/runa/friday-night.webp' }, alt: 'Today now, on the same morning. It says: You’re free until Stats midterm at 9 AM. Study for the stats midterm is still open. Everything else can wait until it’s over.', caption: 'The same morning. The midterm comes first.' },
+          },
         ],
         decisions: [
           { title: 'Rules pick what comes first', desc: 'The AI on the phone picked the right thing 15 times out of 21. Plain rules were right at all eight moments they were tested on, so the rules decide.' },
@@ -339,10 +352,10 @@ const WORK = [
         ],
       },
       {
-        title: 'I started the voice over',
+        title: 'I started over on the voice',
         body: [
           'You can tell Runa what you need to do. Apple’s AI, the one that runs on the phone, works out what you said, and code takes out anything you didn’t say.',
-          'The last version got 65 of 70 made up examples right. Then I used it for a day, and it was always looking for a list. Nearly every example was a list, so the tests never caught it.',
+          'The old version got 65 of 70 made up examples right. Then I used it for a day, and it was always looking for a list. Nearly every example was a list, so the tests never caught it.',
           'So I started over with 60 new ones, mostly one thing each, the way people say it. “Return the shoes. They’re too small.” is one to-do.',
         ],
         phones: [
@@ -357,7 +370,7 @@ const WORK = [
           title: '30 new examples, kept aside until the end',
           of: 30,
           rows: [
-            { k: 'The last version', v: 17 },
+            { k: 'The old version', v: 17 },
             { k: 'The new one', v: 28, best: true },
           ],
           note: 'One only counted if you’d leave every line as it is. The 70 older examples got better too, from 65 right to 69.',
@@ -394,10 +407,9 @@ const WORK = [
         ],
       },
       {
-        title: 'What changed once people used it',
-        body: ['The first two came from somebody who picked up my phone. The next two came from using Runa myself, and the last one came from testers.'],
+        title: 'What else changed once people used it',
+        body: ['The first one came from somebody who picked up my phone. The next two came from using Runa myself, and the last one came from testers.'],
         decisions: [
-          { title: 'It tells you why', desc: 'They couldn’t tell why one to-do was the biggest thing on the screen. I knew it had a deadline, but Runa never said so. Now it gives the reason.' },
           { title: 'Some things have no rush', desc: 'You can say there’s no rush. It stays on your list, and Runa stops bringing it up.' },
           { title: 'No more easy, medium, or hard', desc: 'Every to-do used to ask how hard it was, and a hard hour counted as 1.3 hours. Those numbers were mine, not from a study, so now Runa goes by time.' },
           { title: 'Big work gets split up', desc: 'I gave it one of my own weeks, and my research paper got two of its five hours. Now a big to-do gets several shorter sittings, and that week is one of the app’s automatic tests.' },

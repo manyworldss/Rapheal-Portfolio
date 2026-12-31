@@ -52,16 +52,24 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   }));
 })();
 
-// Test results count up when they come into view. It runs by itself and not with the scroll, so nobody stops
-// halfway and reads the wrong number.
+// Two things run by themselves when they come into view and not with the scroll, so nobody stops halfway and
+// gets the wrong idea. Test results count up, and the light goes from an old design to the new one.
 if (!calm) {
-  const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
-    seen.unobserve(target);
-    const many = getComputedStyle(target).getPropertyValue('--v');
-    target.animate([{ '--v': 0 }, { '--v': many }], { duration: 300 + many * 26, delay: 240, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' });
-  }));
-  document.querySelectorAll('.blocks').forEach((blocks) => seen.observe(blocks));
+  const once = (all, then, rootMargin = '0px') => {
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      seen.unobserve(target);
+      then(target);
+    }), { rootMargin });
+    all.forEach((one) => seen.observe(one));
+  };
+  once(document.querySelectorAll('.blocks'), (blocks) => {
+    const many = getComputedStyle(blocks).getPropertyValue('--v');
+    blocks.animate([{ '--v': 0 }, { '--v': many }], { duration: 300 + many * 26, delay: 240, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' });
+  });
+  const pairs = document.querySelectorAll('.change');
+  pairs.forEach((pair) => pair.classList.add('is-waiting'));
+  once(pairs, (pair) => pair.classList.replace('is-waiting', 'is-turning'), '0px 0px -20%');
 }
 
 // Click a screenshot to see it larger. A native dialog keeps focus inside,
@@ -72,7 +80,7 @@ if (!calm) {
   const box = document.createElement('dialog');
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged screenshot');
-  box.innerHTML = '<button type="button" class="console-button">Close</button><div class="lightbox-scroll"><img alt=""></div><p><strong></strong><span></span></p>';
+  box.innerHTML = '<button type="button" class="console-button">Close</button><div class="lightbox-scroll"><img alt=""></div><div class="lightbox-words"><p class="tag"><i aria-hidden="true"></i><span></span></p><p><strong></strong><span></span></p></div>';
   document.body.append(box);
   const [close, scroll, caption] = box.children;
   const img = scroll.firstElementChild;
@@ -97,7 +105,11 @@ if (!calm) {
     img.height = small.getAttribute('height');
     box.classList.toggle('is-phone', a.classList.contains('phone'));
     box.classList.toggle('is-scene', isPart);
-    const [label, words] = caption.children;
+    // Which version it is, when there's more than one, then what it's called and what it shows
+    const [tag, about] = caption.children, [label, words] = about.children;
+    tag.hidden = !a.dataset.tag;
+    tag.lastChild.textContent = a.dataset.tag || '';
+    caption.classList.toggle('is-off', 'off' in a.dataset);
     label.textContent = a.dataset.label || '';
     words.textContent = a.dataset.caption || '';
     place = [...a.querySelectorAll('img')].find(one => one.offsetWidth);
