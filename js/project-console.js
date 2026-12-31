@@ -294,7 +294,11 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
     figure.classList.toggle('is-playing', !video.paused);
     play.setAttribute('aria-label', video.paused ? (video.ended ? 'Play the film again' : 'Play the film') : 'Pause the film');
   };
-  const start = () => { stopped = false; figure.classList.remove('is-waiting'); video.play().catch(() => {}); };
+  const roll = () => {
+    if (video.duration - video.currentTime < 0.3) video.currentTime = 0; // at the end, so it starts over
+    video.play().catch(() => {});
+  };
+  const start = () => { stopped = false; figure.classList.remove('is-waiting'); roll(); };
   const toggle = () => {
     if (left) { left.moving = !left.moving; stopped = !left.moving; figure.classList.toggle('is-playing', left.moving); } // it does this once the other film is in
     else if (video.paused) start();
@@ -342,7 +346,7 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
       } while (time !== here.time);
       if (left !== here) return;
     }
-    if (here.moving) video.play().catch(() => {});
+    if (here.moving) roll();
     video.style.opacity = '';
     left = null;
     draw();
@@ -438,33 +442,54 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(box);
 })();
 
-// Short silent clips: play on screen, stop off screen, always pausable.
+// Short silent clips: play on screen, stop off screen, always pausable. A row of them can share one button.
+const clips = new Map();
 document.querySelectorAll('video[data-clip]').forEach((video) => {
-  const toggle = video.closest('figure').querySelector('.clip-toggle');
+  let box = video.closest('figure');
+  while (!box.querySelector('.clip-toggle')) box = box.parentElement;
+  const toggle = box.querySelector('.clip-toggle');
+  clips.set(toggle, [...(clips.get(toggle) || []), video]);
+});
+clips.forEach((videos, toggle) => {
   let wanted = !calm;
-  const label = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; };
-  // With motion off the clip stays still, so show the moment it's about.
-  if (!wanted && video.dataset.still) video.poster = video.dataset.still;
-  // Some have one for day and one for night. The other one's first picture is ready before anyone presses the switch.
-  if (video.dataset.night) {
-    const files = (night) => { const [film, poster, still] = video.dataset[night ? 'night' : 'day'].split(' '); return [film, calm ? still : poster]; };
-    video.addEventListener('play', () => { new Image().src = files(!isNight())[1]; }, { once: true });
-    onNight(() => {
-      const moving = !video.paused;
-      [video.src, video.poster] = files(isNight());
-      if (moving) video.play().catch(() => {}); else label();
+  const seen = new Set(); // the ones on screen
+  const inStep = new Set(); // films side by side show the same moment, so one that starts later catches up
+  const play = (video) => video.play().catch(() => {});
+  const label = () => { toggle.textContent = videos.every((video) => video.paused) ? 'Play' : 'Pause'; };
+  const eye = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) { seen.delete(target); target.pause(); return; }
+    seen.add(target);
+    if (wanted) play(target);
+  }), { threshold: 0.4 });
+  videos.forEach((video) => {
+    // With motion off the clip stays still, so show the moment it's about.
+    if (calm && video.dataset.still) video.poster = video.dataset.still;
+    // Some have one for day and one for night. The other one's first picture is ready before anyone presses the switch.
+    if (video.dataset.night) {
+      const files = (night) => { const [film, poster, still] = video.dataset[night ? 'night' : 'day'].split(' '); return [film, calm ? still : poster]; };
+      video.addEventListener('play', () => { new Image().src = files(!isNight())[1]; }, { once: true });
+      onNight(() => {
+        const moving = !video.paused;
+        inStep.delete(video);
+        [video.src, video.poster] = files(isNight());
+        if (moving) play(video); else label();
+      });
+    }
+    video.addEventListener('playing', () => {
+      if (inStep.has(video)) return;
+      const [first] = inStep, alone = document.documentElement.classList.contains('is-reader'); // a phone shows one at a time
+      if (first && !alone && Math.abs(first.currentTime - video.currentTime) > 0.1) video.currentTime = first.currentTime;
+      inStep.add(video);
     });
-  }
+    video.addEventListener('play', label);
+    video.addEventListener('pause', () => { inStep.delete(video); label(); });
+    eye.observe(video);
+  });
   toggle.hidden = false;
   label();
-  video.addEventListener('play', label);
-  video.addEventListener('pause', label);
   toggle.addEventListener('click', () => {
-    wanted = video.paused;
-    if (wanted) video.play().catch(() => {}); else video.pause();
+    wanted = videos.every((video) => video.paused);
+    if (wanted) videos.filter((video) => !seen.size || seen.has(video)).forEach(play);
+    else videos.forEach((video) => video.pause());
   });
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && wanted) video.play().catch(() => {});
-    else if (!entry.isIntersecting) video.pause();
-  }, { threshold: 0.4 }).observe(video);
 });

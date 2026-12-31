@@ -126,6 +126,16 @@ dd{font-size:16px;line-height:1.5}
 /* Corners are set in percent, so the frame keeps its shape at any size. */
 .phone{position:relative;display:block;padding:8px;background:#08090c;border-radius:16.8%/7.8%;box-shadow:0 0 0 1px #ffffff40,0 18px 34px #00000040;overflow:hidden}
 .phone img,.phone video{display:block;width:100%;height:auto;border-radius:14.8%/6.8%}
+.phone video:not([src]){display:none} /* without JavaScript, its picture is there instead */
+/* Five in a row, or three and two where that would be too small to see. */
+.looks .phones{gap:30px clamp(12px,1.8vw,22px);padding-inline:clamp(18px,2.6vw,32px)}
+.looks .phone-figure:nth-child(n){flex:1 1 130px;min-width:0;max-width:210px}
+.looks .phone{padding:clamp(4px,.6vw,7px)}
+.looks .phone-figure figcaption{padding-top:14px;text-align:center}
+.looks .phone-figure strong{margin:0;font-size:16px}
+.looks>.clip-toggle{--stage-ink:var(--text-strong);float:right;margin:12px 0 0 24px}
+.looks>figcaption{display:flow-root}
+@media(max-width:860px){.looks .phone-figure:nth-child(n){flex-basis:26%}}
 .has-island::after{content:'';position:absolute;top:2.4%;left:50%;width:29%;aspect-ratio:3.4;translate:-50%;border-radius:99px;background:#000}
 .phone-figure figcaption{padding:20px 4px 0;color:color-mix(in srgb,var(--stage-ink) 88%,var(--stage))}
 .phone-figure strong{display:block;font-size:18px;font-weight:500;line-height:1.35;color:var(--stage-ink);margin-bottom:4px}
@@ -157,7 +167,7 @@ dd{font-size:16px;line-height:1.5}
 .clip-toggle{display:block;margin:12px 4px 0;padding:0 16px;min-width:82px;min-height:44px;border:1px solid color-mix(in srgb,var(--stage-ink) 60%,transparent);color:var(--stage-ink);font-family:var(--font-mono);font-size:13px}
 .clip-toggle[hidden]{display:none}
 .clip-toggle:hover{background:color-mix(in srgb,var(--stage-ink) 12%,transparent)}
-.phones+.decisions{margin-top:40px}
+:is(.phones,.looks)+.decisions{margin-top:40px}
 
 /* Hear Celio's card. Every language is its own play button, like the sound test in an old game. The phone shows what
    staff read, and the English next to it says what it means. */
@@ -410,6 +420,8 @@ dd{font-size:16px;line-height:1.5}
   .phone-figure .phone{animation:standUp linear both;animation-timeline:view();animation-range:entry 0% entry 62%}
   .phone-figure:nth-child(2) .phone{animation-range:entry 9% entry 74%}
   .phone-figure:nth-child(3) .phone{animation-range:entry 18% entry 86%}
+  .phone-figure:nth-child(4) .phone{animation-range:entry 24% entry 92%}
+  .phone-figure:nth-child(5) .phone{animation-range:entry 30% entry 98%}
   .screen-figure>:first-child{animation:comeUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }}
 @media screen and (prefers-reduced-motion:no-preference){

@@ -266,32 +266,67 @@ const WORK = [
       { k: 'Platform', v: 'iPhone' },
       { k: 'Privacy', v: 'No account, no ads, no tracking' },
     ],
-    heroScene: [
-      { mode: 'light', src: '../../assets/work/runa/hero-day.webp', small: '../../assets/work/runa/hero-day-phone.webp' },
-      { mode: 'dark', src: '../../assets/work/runa/hero-night.webp', small: '../../assets/work/runa/hero-night-phone.webp' },
+    heroPhones: [
+      {
+        src: '../../assets/work/runa/week-day.webp', night: { src: '../../assets/work/runa/week-night.webp' },
+        alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is. Friday says heavy, midterm.',
+        label: 'Week', caption: 'It names the heavy day, with one word for why.',
+      },
+      {
+        video: '../../assets/work/runa/today-day.mp4', poster: '../../assets/work/runa/today-day.webp',
+        night: { video: '../../assets/work/runa/today-night.mp4', poster: '../../assets/work/runa/today-night.webp' },
+        alt: 'A film of Today in Runa, the night before a midterm. The top of the screen is a few sentences about what matters now. Each time a to-do gets done, the sentences rewrite themselves around what’s left.',
+      },
+      {
+        src: '../../assets/work/runa/shoes-day.webp', night: { src: '../../assets/work/runa/shoes-night.webp' },
+        alt: 'Runa listening. Under a drawing of an eclipse are the words it heard: Return the shoes. They’re too small.',
+        label: 'Listening', caption: 'Tap the mic and say what you need to do.',
+      },
     ],
-    heroAlt: 'Runa on three iPhones. In the middle, Today says Maya’s birthday is on Saturday and asks: got a gift yet? On the left, the week, with Friday the heavy day. On the right, a list said out loud, sorted into three to-dos.',
-    heroCaption: 'Runa spots the heavy day, brings up the gift before the birthday, and turns what you say into a list. These are real screens from the app, with a made up week.',
+    heroCaption: 'Finish something and Today rewrites itself around what’s left. These are real screens from the newest version, with a made up week.',
     chapters: [
       {
         title: 'Why I’m making it',
         body: [
           'A calendar shows where you have to be. It doesn’t show the gift, the groceries, or the call you keep putting off, so a day can look open and still be too full. A to-do list has the opposite problem. It shows everything you have to do and has no idea when you’ll have time.',
-          'Runa puts the two together. If Maya’s birthday is on Saturday, it asks if you’ve got a gift yet and finds a time that’s free. A trip brings up packing, and an interview brings up time to prepare.',
+          'Runa puts the two together. If Maya’s birthday is on Saturday, it brings up the gift and finds a time that’s free. A trip brings up packing, and an interview brings up time to prepare.',
+        ],
+      },
+      {
+        title: 'Three tries at one screen',
+        body: [
+          'Today is the first screen you see in Runa, and I’ve built it three times.',
+          'The second one looked fine until it was tested on a made up week. At five of seven moments, the first thing it said was “Got a gift yet?”',
+        ],
+        phones: [
+          { src: '../../assets/work/runa/before.webp', island: true, alt: 'The first Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'The arc', caption: 'You slid your finger along it to read your day, and your thumb covered the answer.' },
+          { src: '../../assets/work/runa/card.webp', alt: 'The second Today screen on a Friday morning. A big card says Maya’s birthday is tomorrow and asks: Got a gift yet? The stats midterm at 9 AM is in a list under it.', label: 'The card', caption: 'It’s 7:30 AM and there’s a midterm at 9. It’s asking about a gift.' },
+          { src: '../../assets/work/runa/friday.webp', alt: 'Today now, at the same moment. It says: You’re free until Stats midterm at 9 AM. Study for the stats midterm is still open. Everything else can wait until it’s over.', label: 'The sentences', caption: 'The same morning. Now it’s about the midterm.' },
+        ],
+        decisions: [
+          { title: 'Rules pick what comes first', desc: 'The AI on the phone picked the right thing 15 times out of 21. Plain rules were right at all eight moments they were tested on, so the rules decide.' },
+          { title: 'Only the words that change move', desc: 'When everything on a screen swaps at once, it’s hard to see what’s different (Rensink, O’Regan, and Clark, 1997). That study used photos, so using it for sentences is my own guess.' },
+          { title: 'A question mark means it’s a guess', desc: '“6:15 PM?” is a time Runa is holding for you. A helper that isn’t sure should offer and let you decide (Horvitz, 1999).' },
+          { title: 'It knows when to leave you alone', desc: 'In the three hours before a test, a presentation, or an interview, it tells you everything else can wait.' },
         ],
       },
       {
         title: 'The research behind it',
         body: ['Runa is also my research project in human factors. I log every decision and what it’s based on: a study, feedback, my own life, or a guess.'],
         phones: [
-          { video: '../../assets/work/runa/plan.mp4', poster: '../../assets/work/runa/plan-poster.webp', alt: 'A film of Runa. Today asks about a gift for Maya’s birthday, and one tap gives it a time. Then Week opens, and four more to-dos each get a time.', label: 'From a birthday to a plan', caption: 'One tap gives the gift a time. Then Runa lays out the rest of the list. The waits are cut short.' },
+          {
+            video: '../../assets/work/runa/gift-day.mp4', poster: '../../assets/work/runa/gift-day.webp',
+            night: { video: '../../assets/work/runa/gift-night.mp4', poster: '../../assets/work/runa/gift-night.webp' },
+            alt: 'A film of Runa. Today says Maya’s birthday is tomorrow, and if there’s no gift yet, 5:30 PM is free. One tap puts it on the calendar, and the sentences change to say so.',
+            label: 'From a birthday to a plan', caption: 'One tap gives the gift a time.',
+          },
         ],
         decisions: [
           { title: 'It brings up what you’d forget', desc: 'People use the things around them to remember for them, like a note on the door (Risko and Gilbert, 2016).' },
           { title: 'It gives every to-do a time', desc: 'Deciding when you’ll do something makes you much more likely to do it (Gollwitzer, 1999).' },
           { title: 'It waits for your tap', desc: 'People stop checking a helper that’s usually right (Parasuraman and Manzey, 2010).' },
-          { title: 'It says which day is heavy', desc: 'Work feels heavy when the time you need gets close to the time you have (Hendy, Liao, and Milgram, 1997).' },
-          { title: 'It gives you options for “Not now”', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own idea.' },
+          { title: 'It says which day is heavy, and why', desc: 'Work feels heavy when the time you need gets close to the time you have (Hendy, Liao, and Milgram, 1997). One word for why, like “midterm,” helps you know when to believe it (Lee and See, 2004).' },
+          { title: 'It has a plan B', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own idea.' },
           { title: 'It stays quiet', desc: 'Interruptions cost attention (Adamczyk and Bailey, 2004). Notifications are few and optional, with no streaks and no badges.' },
         ],
       },
@@ -299,66 +334,81 @@ const WORK = [
         title: 'Runa suggests, you decide',
         body: ['Runa finds a time for every open to-do and lays them out across your week. It’s only a draft, and nothing goes on your calendar until you tap.'],
         phones: [
-          { src: '../../assets/work/runa/week-heavy.webp', alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is.', label: 'The heavy day, early', caption: 'Your to-dos count along with your calendar.' },
-          { src: '../../assets/work/runa/runway-draft.webp', alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'The draft', caption: 'The x takes one off, and one tap adds the rest.' },
-          { src: '../../assets/work/runa/not-now.webp', alt: 'The choices under Not now in Runa: Just 30 minutes, Another time, Ask me tomorrow, and I’m good, drop it.', label: '“Not now” is fine', caption: 'Tap “I’m good, drop it” if you already did it or you’re not going to. You don’t have to say which.' },
+          { src: '../../assets/work/runa/draft-day.webp', night: { src: '../../assets/work/runa/draft-night.webp' }, alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'The draft', caption: 'The x takes one off, and one tap adds the rest.' },
+          { src: '../../assets/work/runa/later-day.webp', night: { src: '../../assets/work/runa/later-night.webp' }, alt: 'The choices under Another time in Runa for getting Maya a gift: 5:30 PM today, 10 PM tonight, Just 30 minutes, Pick a time, and Don’t bring this up again.', label: 'Another time', caption: 'Take a different time, do just 30 minutes, or tell it to stop asking.' },
         ],
       },
       {
-        title: 'The AI reads, and code checks it',
+        title: 'I started the voice over',
         body: [
-          'You can say your whole list out loud and Runa sorts it on your phone. At first, plain rules did the sorting, and they got 8 of 30 made up lists right.',
-          'Now Apple’s AI, the one that runs on the phone, reads what you said, and code takes out anything you didn’t say. You still check the list before it’s added, and you can tap a name to fix it.',
+          'You can tell Runa what you need to do. Apple’s AI, the one that runs on the phone, works out what you said, and code takes out anything you didn’t say.',
+          'The last version got 65 of 70 made up examples right. Then I used it for a day, and it was always looking for a list. Nearly every example was a list, so the tests never caught it.',
+          'So I started over with 60 new ones, mostly one thing each, the way people say it. “Return the shoes. They’re too small.” is one to-do.',
         ],
         phones: [
-          { video: '../../assets/work/runa/say.mp4', poster: '../../assets/work/runa/say-poster.webp', still: '../../assets/work/runa/say-still.webp', alt: 'A film of Runa listening. Each to-do shows up as it’s said, then Runa says it got three things, and one tap adds them all.', label: 'Say the whole list', caption: 'Each to-do it understands becomes a star.' },
+          {
+            video: '../../assets/work/runa/say-day.mp4', poster: '../../assets/work/runa/say-day.webp', still: '../../assets/work/runa/say-day-still.webp',
+            night: { video: '../../assets/work/runa/say-night.mp4', poster: '../../assets/work/runa/say-night.webp', still: '../../assets/work/runa/say-night-still.webp' },
+            alt: 'A film of Runa listening to three things. When Done is tapped, it shows each one as its own to-do, then finds a time for two of them.',
+            label: 'Three things at once', caption: 'The ring changes color every few words, so you can see it’s hearing you. The wait is cut short.',
+          },
         ],
         results: {
-          title: '30 new lists, sorted three ways',
+          title: '30 new examples, kept aside until the end',
           of: 30,
           rows: [
-            { k: 'Rules alone', v: 16 },
-            { k: 'AI alone', v: 5 },
-            { k: 'Both together', v: 25, best: true },
+            { k: 'The last version', v: 17 },
+            { k: 'The new one', v: 28, best: true },
           ],
-          note: 'A list only counted if you’d leave every line as it is. The rules had learned from earlier mistakes by then.',
+          note: 'One only counted if you’d leave every line as it is. The 70 older examples got better too, from 65 right to 69.',
         },
         decisions: [
-          { title: 'Neither one is good alone', desc: 'The AI understands how people talk, but it makes things up. Code can’t follow a ramble, but it can always tell if you said a word.' },
+          { title: 'It starts from one thing', desc: 'The old instructions told the AI to list each thing and split it up, so it did. Now they say it’s usually one thing.' },
+          { title: 'Neither one is good alone', desc: 'The AI understands how people talk, but it makes things up. Code can’t follow a ramble, but it can always tell if you said a word. On the 70 older examples, the AI alone got 45 right and the code alone got 52.' },
+          { title: 'You say when you’re done', desc: 'It used to stop after 4.5 seconds of quiet. That was the third number I tried, and it still cut me off. A pause to think sounds the same as being finished, so now there’s a Done button.' },
           { title: 'Examples end up in the answer', desc: 'The first instructions had three sample lists, and “do laundry” showed up for people who never said it. A small model does better with a rule than with a sample.' },
-          { title: 'AI can add, but it can’t overrule', desc: 'It read “Team standup” as a deadline, so three ordinary days said heavy. People stop listening to a warning that’s often wrong (Breznitz, 1984), so now the plain meaning of a title wins.' },
         ],
       },
       {
         title: 'It looks like an old almanac',
         body: [
-          'An almanac is the book people opened each year to see what was coming and when to do things. That’s close to what Runa does, so I picked that look over three others: one ink on one paper, with an engraved picture.',
-          'The sun or moon climbs as your next thing gets close. Old calendars printed the important days in red, and Runa’s second color marks the day on your soonest to-do. All five themes pass the contrast checks, day and night.',
+          'An almanac is the book people opened each year to see what was coming and when to do things. That’s close to what Runa does, so I picked that look over three others.',
+          'There are five themes, and each one has its own drawing. It moves with your voice, and a star comes out every few words. When Runa’s got it, the sun comes all the way up. In Eclipse, the moon covers it.',
         ],
-        screens: [
-          { src: '../../assets/work/runa/themes.webp', alt: 'Runa’s Today screen in five themes, by day on top and by night below. Each theme has its own colors and its own engraved picture.', caption: 'Nightfall, High Tide, Seedtime, Harvest, and New Moon. Day is on top and night is below.' },
+        looks: {
+          phones: [
+            { name: 'eclipse', label: 'Eclipse', what: 'the moon covers the sun' },
+            { name: 'nightfall', label: 'Nightfall', what: 'the sun is low over dark hills' },
+            { name: 'blue-hour', label: 'Blue Hour', what: 'the sun is over the sea' },
+            { name: 'daybreak', label: 'Daybreak', what: 'the sun is over rows of seedlings' },
+            { name: 'golden-hour', label: 'Golden Hour', what: 'the sun is behind the wheat' },
+          ].map(({ name, label, what }) => {
+            const files = (mode) => ({ video: `../../assets/work/runa/${name}-${mode}.mp4`, poster: `../../assets/work/runa/${name}-${mode}.webp`, still: `../../assets/work/runa/${name}-${mode}-still.webp` });
+            return { ...files('day'), night: files('night'), label, alt: `Runa listening in the ${label} theme, where ${what}.` };
+          }),
+          caption: 'Every word passes the contrast check in all five themes, day and night.',
+        },
+        decisions: [
+          { title: 'Color has to say something', desc: 'Runa starts in Eclipse, which is black and white with three colors. Green is for things you do on your feet, like groceries. Blue is for things to get done, like studying. Rose means there’s somebody at the other end, like a call or a gift. The icons say the same thing without the color.' },
+          { title: 'The sun comes out as you finish things', desc: 'It’s the small one at the top of Today. The first version looked like a moon to me, so I tried four side by side and picked this one.' },
         ],
       },
       {
         title: 'What changed once people used it',
-        body: ['The first three came from using Runa myself. The last two came from testers.'],
-        phones: [
-          { src: '../../assets/work/runa/before.webp', island: true, alt: 'An earlier Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'Before', caption: 'You slid your finger along the arc to read your day.' },
-          { src: '../../assets/work/runa/now.webp', alt: 'Today in Runa now. The top card suggests groceries at 7 PM, and the day’s events are listed under it.', label: 'Now', caption: 'The same suggestion, with your day right under it.' },
-        ],
+        body: ['The first two came from somebody who picked up my phone. The next two came from using Runa myself, and the last one came from testers.'],
         decisions: [
-          { title: 'The arc is gone', desc: 'Your thumb covered the answer while you read it. If you have to touch something to read it, your finger can’t be on top of what it says.' },
+          { title: 'It tells you why', desc: 'They couldn’t tell why one to-do was the biggest thing on the screen. I knew it had a deadline, but Runa never said so. Now it gives the reason.' },
+          { title: 'Some things have no rush', desc: 'You can say there’s no rush. It stays on your list, and Runa stops bringing it up.' },
           { title: 'No more easy, medium, or hard', desc: 'Every to-do used to ask how hard it was, and a hard hour counted as 1.3 hours. Those numbers were mine, not from a study, so now Runa goes by time.' },
           { title: 'Big work gets split up', desc: 'I gave it one of my own weeks, and my research paper got two of its five hours. Now a big to-do gets several shorter sittings, and that week is one of the app’s automatic tests.' },
-          { title: 'A spoken list stays a list', desc: 'On older iPhones, people used the keyboard’s microphone, and everything they said arrived as one line. Now Runa offers to split it.' },
           { title: 'You can pick your own time', desc: 'Runa still offers a time it found, but you can also set your own.' },
         ],
       },
       {
         title: 'What I don’t know yet',
         body: [
-          'My testers haven’t tried the almanac look yet, or the AI that reads a spoken list, so I don’t know what they’ll think of either.',
-          'The voice test used made up lists. A computer’s voice read 35 of them out loud and Runa got 27 right. Next I need to try it with real people talking.',
+          'The new Today, the new voice, and the new themes are only on my own phone so far. My testers haven’t tried them, so I don’t know what they’ll think.',
+          'The tests are small and the examples are made up. A real week is messier, and real people don’t talk that neatly.',
           'Ten people can show me what’s confusing, but that’s not enough to say Runa works. So I’m going to ask how often it brought up something they’d forgotten. My goal is 6 in 10 people saying it did at least once.',
         ],
       },
