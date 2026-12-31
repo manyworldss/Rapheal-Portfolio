@@ -66,5 +66,5 @@ const menuItem = ([id, label]) => `${id === 'home' ? pixels('console', EYES) : '
 const DAY_NIGHT = pixels('sun') + pixels('moon');
 // UX Engineering / Product Design. A line only breaks between two of them.
 const tagLine = (tags) => tags.map((tag) => tag.replace(/ /g, '\u00a0')).join('\u00a0/ ');
-const SITE_SIGNATURE = '© 2026 Rapheal Suber. Designed and built by me.';
+const SITE_SIGNATURE = '© 2026 Rapheal Suber';
 Object.assign(window, { SITE_NAV, SITE_MENU, SITE_LINKS, SITE_SIGNATURE, CONTACT_EMAIL, menuItem, DAY_NIGHT, tagLine });

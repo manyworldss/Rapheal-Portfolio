@@ -111,7 +111,7 @@ svg{display:block;flex:none}
 .link:hover{color:var(--accent-deep);text-decoration:underline;text-underline-offset:3px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:20px;white-space:nowrap}
 .is-bad{color:var(--bad)}.is-warn{color:var(--warn)}.is-warn svg{color:var(--warn-mark)}.is-good{color:var(--good)}.is-good svg{color:var(--good-mark)}.is-off{color:var(--ink-3)}
-.note{font-size:13px;line-height:1.5;color:var(--ink-3);text-wrap:pretty}
+.note{font-size:13px;line-height:1.5;color:var(--ink-3);text-wrap:balance}
 .num{font-variant-numeric:tabular-nums}
 
 /* The four steps of closing a month */
@@ -538,6 +538,15 @@ dialog{border:0;padding:0;color:inherit;background:none}
   .kpis li:nth-child(odd){padding-left:16px}
   .found .cols{gap:3px;font-size:12px}
   .toast{top:12px;right:16px;bottom:auto;left:16px;transform:translateY(-8px)}
+}
+
+/* Small phones: the tool's name stays on one line next to the two sites. A long name in the log takes two, so no column is cut off. */
+@media(max-width:389px){
+  .visit{gap:12px;white-space:nowrap}.visit .flip{gap:7px}
+  .side{gap:8px 10px}.brand{gap:8px;padding:0;white-space:nowrap}
+  .sites{width:auto;justify-self:stretch}.sites button{padding:0 6px}
+  :is(.log,.why-low) .sheet :is(th,td){padding-inline:6px}
+  :is(.log,.why-low) .sheet td.name{padding-block:5px;white-space:normal}
 }
 
 /* ---- As a moving picture on the case study (see picture.js) ---- */

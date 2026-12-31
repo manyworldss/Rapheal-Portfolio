@@ -1,59 +1,24 @@
 /* ============================================================
    Portfolio — shared helpers.
-   Scroll reveals, the theme toggle, and the small ASCII and
-   LCD text effects.
+   The small ASCII and LCD text effects.
    ============================================================ */
 const { useState, useEffect, useRef } = React;
-
-function useReveal() {
-  const ref = useRef(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const el = ref.current; if (!el) { setShown(true); return; }
-    // If already in (or above) the viewport at mount, reveal on next frame.
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.92) {
-      const id = requestAnimationFrame(() => setShown(true));
-      return () => cancelAnimationFrame(id);
-    }
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } });
-    }, { threshold: 0.16 });
-    io.observe(el);
-    // Safety fallback: never leave content invisible.
-    const t = setTimeout(() => setShown(true), 1200);
-    return () => { io.disconnect(); clearTimeout(t); };
-  }, []);
-  return [ref, shown];
-}
-
-function Reveal({ children, delay = 0, y = '18px', as = 'div', style = {}, ...rest }) {
-  const [ref, shown] = useReveal();
-  const Tag = as;
-  return (
-    <Tag ref={ref} style={{
-      opacity: shown ? 1 : 0,
-      transform: shown ? 'none' : `translateY(${y})`,
-      transition: `opacity 0.7s var(--ease-out) ${delay}ms, transform 0.7s var(--ease-out) ${delay}ms`,
-      ...style,
-    }} {...rest}>{children}</Tag>
-  );
-}
 
 /* ---- Game motion: small ASCII loops and LCD text effects ----
    Everything here holds still when the visitor prefers reduced
    motion, and stops ticking while off screen or in a hidden tab. */
-const REDUCED_Q = '(prefers-reduced-motion: reduce)';
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED_Q).matches);
+function useMedia(query) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
-    const m = window.matchMedia(REDUCED_Q);
-    const fn = () => setReduced(m.matches);
-    m.addEventListener ? m.addEventListener('change', fn) : m.addListener(fn);
-    return () => { m.removeEventListener ? m.removeEventListener('change', fn) : m.removeListener(fn); };
+    const m = window.matchMedia(query);
+    const fn = () => setMatches(m.matches);
+    fn();
+    m.addEventListener('change', fn);
+    return () => m.removeEventListener('change', fn);
   }, []);
-  return reduced;
+  return matches;
 }
+const useReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
 
 /* The pause screen in js/top-bar.js stops everything that moves. */
 const isPaused = () => 'paused' in document.documentElement.dataset;
@@ -147,5 +112,20 @@ function asciiNoise(art) {
 /* A status light: the same dot as before, now blinking. */
 function Led() { return <span className="led" aria-hidden="true">●</span>; }
 
-Object.assign(window, { Reveal, useReveal,
-  useReducedMotion, isPaused, useTicker, AsciiLoop, TypeOn, Scramble, asciiNoise, Led });
+/* The pixels behind the words of a screen, see js/light.js. With `from`, a wave of them brings the
+   words in, and again whenever `wave` changes. It says where the wave starts, in parts of the screen,
+   and what it brings in is marked with data-lit. */
+function Pixels({ from, wave, after }) {
+  const canvas = useRef(null), pixels = useRef(null);
+  React.useLayoutEffect(() => { pixels.current = light.pixels(canvas.current); return pixels.current.stop; }, []);
+  React.useLayoutEffect(() => {
+    if (!from) return;
+    const screen = canvas.current.parentElement;
+    const [x, y] = typeof from === 'function' ? from(screen.getBoundingClientRect()) : from;
+    pixels.current.wave(x * screen.clientWidth, y * screen.clientHeight, [...screen.querySelectorAll('[data-lit]')], after);
+  }, [wave]);
+  return <canvas ref={canvas} className="pixels" aria-hidden="true" />;
+}
+
+Object.assign(window, {
+  useMedia, useReducedMotion, isPaused, useTicker, AsciiLoop, TypeOn, Scramble, asciiNoise, Led, Pixels });

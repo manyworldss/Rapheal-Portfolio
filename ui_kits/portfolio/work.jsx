@@ -1,5 +1,5 @@
 /* Canonical project records.
-   Order here is the order on the shelf, and the CS codes follow it.
+   Order here is the order on the shelf.
    `scripts/build-standalone.js` uses the short fields for the home screen and
    the shelf. `scripts/build-project-pages.js` turns `chapters` into the
    case study pages, so every page shares one template and one set of facts.
@@ -8,10 +8,15 @@
      title      the heading
      body       paragraphs (strings) and lists (arrays of strings)
      decisions  [{ title, desc }]
-     phones     [{ src, alt, label?, caption }]  phone screens, side by side.
-                A film has { video, poster, still? } instead of src. `still` is
-                the frame shown when motion is off. `island: true` draws the
-                camera cutout if the picture doesn't have one.
+     phones     [{ src, alt, label?, caption, night? }]  phone screens, side by
+                side. A film has { video, poster, still? } instead of src. `still`
+                is the frame shown when motion is off. `night` is the same thing
+                for dark mode: { src }, or { video, poster, still }. `island: true`
+                draws the camera cutout if the picture doesn't have one.
+     voice      { title, app, languages, src, night, alt, note }  a phone that
+                talks. It plays the recordings of a demo on this site and shows
+                that demo on top of the picture (see the Celio record and
+                demo/celio/embed.js).
      screensIntro  one line above the screenshots
      screens    [{ src, alt, caption, narrow?, small?, night?, live?, notes? }]
                 wider screenshots. `small` is the phone version, and `night` is
@@ -23,6 +28,8 @@
                 got right, out of the same set
 
    The picture at the top is one of hero, heroVideo, heroPhones, or heroScene.
+   heroPhones can be films too. heroPlate, { rings, logo, alt }, puts Celio's plate
+   between them.
    A heroVideo needs heroParts: where each part starts, and its name. It can
    have a heroNight, { video, poster }, for dark mode. Keep both the same length.
    heroScene is one picture for light and one for dark, each with a `small`
@@ -35,21 +42,20 @@
 const WORK = [
   {
     id: 'birk',
-    code: 'CS-01',
     title: 'Birk Metrics',
-    status: 'Internal tool',
+    status: 'Contract / In use',
     disciplines: ['UX Engineering', 'Human Factors', 'Internal Tools'],
     thumb: '../../assets/work/cards/birk.webp',
     caseStudyUrl: 'birk.html',
     short: 'Audit prep for an aerospace team',
-    blurb: 'An internal tool I designed and built for Birk Aerosystems, so the quality team could prepare for audits straight from their own logs instead of rebuilding the numbers by hand.',
+    blurb: 'A tool that gets the quality team at Birk Aerosystems ready for audits. It reads their own logs, so nobody has to rebuild the numbers by hand.',
     tryUrl: 'demo/birk/index.html',
     heroVideo: '../../assets/work/birk/demo.mp4',
     heroPoster: '../../assets/work/birk/demo-poster.webp',
     heroNight: { video: '../../assets/work/birk/demo-night.mp4', poster: '../../assets/work/birk/demo-poster-night.webp' },
     // Where each part of the film starts, in seconds
     heroParts: [[0, 'Read the logs'], [9.9, 'Sort the outliers'], [39.8, 'Check and close'], [53.9, 'See the year'], [60.6, 'Make the audit PDF']],
-    heroCaption: 'One month in Birk Metrics, start to finish. It’s 70 seconds long and has no sound. I built the first version fast, so I redesigned the screens for this page. The steps are the same ones the team uses. Every customer, supplier, and row is made up, and real company data stays on company computers.',
+    heroCaption: 'One month in Birk Metrics, start to finish. It’s 70 seconds long and has no sound. I redesigned the screens for this page, but the steps are the same ones the team uses. All of the data is made up.',
     meta: [
       { k: 'Role', v: 'Software Engineer (Contract)' },
       { k: 'Company', v: 'Birk Aerosystems, aerospace interiors' },
@@ -63,45 +69,44 @@ const WORK = [
         title: 'Problem',
         body: [
           'Birk Aerosystems goes through about ten audits a year. Before each one, the quality team rebuilt their on time delivery and quality numbers by hand from more than 9,000 rows of shipping, receiving, and returns data. They did it in Excel files shared by about 30 people, and audit prep took an estimated 90 to 120 team hours a week.',
-          'Supplier names were spelled several different ways and quantities used different units. The team was often still preparing the day before an audit, and not always fully ready.',
+          'Supplier names were spelled several different ways, and quantities used different units. The team was often still working on it the day before an audit, and they weren’t always ready.',
         ],
       },
       {
         title: 'Constraints',
         body: [[
           'There were no developers on staff, so there could be nothing to install, no server, and no terminal commands.',
-          'The shipping and returns logs had to stay read only. The tool never changes them.',
-          'California and Florida each had their own logs and rules, and one site’s files could never be used for the other.',
-          'Anything the rules couldn’t sort had to go to a person with a plain reason. The tool doesn’t guess.',
+          'The shipping and returns logs had to stay read only.',
+          'California and Florida each had their own logs and rules, and the two could never mix.',
         ]],
       },
       {
         title: 'Approach',
         body: [
-          'I interviewed and surveyed the staff who would use it to learn where the process broke down, then designed the tool around those problems. I worked closely with the CFO and the Lead Mechanical Engineer to decide what to build. I used Claude to build fixes one feature at a time, and I tested each one before moving on.',
+          'I interviewed and surveyed the staff who’d use it to find out where the process broke down, and designed the tool around that. I worked with the CFO and the Lead Mechanical Engineer to decide what to build. I built it with Claude one feature at a time, and tested each one before moving on.',
           'Birk Metrics is a single file that opens in Edge. It reads the two logs, matches supplier names, sorts out quantities, and works out customer and supplier delivery and quality for each month. When the months are closed, the Audit PDF page turns them into a report for the auditors.',
         ],
       },
       {
-        title: 'Three decisions that mattered',
+        title: 'Three big decisions',
         decisions: [
-          { title: 'A person makes the final call', desc: 'Rows the rules can’t sort go to an Outliers page with a plain reason and a suggested fix. Every change can be undone before a month is closed.' },
-          { title: 'Two sites, kept apart', desc: 'Files are checked before every save, so one site’s data never lands in the other’s.' },
-          { title: 'Built to run without me', desc: 'One file and nothing to install. A guided tour, a manager guide, and plain messages explain what to do next.' },
+          { title: 'A person makes the final call', desc: 'When the tool can’t sort a row, it says why, suggests a fix, and leaves it to the team. Every change can be undone until the month closes.' },
+          { title: 'It checks before it saves', desc: 'One site’s data never ends up in the other’s files.' },
+          { title: 'It had to work after I left', desc: 'A guided tour, a manager guide, and plain messages say what to do next, so the team doesn’t need me around.' },
         ],
-        screensIntro: 'The pictures below are the prototype itself, each one showing a step. To try it, use the button at the top.',
+        screensIntro: 'Each picture is the real prototype playing one step. You can try it yourself with the button at the top.',
         screens: [
           {
             src: '../../assets/work/birk/outliers.webp', small: '../../assets/work/birk/outliers-phone.webp',
             night: { src: '../../assets/work/birk/outliers-night.webp', small: '../../assets/work/birk/outliers-phone-night.webp' },
             live: 'demo/birk/index.html?picture=outliers',
             alt: 'The Outliers step in Birk Metrics. A bar shows how November’s 163 rows were counted, and a list holds the ones that need a person. The open one asks who ORION ANODIZE is, with three rows from the log, a suggested fix, and what that fix would change.',
-            caption: 'Sorting the outliers. An outlier is a row the tool can’t count for sure, like a name it doesn’t know or a missing date. It never guesses, so a person decides each one.',
+            caption: 'Sorting the outliers. That’s any row the tool can’t count for sure, like a name it doesn’t know or a missing date.',
             notes: [
               { text: 'The exact rows from the log, with the problem marked. Nobody has to go looking for them in Excel.', at: [43.5, 53.4], lit: [44.7, 44.3, 96.3, 62.5], small: { at: [4.1, 27.6], lit: [6.7, 19, 93.3, 36.3] } },
               { text: 'A suggested fix, with the reasons for it in plain words.', at: [43.5, 65.8], lit: [44.8, 62.6, 69.9, 85.9], small: { at: [4.1, 39.5], lit: [6.9, 36.4, 93.1, 53.7] } },
               { text: 'What the fix would change, shown before anyone picks it.', at: [97.5, 69.9], lit: [68.7, 62.6, 96.3, 85.9], small: { at: [95.9, 59.4], lit: [6.9, 52.3, 93.1, 74.5] } },
-              { text: 'The choices. Skipping is safe, and anything picked here can be undone until the month closes.', at: [43.5, 89.1], lit: [44.7, 86.2, 96.3, 92], small: { at: [4.1, 83.4], lit: [6.7, 74.8, 93.3, 92] } },
+              { text: 'The choices. Skipping one is always safe.', at: [43.5, 89.1], lit: [44.7, 86.2, 96.3, 92], small: { at: [4.1, 83.4], lit: [6.7, 74.8, 93.3, 92] } },
             ],
           },
           {
@@ -145,15 +150,14 @@ const WORK = [
       {
         title: 'Outcome',
         body: [
-          'Birk Metrics replaced the shared Excel files, and staff run it themselves at both the California and Florida sites. Audit prep went from an estimated 90 to 120 team hours a week to a couple of hours.',
-          'It reads a full log in seconds, and the team reviews every correction before a month is closed. I also ran small training sessions introducing Claude to coworkers, focused on giving good context, using documents and photos, and checking the results.',
+          'Birk Metrics replaced the shared Excel files, and staff run it themselves at both sites. It reads a full log in seconds, and audit prep is down to a couple of hours a week.',
+          'I also ran small training sessions to introduce coworkers to Claude. We focused on giving it good context, using documents and photos, and checking the results.',
         ],
       },
       {
         title: 'What I learned',
         body: [
-          'At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it during testing, worked through the fix, and tested it live in the app. Building quickly isn’t the same as building carefully, so I finish and test one thing before starting the next.',
-          'I also kept asking what would happen after I left. The team wouldn’t have a developer, so the tool needed plain instructions, clear messages when something goes wrong, and an interface they could rely on.',
+          'At one point Claude introduced a bug that swapped the California and Florida spreadsheets. I caught it in testing, worked through the fix, and tested it live in the app. Now I finish and test one thing before I start the next.',
         ],
       },
     ],
@@ -162,13 +166,12 @@ const WORK = [
 
   {
     id: 'prox',
-    code: 'CS-02',
     title: 'Prox',
     status: 'Contract / Shipped',
     disciplines: ['UX Engineering', 'Product Design', 'Onboarding'],
     thumb: '../../assets/work/cards/prox.webp',
     caseStudyUrl: 'prox.html',
-    short: 'Onboarding around a five minute wait',
+    short: 'Onboarding for a grocery savings app',
     blurb: 'I redesigned sign up for an iPhone grocery savings app that needs three to five minutes to gather local prices before it can show you anything.',
     heroPhones: [
       { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Four picked stores sit in a group at the top, with more to choose from and a search field.' },
@@ -197,12 +200,12 @@ const WORK = [
         title: 'I couldn’t make it shorter',
         body: [
           'The prices have to be real, and they have to be local, so there was no way around the wait. The app also runs on Capacitor, and I worked with the developers to keep the designs within what it handles well.',
-          'So the real question was how to handle those five minutes without losing the person on the other side of them.',
+          'So I had to find a way to keep people around for those five minutes.',
         ],
       },
       {
         title: 'Two ways to handle it',
-        body: ['We surveyed users, and I designed two approaches to the same wait. We built both so the team could make an informed choice.'],
+        body: ['We surveyed users, and I designed two versions of the wait. We built both so the team could compare them.'],
         phones: [
           { src: '../../assets/work/prox/honest-wait.webp', alt: 'Prox setup screen. Hi Jamie, building your Prox. 74 percent, two of four stores finished, and a button to get a notification when your deals are ready.', label: 'Tell the truth', caption: 'Shows which stores are being checked and how far along it is. Then it tells you that you can leave, and sends one notification when your deals are ready.' },
           { src: '../../assets/work/prox/waitlist.webp', alt: 'Prox early access screen. You’re in line, Jamie. A ticket shows number 107, with an option to skip ahead 50 spots by inviting a friend.', label: 'Make it feel exclusive', caption: 'Turns the same wait into a place in line, with an invite to move up and a founding member card at the end.' },
@@ -211,8 +214,8 @@ const WORK = [
       {
         title: 'The honest one shipped',
         body: [
-          'The company went with the honest version, and I think that was the right call. It’s upfront with people from the first screen, and it gives them their time back. You can put the phone down and go do something else.',
-          'The exclusive version came with a referral built in, which was appealing for growth. The team can still test it later.',
+          'The company went with the honest version, and I think that was the right call. You know what’s going on from the first screen, and you can put the phone down and go do something else.',
+          'The exclusive version had a referral built in, which was appealing for growth. The team can still test it later.',
         ],
         phones: [
           { video: '../../assets/work/prox/wait.mp4', poster: '../../assets/work/prox/wait-poster.jpg', still: '../../assets/work/prox/honest-wait.webp', alt: 'The Prox wait, sped up. Four stores are checked off one at a time as the percentage climbs, then the deals appear.', caption: 'The wait in my prototype, sped up. Each store checks off as its prices come in, and it ends on your deals.' },
@@ -233,14 +236,14 @@ const WORK = [
         phones: [
           { src: '../../assets/work/prox/stores.webp', alt: 'Prox store selection. Where do you usually shop? Four picked stores sit in a group at the top, with more to choose from and a search field.', label: 'Your stores', caption: 'Most people shop at three or four stores, so it had to be quick to scan.' },
           { src: '../../assets/work/prox/food-prefs.webp', alt: 'Prox food preferences. Optional dietary needs as small chips, then a grid of twelve categories with four picked.', label: 'What you buy', caption: 'Dietary needs are optional. The categories you pick decide which deals come first.' },
-          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'The end of the wait is the start of the app.' },
+          { src: '../../assets/work/prox/deals-ready.webp', alt: 'Prox deals ready screen. Jamie, your deals are ready, with three ready made baskets and a Start shopping button.', label: 'Your deals', caption: 'Three baskets are ready, so you can start shopping right away.' },
         ],
       },
       {
         title: 'What I’d test next',
         body: [
-          'I’d put both waits in front of new users and look past sign ups, at how many people come back for their deals.',
-          'I’d also sit with a few people while they wait and ask what they think the app is doing. If they can’t tell me, the screen isn’t as honest as I think it is.',
+          'I’d test both waits with new users and count how many people come back for their deals.',
+          'I’d also sit with a few people while they wait and ask what they think the app is doing. If they can’t tell me, the screen still needs work.',
         ],
       },
     ],
@@ -249,7 +252,6 @@ const WORK = [
 
   {
     id: 'runa',
-    code: 'CS-03',
     title: 'Runa',
     status: 'In TestFlight',
     disciplines: ['Product Design', 'Human Factors', 'SwiftUI'],
@@ -257,39 +259,74 @@ const WORK = [
     caseStudyUrl: 'runa.html',
     repoUrl: 'https://github.com/manyworldss/Runa-OS',
     short: 'My iPhone app, now in TestFlight',
-    blurb: 'An iPhone app that helps you remember what you’d forget, and finds time to do it. I lead the idea, the research, and the design, and I build it with Claude.',
+    blurb: 'An iPhone app that helps you remember what you’d forget, and finds time to do it.',
     meta: [
-      { k: 'Role', v: 'Idea, research, design, and build' },
+      { k: 'Role', v: 'Idea, research, and design. I build it with Claude.' },
       { k: 'Status', v: 'In TestFlight with 10 testers' },
       { k: 'Platform', v: 'iPhone' },
       { k: 'Privacy', v: 'No account, no ads, no tracking' },
     ],
-    heroScene: [
-      { mode: 'light', src: '../../assets/work/runa/hero-day.webp', small: '../../assets/work/runa/hero-day-phone.webp' },
-      { mode: 'dark', src: '../../assets/work/runa/hero-night.webp', small: '../../assets/work/runa/hero-night-phone.webp' },
+    heroPhones: [
+      {
+        src: '../../assets/work/runa/week-day.webp', night: { src: '../../assets/work/runa/week-night.webp' },
+        alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is. Friday says heavy, midterm.',
+        label: 'Week', caption: 'It names the heavy day, with one word for why.',
+      },
+      {
+        video: '../../assets/work/runa/today-day.mp4', poster: '../../assets/work/runa/today-day.webp',
+        night: { video: '../../assets/work/runa/today-night.mp4', poster: '../../assets/work/runa/today-night.webp' },
+        alt: 'A film of Today in Runa, the night before a midterm. The top of the screen is a few sentences about what matters now. Each time a to-do gets done, the sentences rewrite themselves around what’s left.',
+      },
+      {
+        src: '../../assets/work/runa/shoes-day.webp', night: { src: '../../assets/work/runa/shoes-night.webp' },
+        alt: 'Runa listening. Under a drawing of an eclipse are the words it heard: Return the shoes. They’re too small.',
+        label: 'Listening', caption: 'Tap the mic and say what you need to do.',
+      },
     ],
-    heroAlt: 'Runa on three iPhones. In the middle, Today says Maya’s birthday is on Saturday and asks: got a gift yet? On the left, the week, with Friday the heavy day. On the right, a list said out loud, sorted into three to-dos.',
-    heroCaption: 'Runa spots the heavy day, brings up the gift before the birthday, and turns what you say into a list. These are real screens from the app, with a made up week.',
+    heroCaption: 'Finish something and Today rewrites itself around what’s left. These are real screens from the newest version, with a made up week.',
     chapters: [
       {
         title: 'Why I’m making it',
         body: [
           'A calendar shows where you have to be. It doesn’t show the gift, the groceries, or the call you keep putting off, so a day can look open and still be too full. A to-do list has the opposite problem. It shows everything you have to do and has no idea when you’ll have time.',
-          'Runa puts the two together. If Maya’s birthday is on Saturday, it asks if you’ve got a gift yet and finds a time that’s free. A trip brings up packing, and an interview brings up time to prepare.',
+          'Runa puts the two together. If Maya’s birthday is on Saturday, it brings up the gift and finds a time that’s free. A trip brings up packing, and an interview brings up time to prepare.',
+        ],
+      },
+      {
+        title: 'Three tries at one screen',
+        body: [
+          'Today is the first screen you see in Runa, and I’ve built it three times.',
+          'The second one looked fine until it was tested on a made up week. At five of seven moments, the first thing it said was “Got a gift yet?”',
+        ],
+        phones: [
+          { src: '../../assets/work/runa/before.webp', island: true, alt: 'The first Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'The arc', caption: 'You slid your finger along it to read your day, and your thumb covered the answer.' },
+          { src: '../../assets/work/runa/card.webp', alt: 'The second Today screen on a Friday morning. A big card says Maya’s birthday is tomorrow and asks: Got a gift yet? The stats midterm at 9 AM is in a list under it.', label: 'The card', caption: 'It’s 7:30 AM and there’s a midterm at 9. It’s asking about a gift.' },
+          { src: '../../assets/work/runa/friday.webp', alt: 'Today now, at the same moment. It says: You’re free until Stats midterm at 9 AM. Study for the stats midterm is still open. Everything else can wait until it’s over.', label: 'The sentences', caption: 'The same morning. Now it’s about the midterm.' },
+        ],
+        decisions: [
+          { title: 'Rules pick what comes first', desc: 'The AI on the phone picked the right thing 15 times out of 21. Plain rules were right at all eight moments they were tested on, so the rules decide.' },
+          { title: 'Only the words that change move', desc: 'When everything on a screen swaps at once, it’s hard to see what’s different (Rensink, O’Regan, and Clark, 1997). That study used photos, so using it for sentences is my own guess.' },
+          { title: 'A question mark means it’s a guess', desc: '“6:15 PM?” is a time Runa is holding for you. A helper that isn’t sure should offer and let you decide (Horvitz, 1999).' },
+          { title: 'It knows when to leave you alone', desc: 'In the three hours before a test, a presentation, or an interview, it tells you everything else can wait.' },
         ],
       },
       {
         title: 'The research behind it',
-        body: ['Runa is also my research project in human factors. I log every decision and what it rests on: a study, feedback, my own life, or a guess.'],
+        body: ['Runa is also my research project in human factors. I log every decision and what it’s based on: a study, feedback, my own life, or a guess.'],
         phones: [
-          { video: '../../assets/work/runa/plan.mp4', poster: '../../assets/work/runa/plan-poster.webp', alt: 'A film of Runa. Today asks about a gift for Maya’s birthday, and one tap gives it a time. Then Week opens, and four more to-dos each get a time.', label: 'From a birthday to a plan', caption: 'One tap gives the gift a time. Then Runa lays out the rest of the list. The waits are cut short.' },
+          {
+            video: '../../assets/work/runa/gift-day.mp4', poster: '../../assets/work/runa/gift-day.webp',
+            night: { video: '../../assets/work/runa/gift-night.mp4', poster: '../../assets/work/runa/gift-night.webp' },
+            alt: 'A film of Runa. Today says Maya’s birthday is tomorrow, and if there’s no gift yet, 5:30 PM is free. One tap puts it on the calendar, and the sentences change to say so.',
+            label: 'From a birthday to a plan', caption: 'One tap gives the gift a time.',
+          },
         ],
         decisions: [
           { title: 'It brings up what you’d forget', desc: 'People use the things around them to remember for them, like a note on the door (Risko and Gilbert, 2016).' },
           { title: 'It gives every to-do a time', desc: 'Deciding when you’ll do something makes you much more likely to do it (Gollwitzer, 1999).' },
           { title: 'It waits for your tap', desc: 'People stop checking a helper that’s usually right (Parasuraman and Manzey, 2010).' },
-          { title: 'It says which day is heavy', desc: 'Work feels heavy when the time you need gets close to the time you have (Hendy, Liao, and Milgram, 1997).' },
-          { title: 'It gives “Not now” somewhere to go', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own step.' },
+          { title: 'It says which day is heavy, and why', desc: 'Work feels heavy when the time you need gets close to the time you have (Hendy, Liao, and Milgram, 1997). One word for why, like “midterm,” helps you know when to believe it (Lee and See, 2004).' },
+          { title: 'It has a plan B', desc: 'Deciding ahead what you’ll do when something gets in the way helps you keep going (Sniehotta and others, 2005). That study was about exercise after a heart problem, so using it for groceries is my own idea.' },
           { title: 'It stays quiet', desc: 'Interruptions cost attention (Adamczyk and Bailey, 2004). Notifications are few and optional, with no streaks and no badges.' },
         ],
       },
@@ -297,67 +334,82 @@ const WORK = [
         title: 'Runa suggests, you decide',
         body: ['Runa finds a time for every open to-do and lays them out across your week. It’s only a draft, and nothing goes on your calendar until you tap.'],
         phones: [
-          { src: '../../assets/work/runa/week-heavy.webp', alt: 'Runa’s Week screen. The title says One heavy day: Friday. Each day is a line with its events, its hours, and how full it is.', label: 'The heavy day, early', caption: 'Your to-dos count along with your calendar.' },
-          { src: '../../assets/work/runa/runway-draft.webp', alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'A draft until you tap', caption: 'The x takes one off, and the note says nothing is on your calendar yet.' },
-          { src: '../../assets/work/runa/not-now.webp', alt: 'The choices under Not now in Runa: Just 30 minutes, Another time, Ask me tomorrow, and I’m good, drop it.', label: '“Not now” is fine', caption: '“I’m good, drop it” covers both already did it and not doing it, so nobody has to explain.' },
+          { src: '../../assets/work/runa/draft-day.webp', night: { src: '../../assets/work/runa/draft-night.webp' }, alt: 'Runa’s draft of a week: five to-dos over three days, each with a time and an x to take it off, a button to add them all, and a note that nothing is on your calendar yet.', label: 'The draft', caption: 'The x takes one off, and one tap adds the rest.' },
+          { src: '../../assets/work/runa/later-day.webp', night: { src: '../../assets/work/runa/later-night.webp' }, alt: 'The choices under Another time in Runa for getting Maya a gift: 5:30 PM today, 10 PM tonight, Just 30 minutes, Pick a time, and Don’t bring this up again.', label: 'Another time', caption: 'Take a different time, do just 30 minutes, or tell it to stop asking.' },
         ],
       },
       {
-        title: 'The AI reads, and code checks it',
+        title: 'I started the voice over',
         body: [
-          'You can say your whole list out loud and Runa sorts it on your phone. Plain rules did that at first, and on 30 made up lists they got 8 right.',
-          'Now Apple’s AI, the one that runs on the phone, reads what you said, and code takes out anything you didn’t say. You still check the list before it’s added, and you can tap a name to fix it.',
+          'You can tell Runa what you need to do. Apple’s AI, the one that runs on the phone, works out what you said, and code takes out anything you didn’t say.',
+          'The last version got 65 of 70 made up examples right. Then I used it for a day, and it was always looking for a list. Nearly every example was a list, so the tests never caught it.',
+          'So I started over with 60 new ones, mostly one thing each, the way people say it. “Return the shoes. They’re too small.” is one to-do.',
         ],
         phones: [
-          { video: '../../assets/work/runa/say.mp4', poster: '../../assets/work/runa/say-poster.webp', still: '../../assets/work/runa/say-still.webp', alt: 'A film of Runa listening. Each to-do shows up as it’s said, then Runa says it got three things, and one tap adds them all.', label: 'Say the whole list', caption: 'Each to-do it understands becomes a star. Then you check the list and add it.' },
+          {
+            video: '../../assets/work/runa/say-day.mp4', poster: '../../assets/work/runa/say-day.webp', still: '../../assets/work/runa/say-day-still.webp',
+            night: { video: '../../assets/work/runa/say-night.mp4', poster: '../../assets/work/runa/say-night.webp', still: '../../assets/work/runa/say-night-still.webp' },
+            alt: 'A film of Runa listening to three things. When Done is tapped, it shows each one as its own to-do, then finds a time for two of them.',
+            label: 'Three things at once', caption: 'The ring changes color every few words, so you can see it’s hearing you. The wait is cut short.',
+          },
         ],
         results: {
-          title: '30 new lists, sorted three ways',
+          title: '30 new examples, kept aside until the end',
           of: 30,
           rows: [
-            { k: 'Rules alone', v: 16 },
-            { k: 'AI alone', v: 5 },
-            { k: 'Both together', v: 25, best: true },
+            { k: 'The last version', v: 17 },
+            { k: 'The new one', v: 28, best: true },
           ],
-          note: 'A list only counted if you’d leave every line as it is. The rules had learned from earlier mistakes by then.',
+          note: 'One only counted if you’d leave every line as it is. The 70 older examples got better too, from 65 right to 69.',
         },
         decisions: [
-          { title: 'Neither one is good alone', desc: 'The AI understands how people talk, but it makes things up. Code can’t follow a ramble, but it can always tell if you said a word.' },
-          { title: 'Examples end up in the answer', desc: 'The first instructions had three sample lists, and “do laundry” showed up for people who never said it. A small model needs the rule, not a sample.' },
-          { title: 'AI can add, but it can’t overrule', desc: 'It read “Team standup” as a deadline, so three ordinary days said heavy. People stop listening to a warning that’s often wrong (Breznitz, 1984), so now the plain meaning of a title wins.' },
+          { title: 'It starts from one thing', desc: 'The old instructions told the AI to list each thing and split it up, so it did. Now they say it’s usually one thing.' },
+          { title: 'Neither one is good alone', desc: 'The AI understands how people talk, but it makes things up. Code can’t follow a ramble, but it can always tell if you said a word. On the 70 older examples, the AI alone got 45 right and the code alone got 52.' },
+          { title: 'You say when you’re done', desc: 'It used to stop after 4.5 seconds of quiet. That was the third number I tried, and it still cut me off. A pause to think sounds the same as being finished, so now there’s a Done button.' },
+          { title: 'Examples end up in the answer', desc: 'The first instructions had three sample lists, and “do laundry” showed up for people who never said it. A small model does better with a rule than with a sample.' },
         ],
       },
       {
         title: 'It looks like an old almanac',
         body: [
-          'An almanac is the book people opened each year to see what was coming and when to do things. That’s close to what Runa does, so I picked that look over three others: one ink on one paper, with an engraved picture.',
-          'The sun or moon climbs as your next thing gets close. Old calendars printed the important days in red, and Runa’s second color marks the day on your soonest to-do. All five themes pass the contrast checks, day and night.',
+          'An almanac is the book people opened each year to see what was coming and when to do things. That’s close to what Runa does, so I picked that look over three others.',
+          'There are five themes, and each one has its own drawing. It moves with your voice, and a star comes out every few words. When Runa’s got it, the sun comes all the way up. In Eclipse, the moon covers it.',
         ],
-        screens: [
-          { src: '../../assets/work/runa/themes.webp', alt: 'Runa’s Today screen in five themes, by day on top and by night below. Each theme has its own colors and its own engraved picture.', caption: 'Nightfall, High Tide, Seedtime, Harvest, and New Moon. Day is on top and night is below.' },
+        looks: {
+          phones: [
+            { name: 'eclipse', label: 'Eclipse', what: 'the moon covers the sun' },
+            { name: 'nightfall', label: 'Nightfall', what: 'the sun is low over dark hills' },
+            { name: 'blue-hour', label: 'Blue Hour', what: 'the sun is over the sea' },
+            { name: 'daybreak', label: 'Daybreak', what: 'the sun is over rows of seedlings' },
+            { name: 'golden-hour', label: 'Golden Hour', what: 'the sun is behind the wheat' },
+          ].map(({ name, label, what }) => {
+            const files = (mode) => ({ video: `../../assets/work/runa/${name}-${mode}.mp4`, poster: `../../assets/work/runa/${name}-${mode}.webp`, still: `../../assets/work/runa/${name}-${mode}-still.webp` });
+            return { ...files('day'), night: files('night'), label, alt: `Runa listening in the ${label} theme, where ${what}.` };
+          }),
+          caption: 'Every word passes the contrast check in all five themes, day and night.',
+        },
+        decisions: [
+          { title: 'Color has to say something', desc: 'Runa starts in Eclipse, which is black and white with three colors. Green is for things you do on your feet, like groceries. Blue is for things to get done, like studying. Rose means there’s somebody at the other end, like a call or a gift. The icons say the same thing without the color.' },
+          { title: 'The sun comes out as you finish things', desc: 'It’s the small one at the top of Today. The first version looked like a moon to me, so I tried four side by side and picked this one.' },
         ],
       },
       {
         title: 'What changed once people used it',
-        body: ['The first three came from living with Runa myself. The last two came from testers.'],
-        phones: [
-          { src: '../../assets/work/runa/before.webp', island: true, alt: 'An earlier Today screen in Runa. A card suggests groceries at 7 PM, and under it a large arc shows the day with the words Hold and slide to read.', label: 'Before', caption: 'You slid your finger along the arc to read your day.' },
-          { src: '../../assets/work/runa/now.webp', alt: 'Today in Runa now. The top card suggests groceries at 7 PM, and the day’s events are listed under it.', label: 'Now', caption: 'The same suggestion, with your day right under it.' },
-        ],
+        body: ['The first two came from somebody who picked up my phone. The next two came from using Runa myself, and the last one came from testers.'],
         decisions: [
-          { title: 'The arc is gone', desc: 'Your thumb covered the answer while you read it. If you have to touch something to read it, your finger can’t be on top of what it says.' },
+          { title: 'It tells you why', desc: 'They couldn’t tell why one to-do was the biggest thing on the screen. I knew it had a deadline, but Runa never said so. Now it gives the reason.' },
+          { title: 'Some things have no rush', desc: 'You can say there’s no rush. It stays on your list, and Runa stops bringing it up.' },
           { title: 'No more easy, medium, or hard', desc: 'Every to-do used to ask how hard it was, and a hard hour counted as 1.3 hours. Those numbers were mine, not from a study, so now Runa goes by time.' },
           { title: 'Big work gets split up', desc: 'I gave it one of my own weeks, and my research paper got two of its five hours. Now a big to-do gets several shorter sittings, and that week is one of the app’s automatic tests.' },
-          { title: 'A spoken list stays a list', desc: 'On older iPhones, people used the keyboard’s microphone, and everything they said arrived as one line. Now Runa offers to split it.' },
           { title: 'You can pick your own time', desc: 'Runa still offers a time it found, but you can also set your own.' },
         ],
       },
       {
         title: 'What I don’t know yet',
         body: [
-          'My testers haven’t tried the almanac look yet, or the AI that reads a spoken list, so I don’t know what they’ll think of either.',
-          'The voice test used made up lists. A computer’s voice read 35 of them out loud and Runa got 27 right, but a quiet room isn’t a kitchen. Real people talking comes next.',
-          'Ten people is enough to show me what’s confusing, but not enough to show that Runa works. So I’m going to ask how often it brought up something they’d forgotten. My bar is 6 in 10 saying it happened at least once.',
+          'The new Today, the new voice, and the new themes are only on my own phone so far. My testers haven’t tried them, so I don’t know what they’ll think.',
+          'The tests are small and the examples are made up. A real week is messier, and real people don’t talk that neatly.',
+          'Ten people can show me what’s confusing, but that’s not enough to say Runa works. So I’m going to ask how often it brought up something they’d forgotten. My goal is 6 in 10 people saying it did at least once.',
         ],
       },
     ],
@@ -366,13 +418,12 @@ const WORK = [
 
   {
     id: 'reach',
-    code: 'CS-04',
     title: 'Reach',
     status: 'Research prototype',
     disciplines: ['Human Factors', 'Healthcare', 'Product Design'],
     thumb: '../../assets/work/cards/reach.webp',
     caseStudyUrl: 'reach.html',
-    short: 'Stroke recovery, shaped by three therapists',
+    short: 'Shows which stroke patients need attention first',
     blurb: 'A prototype that helps occupational therapists see which stroke patients need attention first. Feedback from three therapists changed how I approached it.',
     tryUrl: 'https://reach-health.up.railway.app/',
     hero: '../../assets/work/reach/caseload.webp',
@@ -404,17 +455,17 @@ const WORK = [
         title: 'The therapist stays in charge',
         body: [
           'A score places someone in a band and Reach suggests programs that fit. The therapist picks the pathway, and every program is a starting point they can change.',
-          'Reach also flags anyone whose home exercise drops below 60 percent. It’s a prompt to take a look, and what to do about it is up to the therapist.',
+          'Reach also flags anyone whose home exercise drops below 60 percent. What to do about it is up to the therapist.',
         ],
         screens: [
-          { src: '../../assets/work/reach/programs.webp', alt: 'The Programs and pathways page. Three severity bands across the top, four pathways to choose from, and the patients in that band.', caption: 'Programs: the latest score sets the band, and the therapist chooses the pathway that fits the patient’s goal.' },
+          { src: '../../assets/work/reach/programs.webp', alt: 'The Programs and pathways page. Three severity bands across the top, four pathways to choose from, and the patients in that band.', caption: 'Programs, by band and pathway.' },
         ],
       },
       {
         title: 'Where it stands',
         body: [
-          'Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients. The live demo runs only on made up patients.',
-          'It also showed me where my role ends. I can design the workflow. The clinical judgment has to come from clinicians.',
+          'Reach will stay a prototype. A tool that guides stroke treatment would need clinical oversight and regulatory review before anyone used it with real patients.',
+          'It also showed me where my part ends. I can design the workflow, but the clinical judgment has to come from clinicians.',
         ],
       },
     ],
@@ -423,86 +474,171 @@ const WORK = [
 
   {
     id: 'celio',
-    code: 'CS-05',
     title: 'Celio',
-    status: 'Testing ended',
+    status: 'Tested, not released',
     disciplines: ['UX Research', 'Product Design', 'Accessibility'],
     thumb: '../../assets/work/cards/celio.webp',
     caseStudyUrl: 'celio.html',
-    short: 'The app I decided not to release',
-    blurb: 'An iPhone app for explaining celiac disease to the person cooking your food, and understanding what they say back. I researched it, built it, tested it in TestFlight, and decided not to release it.',
-    heroArt: { src: '../../assets/work/celio/plate.webp', alt: 'The plate from Celio’s opening screen, drawn with the words yes, no, and unsure in five languages.' },
+    short: 'Explains celiac disease out loud',
+    blurb: 'An iPhone app that tells restaurant staff about your celiac disease, in their language and out loud. Then it helps you understand their answer.',
+    tryUrl: 'demo/celio/index.html',
+    tryLabel: 'Try the demo',
+    repoUrl: 'https://github.com/manyworldss/celio-ios',
+    heroPlate: {
+      rings: ['../../assets/work/celio/rings-1.svg', '../../assets/work/celio/rings-2.svg'],
+      logo: '../../assets/work/celio/logo.svg',
+      alt: 'Celio’s plate. The logo is in the middle, and the rings around it say yes, no, and I don’t know in five languages.',
+    },
     heroPhones: [
-      { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca, with a button to listen to it out loud.' },
-      { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for the person cooking, in Spanish and English, with three large answers: yes, no, and not sure.' },
+      {
+        video: '../../assets/work/celio/opening.mp4', poster: '../../assets/work/celio/opening-poster.webp', still: '../../assets/work/celio/opening-still.webp',
+        night: { video: '../../assets/work/celio/opening-night.mp4', poster: '../../assets/work/celio/opening-night-poster.webp', still: '../../assets/work/celio/opening-night-still.webp' },
+        alt: 'A film of Celio. The card on the home screen opens into the full message for restaurant staff, in their language.',
+      },
+      {
+        src: '../../assets/work/celio/answers.webp', night: { src: '../../assets/work/celio/answers-night.webp' }, island: true,
+        alt: 'Celio’s What they told you screen. The dish has no wheat, barley, rye, or oats, and it can be prepared with clean utensils. They weren’t sure about the fryer, so that one is orange and has an Ask again button.',
+        label: 'What they told you', caption: 'All three answers in English, with the word they said under each one.',
+      },
     ],
-    heroCaption: 'The plate is from Celio’s opening screen. It’s made of “yes,” “no,” and “unsure” in five languages. The screens are real, with fictional sample text.',
-    siteUrl: 'https://manyworldss.github.io/Celio/',
-    repoUrl: 'https://github.com/manyworldss/Celio',
+    heroCaption: 'The plate says yes, no, and I don’t know in five languages. The screens are real.',
     meta: [
       { k: 'Role', v: 'Research, product design, and build' },
       { k: 'Research', v: '10+ interviews and 100+ people surveyed' },
+      { k: 'Languages', v: 'English, Spanish, Portuguese, French, and German, all offline' },
       { k: 'Status', v: 'Tested in TestFlight, never publicly released' },
     ],
     chapters: [
       {
-        title: 'Starting with people',
+        title: 'I built Celio for myself',
         body: [
-          'I interviewed more than 10 people and surveyed over 100 people with celiac disease about eating out while they travel.',
-          'A translation card can explain what you can’t eat. Then the person cooking says something back, and you’re stuck again. I wanted Celio to help with that half of the conversation too.',
+          'I have celiac disease. On a trip to Mexico, I had a hard time explaining that to the staff at my resort. Ordering food at the airport was even harder.',
+          'That’s why I made Celio, and I’ve used it on my own trips.',
         ],
       },
       {
-        title: 'A card, then a conversation',
-        body: ['You hand over your phone with a card in their language. Then they can answer short questions with three big buttons: yes, no, or unsure. That last one matters, because a guess can make someone sick.'],
+        title: 'I talked to people first',
+        body: [
+          'I spent two months talking to people before I wrote any code. I found them on Reddit, Facebook, and Discord, and I asked friends, family, and classmates too.',
+          'I interviewed more than 10 people and surveyed over 100 people with celiac disease about eating out while they travel.',
+        ],
+      },
+      {
+        title: 'People needed audio',
+        body: [
+          'Staff were used to translation apps with audio, so showing them a screen only worked about half the time.',
+          'So I added audio. The people using Celio felt safer, and so did the staff.',
+        ],
+        voice: {
+          title: 'Hear the card',
+          app: '../../demo/celio/index.html',
+          languages: ['es', 'pt', 'fr', 'de', 'en'],
+          src: '../../assets/work/celio/card.webp', night: { src: '../../assets/work/celio/card-night.webp' },
+          alt: 'Celio’s card for restaurant staff, in Spanish. It explains celiac disease, asks for clean gloves and separate utensils, and has a play button on the plate.',
+          note: 'AI made the voice and the translations.',
+        },
+      },
+      {
+        title: 'Then they say something back',
+        body: [
+          'A card can explain what you can’t eat. Then someone answers, and you’re stuck again.',
+          'So Celio asks out loud, they answer out loud, and you tap the answer you hear. Nobody else has to touch your phone.',
+          'You can also tap “Not sure,” because a guess can make someone sick. And Celio never says a meal is safe. It only shows what they told you.',
+        ],
         phones: [
-          { src: '../../assets/work/celio/card.webp', island: true, alt: 'Celio’s dietary card in Spanish, titled Enfermedad celíaca. It explains celiac disease, asks for help understanding the ingredients and how the food is prepared, and has a Listen aloud button.', label: 'Explain', caption: 'The card is in their language. It can also be read out loud.' },
-          { src: '../../assets/work/celio/question.webp', island: true, alt: 'A question for staff in Spanish, Does this dish contain gluten ingredients, with three large answers: Sí, No, and No estoy seguro.', label: 'Understand the answer', caption: 'One question at a time, in both languages, with room to say they aren’t sure.' },
+          {
+            video: '../../assets/work/celio/asking.mp4', poster: '../../assets/work/celio/asking-poster.webp', still: '../../assets/work/celio/asking-still.webp',
+            night: { video: '../../assets/work/celio/asking-night.mp4', poster: '../../assets/work/celio/asking-night-poster.webp', still: '../../assets/work/celio/asking-night-still.webp' },
+            alt: 'A film of Celio’s questions. It asks about wheat, barley, rye, and oats, an answer gets tapped, and then all three answers are listed in English.',
+            label: 'Three questions', caption: 'Tap an answer and you see what it means in English.',
+          },
+        ],
+      },
+      {
+        title: 'People used it for weddings',
+        body: [
+          'A few people used Celio for weddings and catered events that asked about allergies. They sent in a PDF of their card.',
+          'So I designed a note you can send before you get there. There’s one for a reservation, one for a dinner host, and one for a delivery.',
+        ],
+        phones: [
+          {
+            src: '../../assets/work/celio/note.webp', night: { src: '../../assets/work/celio/note-night.webp' }, island: true,
+            alt: 'Celio’s Share a note screen. It asks who the note is for, shows it in Spanish on the green card, and has Share note and Copy buttons.',
+            label: 'A note to send first', caption: 'You can read it in English before you send it. Your name is left out unless you turn it on.',
+          },
+        ],
+      },
+      {
+        title: 'One card, one plate',
+        body: [
+          'Every screen uses the same card and the same plate. What’s on the card is for the person you’re talking to, and everything around it is for you.',
+          'The ring in the language you picked stands out, and it turns while the voice talks.',
+        ],
+        phones: [
+          {
+            src: '../../assets/work/celio/home.webp', night: { src: '../../assets/work/celio/home-night.webp' }, island: true,
+            alt: 'Celio’s home screen. The card says Celiac disease in English, with the plate in its corner. Under it are Present card, Card language, and Share a note.',
+            label: 'Home', caption: 'Your card in English, so you know what it says.',
+          },
+          {
+            src: '../../assets/work/celio/brighten.webp', night: { src: '../../assets/work/celio/brighten-night.webp' }, island: true,
+            alt: 'The same card in Spanish after tapping Brighten. The background is white and the words are black.',
+            label: 'Brighten', caption: 'It turns the card white, so it’s easier to read in a dark restaurant.',
+          },
+          {
+            src: '../../assets/work/celio/larger-text.webp', island: true,
+            alt: 'The card in German with larger text. All of it still fits on the screen.',
+            label: 'Larger text', caption: 'The card follows the text size on your iPhone. This one is in German.',
+          },
         ],
       },
       {
         title: 'Saying when it’s AI',
         body: [
-          'Three set answers don’t cover every conversation, so Celio also has a live exchange that translates what each person says, using Gemini.',
-          'The screen is upfront about that. A label says the translation is online AI and that nobody has reviewed it, and a line at the bottom says your text gets sent to Gemini. You also check what it heard before it translates anything.',
+          'The voice and the translations are made with AI, and no native speaker or clinician has checked them. A real release would need that first.',
+          'So the app says it. It’s at the top of the card in the language staff read, in the language list, and in Settings.',
         ],
         phones: [
-          { src: '../../assets/work/celio/ai-exchange.webp', island: true, alt: 'Celio’s AI Exchange between English and Spanish. A label reads Online AI, Unreviewed, and a note at the bottom reads Review before translating, sends text online to Gemini.', caption: 'The label sits above the title, where you see it before you start talking.' },
+          {
+            src: '../../assets/work/celio/languages.webp', night: { src: '../../assets/work/celio/languages-night.webp' }, island: true,
+            alt: 'Celio’s language list: English, Spanish, Portuguese, French, and German, with a line that says the voice and translations are made with AI.',
+            label: 'Card language', caption: 'You see it every time you pick a language.',
+          },
         ],
       },
       {
         title: 'Why I didn’t release it',
         body: [
-          'I ran a beta in TestFlight and used the feedback to refine it. Then I stopped. Someone would be relying on Celio at a restaurant table, and one wrong word could make them sick. That’s a serious liability.',
-          'Celio also deals with people’s health, so I had concerns about privacy and HIPAA. I never released it publicly.',
-          'Deciding not to ship was harder than building it, and I still think it was the right call.',
+          'I ran a beta in TestFlight, then I stopped. One wrong word could make someone sick, and that’s a serious liability.',
+          'Celio also deals with people’s health, so I had concerns about privacy and HIPAA.',
+          'Deciding not to ship was harder than building it, and I still think it was the right call. It’s still on my phone, and I still use it.',
         ],
       },
       {
         title: 'What I took from it',
-        body: ['I spent a lot of time exploring what Celio could become. It got better when I stopped trying to build a whole travel app and focused on one conversation between two people.'],
+        body: ['Celio got better when I stopped trying to build a whole travel app and focused on one conversation between two people.'],
       },
     ],
     stack: ['Swift', 'SwiftUI'],
   },
+
   {
     id: 'megs-creations',
-    code: 'CS-06',
     title: 'Meg’s Creations',
     status: 'Freelance / In progress',
     disciplines: ['UX Engineering', 'Product Design', 'Online Shop'],
     thumb: '../../assets/work/cards/megs-creations.webp',
     caseStudyUrl: 'megs-creations.html',
     short: 'A shop for a potter who outgrew Instagram',
-    blurb: 'I designed and built a pottery shop where you can buy a piece that’s ready made, or mock up your own and send it to the person who’ll make it.',
+    blurb: 'An online pottery shop where you can buy a piece that’s ready made, or mock up your own and send it to the person who’ll make it.',
     hero: '../../assets/work/megs-creations/shop.webp',
-    heroAlt: 'The top of Meg’s Creations. A mug, bowl, planter, plate and vase sit on a shelf inside a scalloped pink frame, with two buttons: Shop ready made and Make it custom.',
-    heroCaption: 'The first screen. The pots here are stand ins until Meg’s own photos go in.',
+    heroAlt: 'The top of Meg’s Creations. A mug, bowl, planter, plate, and vase sit on a shelf inside a scalloped pink frame, with two buttons: Shop ready made and Make it custom.',
+    heroCaption: 'The first screen, with sample pots for now.',
     meta: [
       { k: 'Role', v: 'UX Engineer, design and build' },
       { k: 'Client', v: 'Meg’s Creations, handmade pottery' },
       { k: 'Year', v: '2026' },
-      { k: 'Status', v: 'Shop and custom requests built. Photos and payments come next.' },
+      { k: 'Status', v: 'In progress. Photos and payments come next.' },
     ],
     chapters: [
       {
@@ -519,7 +655,7 @@ const WORK = [
           'The first screen has one button for each, and what’s on sale comes right after.',
         ],
         phones: [
-          { src: '../../assets/work/megs-creations/home.webp', alt: 'The shop on a phone. One of a kind pottery, made by Meg, with two buttons and five pots on two shelves labeled mugs, bowls, vases, planters and plates.', label: 'Start', caption: 'The pots are links too. Tap the mug to see the mugs.' },
+          { src: '../../assets/work/megs-creations/home.webp', alt: 'The shop on a phone. One of a kind pottery, made by Meg, with two buttons and five pots on two shelves labeled mugs, bowls, vases, planters, and plates.', label: 'Start', caption: 'The pots are links too. Tap the mug to see the mugs.' },
           { src: '../../assets/work/megs-creations/piece.webp', alt: 'A pink mug with white flowers in a scalloped frame. Under it are the name, a sale price, and buttons for Add to bag and Buy now.', label: 'Ready made', caption: 'Drag the piece to see all the way around it. If it’s close but not quite right, one link takes it to custom.' },
         ],
       },
@@ -533,17 +669,17 @@ const WORK = [
           { video: '../../assets/work/megs-creations/mock.mp4', poster: '../../assets/work/megs-creations/mock-poster.jpg', still: '../../assets/work/megs-creations/mock.webp', alt: 'The mock maker on a phone. A mug becomes a spoon rest, its middle turns lilac and its rim cobalt, the flowers change to leaves, and Shuffle tries a new mix of colors.', caption: 'A mug becomes a spoon rest, then gets its own colors and pattern. Shuffle is there for anyone who doesn’t know where to start.' },
         ],
         screens: [
-          { src: '../../assets/work/megs-creations/custom.webp', alt: 'The mock maker on a computer. A cream pitcher with an aqua dip and blue flowers on a wooden stand, next to choices for the piece, its colors and its pattern.', caption: 'On a computer, the piece and the choices sit side by side.' },
+          { src: '../../assets/work/megs-creations/custom.webp', alt: 'The mock maker on a computer. A cream pitcher with an aqua dip and blue flowers on a wooden stand, next to choices for the piece, its colors, and its pattern.', caption: 'On a computer, the piece and the choices sit side by side.' },
         ],
       },
       {
         title: 'One clear request',
         body: [
-          'When it looks right, the site writes the request for you. It lists the piece, the size, each color and your idea, with a link that opens the same mock.',
+          'When it looks right, the site writes the request for you. It lists the piece, the size, each color, and your idea, with a link that opens the same mock.',
           'You can email it, or copy it into a text.',
         ],
         phones: [
-          { src: '../../assets/work/megs-creations/request.webp', alt: 'Your request. A violet and plum spoon rest with its size, colors, pattern and idea listed, and buttons for Email it to Meg and Copy my request.', caption: 'A sample request. Meg gets the same details in the same order every time.' },
+          { src: '../../assets/work/megs-creations/request.webp', alt: 'Your request. A violet and plum spoon rest with its size, colors, pattern, and idea listed, and buttons for Email it to Meg and Copy my request.', caption: 'A sample request. Meg gets the same details in the same order every time.' },
         ],
       },
       {
@@ -558,8 +694,7 @@ const WORK = [
       {
         title: 'Where it stands',
         body: [
-          'Meg has one place to send people now, and custom requests reach her already organized.',
-          'There’s still work to do. The pots, prices and sale on these screens are samples until her photos go in, and checkout stops before payment.',
+          'Meg has one place to send people now. There’s still work to do, though. The pots, prices, and sale are samples until her photos go in, and checkout stops before payment.',
         ],
       },
     ],

@@ -7,6 +7,63 @@ const onNight = (change) => {
 };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+// The title screen lights up when the page loads, and under the pointer. When it was opened from the console,
+// its name is already on the way there, and the light brings in the rest.
+(() => {
+  const top = document.querySelector('.article-heading');
+  const screen = light.pixels(top.querySelector('.pixels'), document.querySelector('.project-article'));
+  const start = (opened) => {
+    if (document.documentElement.classList.contains('is-reader')) return;
+    const parts = [...top.children].slice(1).filter((part) => !opened || !part.matches('h1'));
+    screen.wave(0, screen.height() / 2, [...parts, ...document.querySelectorAll('.article-meta>div')]);
+  };
+  if ('onpagereveal' in window) addEventListener('pagereveal', (e) => start(!!e.viewTransition), { once: true });
+  else start(false);
+})();
+
+// The lights next to the page are its chapters. Each one fills up while you read it.
+(() => {
+  const links = [...document.querySelectorAll('.chapter-lights a')], chapters = links.map((a) => document.getElementById(a.hash.slice(1)));
+  let waiting = false;
+  const draw = () => {
+    waiting = false;
+    const boxes = chapters.map((chapter) => chapter.getBoundingClientRect());
+    const here = boxes.filter((box) => box.top < innerHeight / 2).length - 1;
+    links.forEach((a, i) => {
+      const done = Math.max(0, Math.min(1, (innerHeight * 0.7 - boxes[i].top) / boxes[i].height));
+      a.style.setProperty('--done', done);
+      a.classList.toggle('is-on', done > 0);
+      if (i === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  const redraw = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', redraw, { passive: true });
+  addEventListener('resize', redraw);
+  new ResizeObserver(redraw).observe(chapters[0].parentElement);
+  // Going to a chapter is still the same page, so Back leaves it.
+  links.forEach((a, i) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const heading = chapters[i].querySelector('h2');
+    history.replaceState(history.state, '', a.hash);
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    chapters[i].scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+  }));
+})();
+
+// Test results count up when they come into view. It runs by itself and not with the scroll, so nobody stops
+// halfway and reads the wrong number.
+if (!calm) {
+  const seen = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    seen.unobserve(target);
+    const many = getComputedStyle(target).getPropertyValue('--v');
+    target.animate([{ '--v': 0 }, { '--v': many }], { duration: 300 + many * 26, delay: 240, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' });
+  }));
+  document.querySelectorAll('.blocks').forEach((blocks) => seen.observe(blocks));
+}
+
 // Click a screenshot to see it larger. A native dialog keeps focus inside,
 // closes on Escape, and puts focus back on the image that opened it.
 (() => {
@@ -15,29 +72,42 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const box = document.createElement('dialog');
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged screenshot');
-  box.innerHTML = '<button type="button" class="console-button">Close</button><div class="lightbox-scroll"><img alt=""></div><p></p>';
+  box.innerHTML = '<button type="button" class="console-button">Close</button><div class="lightbox-scroll"><img alt=""></div><p><strong></strong><span></span></p>';
   document.body.append(box);
   const [close, scroll, caption] = box.children;
   const img = scroll.firstElementChild;
-  close.addEventListener('click', () => box.close());
-  box.addEventListener('click', e => { if (e.target === box || e.target === scroll) box.close(); });
+  // It grows out of its place on the page, and goes back there.
+  let place = null;
+  const carry = (from, to, change) => light.turn('zoom', change, { larger: [from, () => to] });
+  const shut = () => { if (box.open) carry(img, place, () => box.close()); };
+  close.addEventListener('click', shut);
+  box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  box.addEventListener('click', e => { if (e.target === box || e.target === scroll) shut(); });
   links.forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const small = a.querySelector('img');
     // On a phone, a wide scene only shows its middle. The whole one opens there too.
     const isPart = 'part' in a.dataset && matchMedia(a.querySelector('source').media).matches;
-    img.onload = () => scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0);
+    const start = () => { box.scrollTo(0, 0); scroll.scrollTo(isPart ? (scroll.scrollWidth - scroll.clientWidth) / 2 : 0, 0); };
+    img.onload = start;
     img.src = !isNight() && a.dataset.day || a.href;
     img.alt = small.alt;
     img.width = small.getAttribute('width');
     img.height = small.getAttribute('height');
     box.classList.toggle('is-phone', a.classList.contains('phone'));
     box.classList.toggle('is-scene', isPart);
-    caption.textContent = a.dataset.caption;
-    box.showModal();
-    box.style.setProperty('--words', `${caption.offsetHeight}px`); // the picture gets the room its caption leaves
-    scroll.scrollTo(0, 0);
+    const [label, words] = caption.children;
+    label.textContent = a.dataset.label || '';
+    words.textContent = a.dataset.caption || '';
+    place = [...a.querySelectorAll('img')].find(one => one.offsetWidth);
+    box.style.setProperty('--shape', small.getAttribute('width') / small.getAttribute('height'));
+    box.style.setProperty('--was', `${place.offsetWidth}px`);
+    carry(place, img, () => {
+      box.showModal();
+      box.style.setProperty('--words', `${caption.offsetHeight}px`);
+      start();
+    });
   }));
 })();
 
@@ -224,7 +294,11 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
     figure.classList.toggle('is-playing', !video.paused);
     play.setAttribute('aria-label', video.paused ? (video.ended ? 'Play the film again' : 'Play the film') : 'Pause the film');
   };
-  const start = () => { stopped = false; figure.classList.remove('is-waiting'); video.play().catch(() => {}); };
+  const roll = () => {
+    if (video.duration - video.currentTime < 0.3) video.currentTime = 0; // at the end, so it starts over
+    video.play().catch(() => {});
+  };
+  const start = () => { stopped = false; figure.classList.remove('is-waiting'); roll(); };
   const toggle = () => {
     if (left) { left.moving = !left.moving; stopped = !left.moving; figure.classList.toggle('is-playing', left.moving); } // it does this once the other film is in
     else if (video.paused) start();
@@ -272,7 +346,7 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
       } while (time !== here.time);
       if (left !== here) return;
     }
-    if (here.moving) video.play().catch(() => {});
+    if (here.moving) roll();
     video.style.opacity = '';
     left = null;
     draw();
@@ -297,23 +371,125 @@ try { sessionStorage.setItem('rs-cart', location.pathname.split('/').pop().repla
   }, { threshold: [0, 0.6] }).observe(video);
 })();
 
-// Short silent clips: play on screen, stop off screen, always pausable.
+// Hear Celio's card. Every language is its own play button. This page plays the recording, and the demo opens over the
+// picture of the phone so the words on the card light up as they're read (see demo/celio/embed.js). The picture stays
+// underneath. It's what shows until the demo is ready, and all there is without JavaScript.
+(() => {
+  const box = document.querySelector('.voice');
+  if (!box) return;
+  const audio = box.querySelector('audio'), phone = box.querySelector('.phone'), keys = box.querySelector('.voice-keys');
+  const buttons = [...keys.children], lines = [...box.querySelectorAll('.voice-words li')];
+  let picked = buttons[0], on = false, turn = 0, frame = null, ready = false;
+
+  const tell = () => { if (ready) frame.contentWindow.postMessage({ celio: { lang: picked.dataset.lang, on: on && !audio.paused && audio.readyState > 2, at: audio.currentTime, dark: isNight() } }, '*'); };
+  const draw = () => {
+    const line = on ? picked.dataset.starts.split(' ').filter((start) => start <= audio.currentTime).length - 1 : -1;
+    lines.forEach((one, i) => one.classList.toggle('is-said', i === line));
+    if (on) requestAnimationFrame(draw);
+  };
+  const stop = () => {
+    if (!on) return;
+    on = false;
+    audio.pause();
+    picked.setAttribute('aria-pressed', 'false');
+    draw();
+    tell();
+  };
+  const play = (button) => {
+    stop();
+    picked = button;
+    on = true;
+    picked.setAttribute('aria-pressed', 'true');
+    audio.src = picked.dataset.src;
+    const mine = ++turn;
+    audio.play().catch(() => { if (mine === turn) stop(); }); // it couldn't load, and nothing else was pressed since
+    draw();
+    tell();
+  };
+  const press = (button) => (on && button === picked ? stop() : play(button));
+
+  keys.hidden = false;
+  box.classList.add('is-ready');
+  buttons.forEach((button) => button.addEventListener('click', () => press(button)));
+  phone.addEventListener('click', () => press(picked)); // the plate has a play button on it
+  ['playing', 'waiting', 'timeupdate'].forEach((name) => audio.addEventListener(name, tell));
+  audio.addEventListener('ended', stop);
+  document.addEventListener('pausechange', stop); // the menu on a phone, see js/top-bar.js
+  onNight(tell);
+
+  const fit = () => { if (frame) frame.style.transform = `scale(${frame.parentElement.clientWidth / 402})`; };
+  const open = () => {
+    if (frame) return;
+    const pane = document.createElement('div');
+    pane.className = 'voice-app';
+    frame = document.createElement('iframe');
+    Object.assign(frame, { width: 402, height: 874, title: 'The same card in the Celio demo', tabIndex: -1, inert: true, src: `${box.dataset.app}?embed&mode=${isNight() ? 'dark' : 'light'}` });
+    frame.setAttribute('aria-hidden', 'true');
+    pane.append(frame);
+    phone.append(pane);
+    fit();
+    audio.preload = 'auto';
+  };
+  addEventListener('message', ({ source, data }) => {
+    if (!frame || source !== frame.contentWindow || data?.celio !== 'ready') return;
+    ready = true;
+    phone.classList.add('is-live');
+    tell();
+  });
+  new ResizeObserver(fit).observe(phone);
+  // It opens shortly before you get to it, and it stops talking once you've gone past.
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) open(); }, { rootMargin: '700px 0px' }).observe(box);
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(box);
+})();
+
+// Short silent clips: play on screen, stop off screen, always pausable. A row of them can share one button.
+const clips = new Map();
 document.querySelectorAll('video[data-clip]').forEach((video) => {
-  const toggle = video.closest('figure').querySelector('.clip-toggle');
-  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const label = () => { toggle.textContent = video.paused ? 'Play' : 'Pause'; };
-  // With motion off the clip stays still, so show the moment it's about.
-  if (!wanted && video.dataset.still) video.poster = video.dataset.still;
+  let box = video.closest('figure');
+  while (!box.querySelector('.clip-toggle')) box = box.parentElement;
+  const toggle = box.querySelector('.clip-toggle');
+  clips.set(toggle, [...(clips.get(toggle) || []), video]);
+});
+clips.forEach((videos, toggle) => {
+  let wanted = !calm;
+  const seen = new Set(); // the ones on screen
+  const inStep = new Set(); // films side by side show the same moment, so one that starts later catches up
+  const play = (video) => video.play().catch(() => {});
+  const label = () => { toggle.textContent = videos.every((video) => video.paused) ? 'Play' : 'Pause'; };
+  const eye = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) { seen.delete(target); target.pause(); return; }
+    seen.add(target);
+    if (wanted) play(target);
+  }), { threshold: 0.4 });
+  videos.forEach((video) => {
+    // With motion off the clip stays still, so show the moment it's about.
+    if (calm && video.dataset.still) video.poster = video.dataset.still;
+    // Some have one for day and one for night. The other one's first picture is ready before anyone presses the switch.
+    if (video.dataset.night) {
+      const files = (night) => { const [film, poster, still] = video.dataset[night ? 'night' : 'day'].split(' '); return [film, calm ? still : poster]; };
+      video.addEventListener('play', () => { new Image().src = files(!isNight())[1]; }, { once: true });
+      onNight(() => {
+        const moving = !video.paused;
+        inStep.delete(video);
+        [video.src, video.poster] = files(isNight());
+        if (moving) play(video); else label();
+      });
+    }
+    video.addEventListener('playing', () => {
+      if (inStep.has(video)) return;
+      const [first] = inStep, alone = document.documentElement.classList.contains('is-reader'); // a phone shows one at a time
+      if (first && !alone && Math.abs(first.currentTime - video.currentTime) > 0.1) video.currentTime = first.currentTime;
+      inStep.add(video);
+    });
+    video.addEventListener('play', label);
+    video.addEventListener('pause', () => { inStep.delete(video); label(); });
+    eye.observe(video);
+  });
   toggle.hidden = false;
   label();
-  video.addEventListener('play', label);
-  video.addEventListener('pause', label);
   toggle.addEventListener('click', () => {
-    wanted = video.paused;
-    if (wanted) video.play().catch(() => {}); else video.pause();
+    wanted = videos.every((video) => video.paused);
+    if (wanted) videos.filter((video) => !seen.size || seen.has(video)).forEach(play);
+    else videos.forEach((video) => video.pause());
   });
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && wanted) video.play().catch(() => {});
-    else if (!entry.isIntersecting) video.pause();
-  }, { threshold: 0.4 }).observe(video);
 });

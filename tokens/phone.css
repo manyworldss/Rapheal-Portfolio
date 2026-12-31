@@ -1,0 +1,260 @@
+/* ============================================================
+   On a phone, the phone is the console: a screen on top and working
+   buttons under it (ui_kits/portfolio/phone.jsx). It's exactly as
+   tall as the phone's window, so nothing scrolls, and it only grows
+   past it when someone's text is set very large. `.is-console` is on
+   while that's how the page looks. `--wide` is how much room there is
+   for a line, `--row` how tall a line you can press is, and `--deck`
+   how tall the part with the buttons is.
+   ============================================================ */
+:root{--strip:var(--bg)}
+[data-paused],.is-reader,:root:has(.is-console){--strip:var(--shell)}
+.deck{display:none}
+
+.is-console{--wide:calc(100vw - 76px);--row:44px;--deck:190px;--sink:#0000008c;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--shell);color:var(--shell-ink)}
+[data-theme="light"] .is-console{--sink:#8f8e87}
+body:has(.is-console){background:var(--shell)}
+.is-console :is(main,.console-home,.handheld,.section-view,.view-in-2,.dock){flex:1;display:flex;flex-direction:column;max-width:none;margin:0;padding:0}
+.is-console .site-footer{display:none}
+.is-console .plain-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* From one screen to another, the buttons and the words on the edge stay where they are. */
+:root:has(.is-console)[data-turn="view"]{
+  &::view-transition{background:var(--shell)}
+  &::view-transition-new(root){animation:turnIn .2s both}
+  & .lcd-status{view-transition-name:status}
+  & .deck{view-transition-name:deck}
+  &::view-transition-group(deck){z-index:4}
+  &::view-transition-old(deck){display:none}
+  &::view-transition-new(deck){animation:none}
+}
+/* Into a case study and back: the screen grows, and the part with the buttons gets smaller to make room.
+   The picture goes along under the frame. */
+[data-turn="open"]:is(.is-reader,:has(.is-console)){
+  &::view-transition{background:var(--shell)}
+  & :is(.deck,.reader-keys){view-transition-name:deck}
+  & :is(.deck,.reader-keys) .round-keys{view-transition-name:round}
+  & .reader-glass{view-transition-name:glass}
+  &::view-transition-old(root){animation-duration:.2s}
+  &::view-transition-new(root){animation:turnIn .2s both}
+  &::view-transition-group(glass){z-index:5}
+  &::view-transition-old(glass){animation-duration:.08s}
+  &::view-transition-new(glass){animation:turnIn .12s both}
+  &::view-transition-group(deck){z-index:6;overflow:clip;background:var(--shell)}
+  &::view-transition-new(deck){animation:turnIn .2s .1s both}
+  &::view-transition-group(round){z-index:7}
+  &::view-transition-old(round){display:none}
+  &::view-transition-new(round){animation:none}
+}
+
+/* The bar at the top is the top edge of the console. It says which page this is. */
+:is(.is-console,.is-reader) .site-header{padding:2px 8px 0 6px;background:var(--shell)}
+.is-console .site-header{position:relative}
+:is(.is-console,.is-reader) .site-header::before{display:none}
+:is(.is-console,.is-reader) .menu-bar{min-height:52px;background:none;border:0;box-shadow:none}
+.is-console .menu-title{opacity:1;transform:none}
+.is-console:has(.rally) .menu-title{visibility:hidden}
+
+/* The pause screen is the same console. Its bar lies right over the page's, so Close is where Menu was. */
+:is(:root:has(.is-console),.is-reader) .pause{--from:inset(0 0 calc(100% - 54px) round 0px);padding:2px 10px 18px}
+:is(:root:has(.is-console),.is-reader) .pause .menu-bar{width:auto;min-height:52px;margin:0 -2px 0 -4px;border:0}
+:is(:root:has(.is-console),.is-reader) .pause .lcd-screen{padding-block:4px 0;border-width:14px;border-radius:12px 12px 46px 12px}
+
+/* The screen, with its status on the bezel */
+.is-console .handheld{position:relative;padding:0 10px;background:none;border:0;border-radius:0;box-shadow:none}
+.is-console .handheld::after,.is-console .dock-console::after{display:none}
+.is-console .lcd-status{position:absolute;z-index:1;top:0;left:24px;right:24px;align-items:center;height:28px;padding:0;border:0;color:#c5cbb6;letter-spacing:.04em;white-space:nowrap}
+.is-console .led{color:#ccff33}
+.is-console .lcd-screen{flex:1;display:flex;flex-direction:column;padding:10px 12px;border-width:28px 14px 14px;border-radius:12px 12px 46px 12px}
+
+/* What it says */
+.is-console .lcd-copy{margin-block:auto;padding:0 2px 10px}
+.is-console :is(.lcd-copy h1,.phone-head){margin:0 0 6px;font:500 calc(var(--wide)/11.3)/1.12 var(--font-mono);letter-spacing:-.04em;color:var(--screen-ink)}
+.is-console .phone-title h1{font-size:calc(var(--wide)/7.95);line-height:1}
+.is-console .lcd-copy .console-label{margin-bottom:2px}
+.is-console .lcd-role{font-size:calc(var(--wide)/19.4);margin-bottom:8px;letter-spacing:-.02em}
+.is-console .lcd-intro{font-size:clamp(15px,2.2svh,18px);line-height:1.45}
+.is-console .lcd-intro+.lcd-intro{margin-top:8px}
+.phone-page{flex:1;display:flex;flex-direction:column;padding:0 2px;touch-action:pan-y}
+.lcd-screen>.phone-head{padding-left:2px}
+.phone-when{margin:0 0 10px;font:14px/1.4 var(--font-mono);letter-spacing:-.02em;color:var(--screen-muted)}
+.phone-role{margin:0 0 10px;font-size:clamp(15px,2.2svh,18px);line-height:1.4}
+.phone-facts{display:grid;gap:10px;margin:4px 0 0}
+.phone-facts .console-label{color:var(--screen-muted);line-height:1.4}
+.phone-facts dd{margin:0;font-size:clamp(15px,2.1svh,18px);line-height:1.38}
+.press-a{display:flex;align-items:center;gap:8px;width:fit-content;min-height:32px;margin-top:auto;padding-top:6px;font:14px/1.2 var(--font-mono);color:var(--screen-ink);text-align:left}
+.press-a i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--button);color:var(--button-ink);font-style:normal;font-weight:600;font-size:13px}
+
+/* A list to pick from */
+.picks{position:relative;flex:none}
+.picks-list{display:grid;grid-template-columns:minmax(0,1fr)}
+.picks-list>*{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--row);padding:0 10px 0 28px;text-align:left;color:var(--screen-ink)}
+.picks strong{font-family:var(--font-mono);font-size:18px;font-weight:500;letter-spacing:-.03em}
+.picks strong~span{min-width:0;overflow:hidden;font-size:14px;color:var(--screen-muted);white-space:nowrap;text-overflow:ellipsis}
+.picks-lit{position:absolute;inset:0;background:var(--screen-ink);pointer-events:none;transition:clip-path .22s var(--ease-out)}
+.picks-list.picks-lit>*,.picks .picks-lit strong~*{color:var(--screen)}
+.picks-lit>*::before{content:'▶\FE0E';position:absolute;left:9px;top:50%;translate:0 -50%;font-size:13px}
+.picks-email .picks-list{grid-template-columns:1fr 1fr}
+.picks-email .picks-list>:first-child{grid-column:1/-1;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:calc(var(--row) + 12px)}
+.picks-email strong{font-size:17px}
+.picks-email strong~span{font-family:var(--font-mono);letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere}
+.picks-jobs{flex:1;display:grid}
+.picks-jobs .picks-list{grid-auto-rows:1fr}
+.picks-jobs .picks-list>*{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:baseline;gap:0 10px;min-height:50px}
+.picks-jobs em{grid-column:1/-1;font-size:14px;font-style:normal;line-height:1.3;color:var(--screen-muted)}
+
+/* The buttons */
+.is-console .deck{position:relative;flex:none;display:block;height:var(--deck);background:var(--shell);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.deck button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pad{position:absolute;left:16px;top:18px;width:126px;height:126px;touch-action:none}
+.pad svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 0 var(--sink));transition:transform .09s}
+.pad:not([data-press=""])[data-press] svg{transform:perspective(420px) rotate3d(var(--tip),13deg)}
+.pad[data-press="up"]{--tip:1,0,0}.pad[data-press="down"]{--tip:-1,0,0}.pad[data-press="left"]{--tip:0,-1,0}.pad[data-press="right"]{--tip:0,1,0}
+.pad-cross{fill:#17181b;stroke:#ffffff1f;stroke-width:1.5}
+.pad-dip{fill:#0e0f11}
+.pad path:not(.pad-cross){fill:#ffffff47;transition:fill .3s}
+.pad:is([data-press="up"] .pad-up,[data-press="down"] .pad-down,[data-press="left"] .pad-left,[data-press="right"] .pad-right){fill:#ccff33}
+.round-keys{position:absolute;right:14px;top:28px;display:flex;gap:14px;transform:rotate(-24deg)}
+.round-keys button{width:66px;height:66px;border-radius:50%;background:var(--button);color:var(--button-ink);box-shadow:0 5px 0 #9c3208,inset 0 2px 0 #ffffff4d;font:600 20px/1 var(--font-mono);transition:translate .07s,box-shadow .07s}
+.round-keys button:active{translate:0 4px;box-shadow:0 1px 0 #9c3208,inset 0 2px 0 #ffffff26}
+.small-keys{position:absolute;left:calc(50% - 46px);top:119px;display:flex;gap:4px}
+.small-keys button{position:relative;width:64px;height:44px;padding:22px 0 0;color:var(--shell-ink);font:500 12px/1 var(--font-mono);letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.small-keys button::before{content:'';position:absolute;left:7px;top:3px;width:50px;height:13px;border-radius:9px;background:#17181b;box-shadow:0 2px 0 var(--sink),inset 0 1px 0 #ffffff26;transform:rotate(-16deg);transition:translate .07s,box-shadow .07s}
+.small-keys button:active::before{translate:0 2px;box-shadow:inset 0 1px 0 #ffffff14}
+.is-console .speaker{position:absolute;right:20px;top:118px;display:flex;gap:6px;padding:0;transform:rotate(-24deg)}
+.is-console .speaker i{width:4px;height:32px;border-radius:2px;background:var(--sink);transform:none}
+.deck-print{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:12px;line-height:1.3;color:color-mix(in srgb,var(--shell-ink) 72%,var(--shell))}
+
+/* Case studies: the cartridge that's in stands on top of the console, and the shelf is on the screen,
+   with each cartridge in its project's color. */
+.is-console .dock{--shows:36px}
+.is-console .dock-console{padding-top:calc(var(--shows) + 7px)}
+.is-console .dock-console>.lcd-status{top:calc(var(--shows) + 7px)}
+.is-console .port{bottom:auto;top:3px;width:164px}
+.is-console .port::before{left:-7px;right:-7px;bottom:-4px;height:8px;box-shadow:none}
+.is-console .port .cart{padding:0 6px;border-radius:8px 8px 0 0}
+.is-console .port .cart-grip{height:6px;margin:4px 20px 3px;background:repeating-linear-gradient(to bottom,#00000059 0 2px,transparent 2px 4px)}
+.is-console .cart-label{background:var(--stage);color:var(--stage-ink);border-radius:3px}
+.is-console .port .cart-label strong{display:block;align-content:normal;height:50px;padding:0;font-size:14px;line-height:23px;text-align:center;white-space:nowrap}
+.is-console .port-led{display:none}
+.is-console .cart-arrow{display:none}
+.is-console .cart-shelf{flex:none;gap:0 5px;margin:8px 0 0;padding:0 0 3px;border:0;border-bottom:2px solid var(--screen-line);border-radius:0;background:none}
+.is-console .cart-place .cart{padding:0 3px;border:0;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--screen-ink) 42%,var(--screen));box-shadow:none}
+.is-console .cart-place .cart-grip{height:3px;margin:3px 8px 2px;background:var(--screen);opacity:.5}
+.is-console .cart-place .cart-label strong{display:block;height:auto;padding:0;font-size:12px;line-height:28px;text-align:center}
+.is-console .cart-place .cart-pins{height:5px;margin:3px 5px 0;background:repeating-linear-gradient(to right,var(--screen) 0 3px,transparent 3px 6px)}
+.is-console .cart-place::before{border-color:var(--screen-line);border-radius:4px 4px 0 0}
+.is-console .cart-place.is-out .cart{background:none;color:var(--screen-muted)}
+.is-console .cart-place.is-out .cart-label{background:none;color:inherit}
+.is-console .dock-screen{touch-action:pan-y}
+.is-console .dock-body{flex:1;display:flex;flex-direction:column;min-height:0;padding:0;gap:0}
+.is-console .dock-body img{width:100%;height:auto;border:1px solid var(--screen-line)}
+.is-console .dock-body h2{margin:auto 0 2px;padding-top:8px;font-family:var(--font-mono);font-size:clamp(26px,8vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1.1;color:var(--screen-ink)}
+.is-console .dock-body p{margin:0;font-size:clamp(15px,2.1svh,18px);line-height:1.4;color:var(--screen-muted)}
+
+/* Currently: the cover gets the room that's left, and the name stands next to it. With a lot of
+   room, the cover gets larger and the name goes under it. */
+.phone-pick{flex:1;display:flex;flex-direction:column;padding:0 2px;touch-action:pan-y}
+.pick-now{--cover:min(100cqh,81cqw);flex:1 1 0px;min-height:96px;container-type:size;margin-bottom:8px}
+.pick-now[hidden]{display:none}
+.pick-now>div{display:flex;gap:12px;height:100%}
+.pick-now .cover{flex:none;width:auto;height:var(--cover);aspect-ratio:2/3}
+.pick-sound .cover{--cover:min(100cqh,54cqw);aspect-ratio:1}
+.pick-words{flex:1;min-width:0;container-type:inline-size}
+.pick-words span{display:block}
+.pick-words i{display:none}
+@container (min-height:290px){
+  .pick-now .cover{--cover:min(100cqh,93cqw)}
+  .pick-sound .pick-now>div{flex-direction:column}
+  .pick-sound .cover{--cover:min(100cqh - 76px,100cqw)}
+  .pick-sound .pick-words :is(span,i){display:inline;font-style:normal}
+}
+@container (min-height:390px){
+  .pick-now>div{flex-direction:column}
+  .pick-now .cover{--cover:calc(100cqh - 76px)}
+}
+.pick-words h2{margin:-2px 0 6px;font:500 min(28px,calc(100cqi/var(--long)/.57))/1.1 var(--font-mono);letter-spacing:-.04em;color:var(--screen-ink)}
+.pick-words p{margin:0;font-size:15px;line-height:1.35;color:var(--screen-muted)}
+.pick-keys{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;white-space:nowrap}
+.pick-keys .press-a{min-height:26px;margin:0;padding:0}
+.pick-also{display:flex;align-items:center;min-height:44px;margin:-9px 0;padding-left:8px;font:14px/1.2 var(--font-mono);color:var(--screen-ink)}
+.phone-pick .clip{flex:none;width:100%;min-height:200px;margin-bottom:auto}
+.phone-pick .clip-sound{flex:1 1 0px;height:auto;min-height:150px;max-height:380px}
+/* The shelf is one bar for each thing on it, and the one on the screen is lit. */
+.mini-shelf{flex:none;display:flex;gap:10px;margin-top:4px;padding:10px 2px 0;touch-action:none}
+.mini-shelf>div{flex:var(--n) 0 0;min-width:0}
+.mini-shelf>div>div{display:flex;align-items:flex-end;gap:2px;height:36px;border-bottom:2px solid var(--screen-line)}
+.mini-shelf i{flex:1;border-radius:1px 1px 0 0;background:color-mix(in srgb,var(--screen-ink) 42%,var(--screen));transition:transform .2s var(--ease-out),background .2s;transform-origin:bottom}
+.mini-shelf :is(i:has(+.is-on),.is-on+i){transform:scaleY(1.12)}
+.mini-shelf .is-on{background:var(--screen-ink);transform:scaleY(1.28);box-shadow:0 0 10px var(--glow)}
+.mini-shelf span{display:block;font:12px/1.5 var(--font-mono);color:var(--screen-muted)}
+.mini-shelf .is-on-now span{color:var(--screen-ink);font-weight:500}
+
+/* Someone who sets their text larger gets larger text, except where it's already as large as fits. */
+.is-console :is(.lcd-status,.phone-title h1,.lcd-role,.cart-label,.pick-words,.pick-keys,.mini-shelf,.small-keys){-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* Rally fills the screen. */
+.is-console .rally{flex:1;display:flex;flex-direction:column;outline:none}
+.is-console .rally-screen{flex:1;min-height:180px;container-type:normal}
+.is-console .rally-screen canvas{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.is-console .rally .rally-end .picks .picks-list{grid-template-columns:minmax(0,1fr)} /* The end of a game has room for a list on every phone. */
+
+/* Tall phones, or a browser without bars: everything gets bigger, and there's room to say more. */
+.is-console :is(.dock-more,.if-tall){display:none}
+@media(min-height:700px){
+  .is-console{--row:clamp(48px,7.2svh,62px);--deck:200px}
+  .picks strong{font-size:19px}
+}
+@media(min-height:760px){
+  .is-console .dock-more{display:block}
+  .is-console .dock-less{display:none}
+}
+@media(min-height:790px){
+  .is-console .phone-title h1{font-size:calc(var(--wide)/4.7);white-space:normal}
+  .is-console .if-tall{display:block}
+  .picks-about{--row:52px}
+}
+/* Short phones: first the small print goes, then the pad gets smaller and the lists stand in two columns. */
+@media(max-height:652px){
+  .is-console{--deck:170px}
+  .is-console .lcd-screen{padding-block:5px}
+  .is-console .lcd-copy{padding-bottom:5px}
+  .is-console .lcd-intro{line-height:1.38}
+  .picks-email .picks-list>:first-child{min-height:calc(var(--row) + 8px)}
+  .is-console :is(.deck-print,.lcd-copy .console-label){display:none}
+}
+@media(max-height:600px){
+  .is-console{--deck:144px}
+  .is-console .menu-bar,:root:has(.is-console) .pause .menu-bar{min-height:48px}
+  .is-console .lcd-screen{border-top-width:25px;border-bottom-width:11px}
+  .is-console .lcd-status{height:25px}
+  .pad{top:12px;width:112px;height:112px}
+  .round-keys{top:22px;gap:12px}
+  .round-keys button{width:58px;height:58px}
+  .small-keys{top:98px;left:calc(50% - 56px)}
+  .is-console .speaker{top:100px}
+  .is-console .picks:not(.picks-jobs) .picks-list{grid-template-columns:1.25fr 1fr}
+  .picks:not(.picks-email,.picks-jobs) strong~span,.is-console .if-room{display:none}
+  .picks-about strong{line-height:1.15}
+  .is-console .dock-body h2{font-size:25px;padding-top:2px}
+  .is-console .dock{--shows:32px}.is-console .cart-shelf{margin-top:5px;padding-bottom:2px}.is-console .cart-place .cart-label strong{line-height:24px}.is-console .port .cart-label strong{line-height:20px}
+  .press-a{min-height:28px;padding-top:2px}
+  .phone-role{margin-bottom:6px}
+  .pick-now{margin-bottom:5px}.pick-keys{padding-top:3px}
+}
+/* The first iPhone SE: the pad and a swipe still go along the shelf. */
+@media(max-height:480px){
+  .pause-keys{grid-template-columns:repeat(4,auto);gap:8px}
+  .pause-keys a{font-size:14px}
+  .is-console{--deck:132px}
+  .pad{top:7px;width:104px;height:104px}
+  .round-keys{top:14px}
+  .small-keys{top:88px}
+  .is-console .speaker{top:90px}
+  .is-console :is(.rally-caption,.cart-shelf),.mini-shelf,.clip~.pick-keys{display:none}
+  .is-console .dock{--shows:26px}.is-console .port .cart-grip{height:2px;margin:3px 20px 2px}.is-console .dock-body h2{padding-top:0}
+  .pick-now{min-height:72px}.pick-words h2{font-size:min(23px,calc(100cqi/var(--long)/.57))}
+  .lcd-copy:has(+.picks-email) .lcd-intro{font-size:14px;line-height:1.35}
+}
+/* Narrow ones: the longest pair on the list still has to fit. */
+@media(max-width:370px){.picks strong{font-size:16px;letter-spacing:-.04em}.picks strong~span{font-size:13px;letter-spacing:-.01em}}
+@media(max-width:340px){.is-console .picks:not(.picks-jobs) .picks-list{grid-template-columns:1.35fr 1fr}.picks:not(.picks-email,.picks-jobs) strong~span,.mini-shelf span,a.pick-also{display:none}.is-console .cart-shelf{gap:0 3px}.is-console .cart-place .cart{padding:0 2px}.is-console .cart-place .cart-label strong{letter-spacing:-.06em}}
